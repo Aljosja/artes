@@ -72,3 +72,29 @@ test('S-711 minder beweging: alles staat meteen goed', async () => {
   const maten = new Set(f.map((q) => Math.round(q.b))); assert.ok(maten.size <= 2, [...maten].join()); assert.equal((await beeld(p)).scherm, 'galerij');
   await knijp(p, 130, 60, 420, 30); assert.equal(await p.$$eval('.tegel', (t) => t.filter((x) => x.style.transform).length), 0); assert.equal(await kolommen(p), 3); await p.klaar();
 });
+const knijpKlein = (p) => vinger(p, Array.from({ length: 13 }, (_, i) => [{ x: 60 + i * 10, y: 330, id: 1 }, { x: 330 - i * 10, y: 330, id: 2 }]), 700);
+const dubbel = async (p) => { await p.touchscreen.tap(195, 330); await p.waitForTimeout(80); await p.touchscreen.tap(195, 330); await p.waitForTimeout(700); };
+test('S-712 uitzoomen brengt terug naar de ezel na knijpen of dubbeltikken', async () => {
+  const p = await telefoon(s.url); await tikTegel(p, 1);
+  for (const [groot, klein] of [[knijpUit, knijpKlein], [dubbel, dubbel], [knijpUit, dubbel]]) {
+    await groot(p); assert.equal((await beeld(p)).scherm, 'vol'); await klein(p); const b = await beeld(p); assert.equal(b.scherm, 'ezel'); assert.equal(b.b, 346);
+  }
+  await terug(p); assert.equal((await beeld(p)).scherm, 'galerij'); await p.klaar();
+});
+test('S-713 na één tik blijft uitzoomen op volledig scherm', async () => {
+  const p = await telefoon(s.url); await tikTegel(p, 1); await tik(p); await knijpUit(p); await knijpKlein(p); assert.equal((await beeld(p)).scherm, 'vol');
+  await dubbel(p); await dubbel(p); assert.equal((await beeld(p)).scherm, 'vol'); await terug(p); assert.equal((await beeld(p)).scherm, 'ezel');
+  await knijpUit(p); await knijpKlein(p); assert.equal((await beeld(p)).scherm, 'ezel'); await p.klaar();
+});
+test('S-714 scrollen tijdens het sluiten: het schilderij scrolt mee en zweeft niet', async () => {
+  const p = await telefoon(s.url); await tikTegel(p, 1); await p.tap('#naar-info'); await p.waitForTimeout(400); await terug(p);
+  await p.evaluate(() => { globalThis.G = []; const v = document.getElementById('viewer'); addEventListener('popstate', () => { const t0 = performance.now(); (function r() {
+    const t = performance.now() - t0, d = document.querySelectorAll('.dia')[1]?.querySelector('.doek');
+    if (d && getComputedStyle(v).visibility === 'visible') { const a = d.getBoundingClientRect(), b = document.querySelector('.tegel[data-n="1"] .kader').getBoundingClientRect(); G.push({ t, y: a.y - b.y, scroll: scrollY }); }
+    if (t > 60 && t < 1400) scrollBy(0, 5); // meet na het verplaatsen, zoals een vinger die blijft scrollen
+    if (t < 1500) requestAnimationFrame(r); })(); }, { once: true }); history.back(); });
+  await p.waitForTimeout(1900); const G = await p.evaluate(() => globalThis.G), na = G.filter((q) => q.scroll > 0);
+  assert.ok(na.length > 3, 'er is gescrold tijdens het sluiten'); assert.ok(G.at(-1).t < 900, `nog los van de galerij na ${Math.round(G.at(-1).t)} ms`);
+  for (let i = 1; i < na.length; i++) assert.ok(Math.abs(na[i].y) <= Math.abs(na[i - 1].y) + 1.5, `raakt achter: ${na.map((q) => Math.round(q.y))}`);
+  assert.equal(await p.$$eval('.kader', (k) => k.filter((x) => getComputedStyle(x).visibility !== 'visible').length), 0); await p.klaar();
+});

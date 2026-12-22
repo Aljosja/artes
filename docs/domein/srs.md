@@ -129,7 +129,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | --- | --- | --- |
 | E-301 | Tikken op een werk opent de viewer. Het werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
 | E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Geopend vanuit alleen favorieten of een zoekresultaat gaat swipen alleen door de werken in die lijst. | Must |
-| E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. | Must |
+| E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. Kwam de PO door te zoomen op volledig scherm, dan brengt helemaal uitzoomen het werk terug op de ezel. Na één tik blijft het op volledig scherm. | Must |
 | E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. Op volledig scherm gaat de eerste keer terug naar de ezel. | Must |
 | E-305 | Info toont kunstenaar, titel, datering, techniek, afmetingen, eigenaar, alle bezoeken (gezien in en bezoekdatum), inventarisnummer, links naar Wikidata en de museumpagina, en de bronvermelding. Lege gegevens worden weggelaten. | Must |
 | E-306 | Bij status nakijken toont info de reden. | Must |
@@ -173,6 +173,9 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-706 (E-703) | Een ingezoomd werk | De PO het een zet geeft en loslaat | Glijdt het door en blijft het binnen beeld |
 | S-707 (E-703) | Een werk dat na een swipe nog beweegt | De PO het vastpakt en verder swipet | Gaat het zonder sprong verder vanaf waar het was |
 | S-711 (E-701 t/m E-704) | Een toestel dat om minder beweging vraagt | De PO opent, swipet, sluit en knijpt | Staat alles meteen op zijn plek |
+| S-712 (E-303) | Een werk op de ezel, ingezoomd met knijpen of dubbeltikken | De PO helemaal uitzoomt | Staat het werk weer op de ezel, en gaat de terugknop naar de galerij |
+| S-713 (E-303) | Een werk dat met één tik op volledig scherm staat | De PO in- en weer uitzoomt | Blijft het op volledig scherm |
+| S-714 (E-701) | Een werk dat bij het sluiten nog naar zijn plek beweegt | De PO meteen door de galerij scrolt | Scrolt het werk mee en komt het op zijn plek aan, zonder over het scherm te zweven |
 
 ## Persoonlijk en installeren
 
