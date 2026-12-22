@@ -37,6 +37,7 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-031 | Hoe komt de bezoekdatum op het toestel, als hij niet in de repo mag? | Claude geeft na een levering een link in de chat; de PO tikt erop en de app bewaart de datum bij die werken, alleen op het toestel. | Besloten (PO, ronde 5) | E-111, E-210, E-201, E-206, S-212 t/m S-214 |
 | B-032 | Welke gegevens van een werk mogen in de repo, naast titel, kunstenaar, museum, jaartal en afbeelding? | Ook de overige museumgegevens: techniek, afmetingen, inventarisnummer, eigenaar, levensjaren en links. | Besloten (PO, ronde 5) | E-106, E-305, E-307, E-502 |
 | B-033 | Op welke branch werken we tijdens het afstemmen? | Rechtstreeks op main committen en pushen. | Besloten (PO, ronde 5) | Werkwijze, geen eisen |
+| B-034 | Hoe kiezen we de vormgeving? | Interactief prototype met twee stijlvarianten; de PO kiest. De prototypecode wordt niet gebruikt voor de app. | Besloten (PO) | E-207, E-313 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
