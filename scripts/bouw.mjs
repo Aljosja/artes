@@ -22,7 +22,8 @@ writeFileSync(join(doel, 'data/collectie.json'), JSON.stringify({ bezoeken: c.be
 const alle = readdirSync(doel, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => relative(doel, join(f.parentPath, f.name)).split(sep).join('/')).sort();
 const offline = alle.filter((p) => p !== 'sw.js' && !p.endsWith('.txt') && !/^img\/.*-(groot|middel)\./.test(p));
 const lijst = Object.fromEntries(offline.map((p) => [p, hash(readFileSync(join(doel, p)))]));
+const groot = alle.filter((p) => /^img\/.*-(groot|middel)\./.test(p));
 const sw = readFileSync('app/sw.js', 'utf8');
-const uit = sw.replace(/const BESTANDEN = \{\};.*/, `const BESTANDEN = ${JSON.stringify(lijst)};`).replace("const VERSIE = '0';", `const VERSIE = '${hash(JSON.stringify(lijst) + sw)}';`);
+const uit = sw.replace(/const BESTANDEN = \{\};.*/, `const BESTANDEN = ${JSON.stringify(lijst)};`).replace(/const GROOT = \[\];.*/, `const GROOT = ${JSON.stringify(groot)};`).replace("const VERSIE = '0';", `const VERSIE = '${hash(JSON.stringify(lijst) + sw)}';`);
 writeFileSync(join(doel, 'sw.js'), uit);
 console.log(`${c.werken.length} werken, ${alle.length} bestanden in ${doel}/`);
