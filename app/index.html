@@ -19,6 +19,14 @@
 <header><h1>Mijn Museum</h1></header>
 <div id="lijst"></div>
 </main>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Werk bekijken" inert>
+<div id="zaal" aria-hidden="true"></div>
+<div id="baan"></div>
+<div class="boven"><button id="dicht" type="button" aria-label="Terug naar de galerij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="onder"><button id="bordje" type="button"></button><div class="acties"><a class="knop vol-knop" id="vraag" target="_blank" rel="noopener">Vraag aan Claude</a><button class="knop" id="naar-info" type="button">Info</button></div></div>
+</div>
+<div id="dek"></div>
+<div id="info" role="dialog" aria-modal="true" aria-label="Info" inert><button id="greep" type="button" aria-label="Info sluiten"></button><div id="info-inhoud"></div></div>
 <div id="melding" role="status"></div>
 <noscript>Mijn Museum heeft JavaScript nodig.</noscript>
 <script type="module" src="js/main.js"></script>

@@ -60,7 +60,7 @@ export async function telefoon(url, { datums = DATUMS, persoonlijk = {}, ...opti
   const p = await c.newPage(), fouten = [];
   p.on('pageerror', (e) => fouten.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && fouten.push(m.text()));
   if (datums) {
-    await c.addInitScript(([d, x]) => { if (!localStorage.getItem('gezaaid')) { localStorage.setItem('gezaaid', '1'); localStorage.setItem('mijn-museum', JSON.stringify({ favorieten: [], notities: {}, datums: d, ...x })); } }, [datums, persoonlijk]);
+    await c.addInitScript(([d, x]) => { if (location.protocol !== 'about:' && !localStorage.getItem('gezaaid')) { localStorage.setItem('gezaaid', '1'); localStorage.setItem('mijn-museum', JSON.stringify({ favorieten: [], notities: {}, datums: d, ...x })); } }, [datums, persoonlijk]);
   }
   if (url) { await p.goto(url); await p.waitForSelector('.bezoek, .uitleg'); }
   return Object.assign(p, { fouten, klaar: async () => { await c.close(); if (fouten.length) throw new Error('Fouten op de pagina: ' + fouten.join('; ')); } });
@@ -71,3 +71,24 @@ export const swKlaar = (p) => p.evaluate(async () => { await navigator.serviceWo
 export const nieuweVersie = (p, tekst) => p.evaluate(async (t) => { for (;;) { const r = await navigator.serviceWorker.getRegistration(), d = await caches.match(new URL('data/collectie.json', location.href)); if (d && (await d.text()).includes(t) && r.active?.state === 'activated' && !r.installing && !r.waiting) return; await new Promise((k) => setTimeout(k, 50)); } }, tekst);
 export const bezoeken = (p) => p.$$eval('.bezoek', (s) => s.map((x) => ({ kop: x.querySelector('h2').textContent, sub: x.querySelector('p').textContent, werken: [...x.querySelectorAll('.tegel')].map((t) => t.querySelector('b')?.textContent ?? t.querySelector('.geen-beeld').firstChild.textContent) })));
 export const tekst = (p, s) => p.textContent(s);
+
+/* gebaren met echte aanraakgebeurtenissen */
+export async function vinger(p, stappen, na = 450) {
+  const cdp = (p.cdp ??= await p.context().newCDPSession(p)), stuur = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await stuur('touchStart', stappen[0]);
+  for (const s of stappen.slice(1)) { await stuur('touchMove', s); await p.waitForTimeout(12); }
+  await stuur('touchEnd', []); await p.waitForTimeout(na);
+}
+const lijn = (x, y, X, Y, n = 8) => Array.from({ length: n + 1 }, (_, i) => [{ x: x + ((X - x) * i) / n, y: y + ((Y - y) * i) / n, id: 1 }]);
+export const veeg = { links: (p) => vinger(p, lijn(300, 330, 80, 335)), rechts: (p) => vinger(p, lijn(80, 330, 300, 335)), omlaag: (p) => vinger(p, lijn(200, 250, 205, 520)) };
+export const knijpUit = (p) => vinger(p, Array.from({ length: 9 }, (_, i) => [{ x: 180 - i * 10, y: 330, id: 1 }, { x: 210 + i * 10, y: 330, id: 2 }]));
+export const tik = async (p, x = 195, y = 330, na = 700) => { await p.touchscreen.tap(x, y); await p.waitForTimeout(na); };
+export const tikTegel = async (p, n) => { await p.tap(`.tegel[data-n="${n}"]`); await p.waitForTimeout(400); };
+export const terug = async (p) => { await p.goBack(); await p.waitForTimeout(400); };
+/** Wat er nu te zien is. */
+export const beeld = (p) => p.evaluate(() => {
+  const v = document.getElementById('viewer');
+  if (!v.classList.contains('open')) return { scherm: 'galerij' };
+  const r = document.querySelectorAll('.dia')[1].querySelector('.doek').getBoundingClientRect(), info = document.getElementById('info').classList.contains('open');
+  return { scherm: info ? 'info' : v.classList.contains('vol') ? 'vol' : 'ezel', titel: document.querySelector('#bordje b').textContent, b: Math.round(r.width), h: Math.round(r.height), ezel: getComputedStyle(document.getElementById('zaal')).visibility };
+});
