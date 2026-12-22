@@ -3,7 +3,7 @@
 Zelf gedaan door Claude, tegen E-701 t/m E-705 en S-701 t/m S-711.
 
 1. **Eisen en scenario's:** alles gebouwd, elk scenario heeft een test. De tests zijn vooraf geschreven en faalden waar het gedrag nieuw is.
-2. **Gedrag buiten de delta-SRS:** geen. Of de app de stand van het raster onthoudt, is voorgelegd als B-071.
+2. **Gedrag buiten de delta-SRS:** geen. Of de app de stand van het raster onthoudt, is besloten in B-071.
 3. **Los live:** ja.
 4. **Woorden:** volgens de begrippenlijst.
 

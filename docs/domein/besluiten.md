@@ -42,5 +42,6 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-039 | Terug gaat van volledig scherm eerst naar de ezel, dan naar de galerij; swipen blijft op volledig scherm. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
 | B-041 | Bij het importeren van een back-up blijft een datum die al op het toestel staat. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
 | B-042 | Met het filter alleen favorieten aan zoekt de app alleen in de favorieten. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
+| B-071 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Keuze PO. | [Beweging](../features/2026-12-beweging/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.

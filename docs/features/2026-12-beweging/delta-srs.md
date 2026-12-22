@@ -1,6 +1,8 @@
 # Delta-SRS: Beweging
 
-Status: gebouwd op verzoek van de PO in de chat, zonder aparte afstemronde. Wacht op akkoord bij de PR.
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
+Gebouwd op verzoek van de PO in de chat, zonder aparte afstemronde.
 
 Openen, swipen, zoomen en bladeren door het raster voelen als één doorlopende beweging. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Nummers beginnen bij 700, omdat een andere feature tegelijk loopt.
 

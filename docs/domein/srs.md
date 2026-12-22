@@ -86,7 +86,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-201 | De galerij toont alle werken in een raster met thumbnails, gegroepeerd per bezoek, nieuwste eerst. Een werk met meer bezoeken staat onder elk bezoek. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
+| E-201 | De galerij toont alle werken in een raster met thumbnails (aantal kolommen: E-704), gegroepeerd per bezoek, nieuwste eerst. Een werk met meer bezoeken staat onder elk bezoek. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
 | E-202 | Afbeeldingen laden zonder dat het raster verspringt. | Must |
 | E-203 | Werken met status nakijken zijn herkenbaar in de galerij. | Must |
 | E-204 | De app, collectiedata en thumbnails werken offline. | Must |
@@ -96,6 +96,8 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-208 | Een werk zonder afbeelding krijgt een vlak met titel en kunstenaar, in de galerij en in de viewer. | Must |
 | E-209 | De app heeft een eenvoudig eigen logo (SVG) en de iconen die Android voor een app nodig heeft: 192, 512 en maskable. | Must |
 | E-210 | Na een levering geeft Claude in de chat een link met de bezoekdatum. Tikt de PO erop, dan bewaart de app de datum bij die werken, alleen op het toestel. De datum wordt nooit naar een server gestuurd en verdwijnt na het opslaan uit de adresbalk. | Must |
+| E-704 | Knijpen in de galerij verandert het aantal kolommen, op een telefoon van één tot vier. Het werk onder de vingers blijft daar. Bij smalle kolommen vallen titel en jaartal weg. | Must |
+| E-705 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Should |
 
 ### Scenario’s
 
@@ -115,6 +117,9 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-212 (E-210, E-201) | De zes werken staan onder “Datum onbekend” | De PO op de link in de chat tikt | Staan ze onder het museum en de bezoekdatum, ook als de PO de app later vanaf het beginscherm opent |
 | S-213 (E-210) | Een link die al is gebruikt, of een beschadigde link | De PO erop tikt | Komt er geen dubbel bezoek. Een beschadigde link geeft een melding en verandert niets |
 | S-214 (E-210, E-205) | Een app die de nieuwe werken nog niet heeft geladen | De PO op de link tikt | Bewaart de app de datum, en verschijnt die zodra de werken er zijn |
+| S-708 (E-704) | De galerij met twee kolommen | De PO uit elkaar en weer dicht knijpt | Zijn er eerst minder en dan meer kolommen, van één tot vier, en opent er geen werk |
+| S-709 (E-704) | Een werk onder de vingers | De PO knijpt | Blijft dat werk in beeld |
+| S-710 (E-705) | De PO koos drie kolommen | De PO de app opnieuw opent | Zijn er weer drie kolommen |
 
 ## Werk bekijken
 
@@ -135,6 +140,9 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-311 | Bekeken grote afbeeldingen blijven offline beschikbaar. | Should |
 | E-312 | Raakvlakken zijn minimaal 44 pixels. Als het toestel om minder beweging vraagt, zijn er geen bewegende overgangen. | Must |
 | E-313 | Scrollen door de galerij, swipen, zoomen en overgangen voelen soepel op de telefoon van de PO. De maatstaf is de beleving van Woordweb (etymos) en Wereldkaart (orbis). De PO beoordeelt dit in een test. | Should |
+| E-701 | Tikken op een werk laat het vanaf zijn plek in de galerij naar de ezel groeien. Bij sluiten gaat het terug naar zijn plek, ook als de PO intussen naar een ander werk swipete. Staat het werk niet meer in de lijst, dan vervaagt het. | Must |
+| E-702 | Bij omlaag vegen op de ezel volgt het schilderij de vinger en wordt de galerij zichtbaar. Laat de PO te vroeg los, dan veert het terug op de ezel. | Must |
+| E-703 | Swipen, zoomen en verschuiven houden na het loslaten hun snelheid en veren naar hun plek. De PO kan een beweging halverwege oppakken. | Should |
 
 ### Scenario’s
 
@@ -157,6 +165,14 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-315 (E-313) | De app op de telefoon van de PO, met Woordweb en Wereldkaart ernaast | De PO scrollt, een werk opent, swipet en zoomt | Vindt de PO het net zo soepel |
 | S-316 (E-303) | Een werk op de ezel | De PO één keer op het schilderij tikt | Vult het schilderij het scherm, zonder ezel, zaal en knoppen, en is het te zoomen |
 | S-317 (E-302, E-304) | Een werk op volledig scherm | De PO naar het volgende werk swipet en twee keer op de terugknop drukt | Blijft het volgende werk op volledig scherm, komt daarna de ezel en dan de galerij |
+| S-701 (E-701) | De galerij | De PO op een werk tikt | Begint het schilderij op zijn plek in de galerij en eindigt het op de ezel |
+| S-702 (E-701) | De viewer, geopend op het eerste werk | De PO naar het volgende werk swipet en sluit | Beweegt dat werk naar zijn eigen plek in de galerij |
+| S-703 (E-701) | Het filter alleen favorieten | De PO in de viewer het hartje weghaalt en sluit | Vervaagt het werk en is de galerij te bedienen |
+| S-704 (E-701) | Een werk dat nog aan het openen of sluiten is | De PO meteen terug drukt, of meteen een ander werk opent | Klopt het scherm, en is er geen werk verdwenen uit de galerij |
+| S-705 (E-702) | Een werk op de ezel | De PO het een stukje omlaag sleept en loslaat | Volgt het de vinger, schijnt de galerij door en veert het terug |
+| S-706 (E-703) | Een ingezoomd werk | De PO het een zet geeft en loslaat | Glijdt het door en blijft het binnen beeld |
+| S-707 (E-703) | Een werk dat na een swipe nog beweegt | De PO het vastpakt en verder swipet | Gaat het zonder sprong verder vanaf waar het was |
+| S-711 (E-701 t/m E-704) | Een toestel dat om minder beweging vraagt | De PO opent, swipet, sluit en knijpt | Staat alles meteen op zijn plek |
 
 ## Persoonlijk en installeren
 
@@ -241,7 +257,6 @@ Bewust niet gebouwd:
 
 | Onderdeel | Waarom later |
 | --- | --- |
-| Raster knijpen, vloeiend openen, veerphysics | Beter af te stellen als de basis op de telefoon is gebruikt |
 | Zelf corrigeren in de app | Vraagt eerst een keuze over botsingen met nieuwe collectiedata |
 | Groeperen op kunstenaar, museum of eeuw | Alle werken zijn nu van één kunstenaar, uit één museum en één eeuw |
 | Kunstenaarspagina’s met portret | Zelfde reden |

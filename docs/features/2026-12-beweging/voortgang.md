@@ -1,7 +1,7 @@
 # Voortgang: Beweging
 
 ## Stand
-Gebouwd, wacht op akkoord van de PO na een test op de telefoon. Daarna B-071 beslissen en overdragen naar `docs/domein/srs.md`.
+Klaar: PR 6 gemerged, live en overgedragen naar `docs/domein/srs.md`. B-071 is besloten. De PO probeert het nog op de telefoon.
 
 ## PR's
 - Branch: `claude/beweging`. Review: `review-01.md`.
