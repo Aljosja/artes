@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.werk/
+# foto's van de PO horen nooit in git
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.heic
+*.HEIC
+*.dng

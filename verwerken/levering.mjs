@@ -1,0 +1,52 @@
+// Verwerkt een levering. Werkwijze: .claude/skills/verwerk-levering/SKILL.md
+//   node verwerken/levering.mjs zoek Q24022746             kandidaten voor een vrije afbeelding
+//   node verwerken/levering.mjs verwerk .werk/levering.json
+//   node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}' [--lost-op]
+//   node verwerken/levering.mjs verwijder <werk-ID>
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { haal, wikidata, commons, commonsVoor } from './bronnen.mjs';
+import { verwerk, corrigeer, verwijder, licentieToegestaan } from './samenvoegen.mjs';
+import { formaten, rechtzetten } from './afbeelding.mjs';
+import { rapport } from './rapport.mjs';
+import { maakLink } from '../app/js/bezoeklink.js';
+
+const PAD = 'data/collectie.json', IMG = 'data/img';
+const lees = () => (existsSync(PAD) ? JSON.parse(readFileSync(PAD, 'utf8')) : { versie: 1, bezoeken: {}, werken: [], verwijderd: [] });
+const schrijf = (c) => { mkdirSync(IMG, { recursive: true }); writeFileSync(PAD, JSON.stringify(c, null, 2) + '\n'); };
+
+async function verwerkLevering(bestand) {
+  const invoer = JSON.parse(readFileSync(bestand, 'utf8')), storingen = new Map();
+  const gevonden = await wikidata(invoer.waarnemingen.map((w) => w.q).filter(Boolean));
+  const waarnemingen = [];
+  for (const w of invoer.waarnemingen) {
+    let afbeelding = null;
+    if (w.commons) try { afbeelding = { ...(await commons(w.commons)), komtOvereen: w.komtOvereen === true, bestandOpSchijf: w.opSchijf }; } catch (e) { storingen.set(w, `De afbeelding kon niet worden opgezocht (${e.message})`); }
+    else if (w.eigen) afbeelding = { soort: 'eigen', komtOvereen: true, bron: 'Eigen opname', ...w.eigen };
+    waarnemingen.push({ ...w, gevonden: w.q || w.museum ? { ...gevonden[w.q], ...w.museum } : null, afbeelding });
+  }
+  const r = verwerk(lees(), { ...invoer, waarnemingen });
+  for (const [i, regel] of r.regels.entries()) {
+    const werk = r.collectie.werken.find((x) => x.id === regel.id), a = werk.afbeelding, storing = storingen.get(invoer.waarnemingen[i]);
+    if (storing) regel.meldingen.push(storing);
+    if (!a || a.kleur) continue; // geen afbeelding, of al eerder opgeslagen
+    try {
+      const bron = a.soort === 'eigen' ? await rechtzetten(readFileSync(a.foto), a.hoeken) : a.bestandOpSchijf ? readFileSync(a.bestandOpSchijf) : Buffer.from(await (await haal(a.url)).arrayBuffer());
+      const f = await formaten(bron);
+      mkdirSync(IMG, { recursive: true });
+      for (const [naam, b] of Object.entries(f.bestanden)) writeFileSync(`${IMG}/${werk.id}-${naam}.webp`, b);
+      werk.afbeelding = { soort: a.soort, breedte: f.breedte, hoogte: f.hoogte, kleur: f.kleur, bron: a.bron, ...(a.soort === 'vrij' && { maker: a.maker, licentie: a.licentie, ...(a.licentieUrl && { licentieUrl: a.licentieUrl }), link: a.link }) };
+    } catch (e) { delete werk.afbeelding; regel.meldingen.push(`De afbeelding kon niet worden opgehaald (${e.message})`); }
+  }
+  schrijf(r.collectie);
+  const link = maakLink(r.datums);
+  console.log(rapport(r) + (link ? `\n\nLink voor de bezoekdatum (alleen in de chat, nooit in de repo):\n${link}` : ''));
+}
+
+const [opdracht, a, b, c] = process.argv.slice(2);
+try { execFileSync('git', ['config', 'core.hooksPath', '.githooks']); } catch { /* geen git */ }
+if (opdracht === 'zoek') for (const k of await commonsVoor(a)) console.log(`${licentieToegestaan(k.licentie) ? 'mag ' : 'NIET'} ${k.licentie} ${k.breedte}x${k.hoogte} ${k.bestand}`);
+else if (opdracht === 'verwerk') await verwerkLevering(a);
+else if (opdracht === 'corrigeer') { schrijf(corrigeer(lees(), a, JSON.parse(b), c === '--lost-op')); console.log('Correctie vastgelegd.'); }
+else if (opdracht === 'verwijder') { schrijf(verwijder(lees(), a)); for (const f of ['groot', 'middel', 'thumb']) rmSync(`${IMG}/${a}-${f}.webp`, { force: true }); console.log('Werk verwijderd.'); }
+else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | verwijder'); process.exit(1); }
