@@ -9,6 +9,9 @@
     },
     "van-gogh-museum-1": {
       "geziensIn": "Van Gogh Museum"
+    },
+    "rijksmuseum-2": {
+      "geziensIn": "Rijksmuseum"
     }
   },
   "werken": [
@@ -1832,6 +1835,660 @@
       "bezoeken": [
         "van-gogh-museum-1"
       ]
+    },
+    {
+      "id": "het-paradijs",
+      "titel": "Het paradijs",
+      "alternatieveTitels": [
+        "Paradise"
+      ],
+      "kunstenaar": {
+        "naam": "Herri met de Bles",
+        "q": "Q677006",
+        "geboren": 1510,
+        "overleden": 1555
+      },
+      "datering": {
+        "tekst": "1545",
+        "jaar": 1545
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "46,6 × 45,5 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-780",
+      "q": "Q17322898",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-780",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2306,
+        "hoogte": 2400,
+        "kleur": "#473b24",
+        "bron": "Wikimedia Commons",
+        "maker": "Herri met de Bles",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Herri_met_de_Bles_-_Het_paradijs_-_SK-A-780_-_Rijksmuseum.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "chaos",
+      "titel": "Chaos",
+      "kunstenaar": {
+        "naam": "George Frederic Watts",
+        "q": "Q183245",
+        "geboren": 1817,
+        "overleden": 1904
+      },
+      "datering": {
+        "tekst": "omstreeks 1875",
+        "jaar": 1875
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "304,8 × 106,7 cm",
+      "eigenaar": "Tate",
+      "inventarisnummer": "NG1647",
+      "q": "Q18685642",
+      "museumUrl": "http://www.tate.org.uk/art/artworks/watts-chaos-n01647",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 818,
+        "kleur": "#6b4e40",
+        "bron": "Wikimedia Commons",
+        "maker": "Workshop of George Frederic Watts",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Assistants_and_George_Frederic_Watts_-_Chaos_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "minerva-en-arachne",
+      "titel": "Minerva en Arachne",
+      "alternatieveTitels": [
+        "Minerva y Aracne",
+        "Arachne and Minerva"
+      ],
+      "kunstenaar": {
+        "naam": "Luca Giordano",
+        "q": "Q332494",
+        "geboren": 1634,
+        "overleden": 1705
+      },
+      "datering": {
+        "tekst": "1695",
+        "jaar": 1695
+      },
+      "eigenaar": "Koninklijk klooster van El Escorial",
+      "bron": "Wikimedia Commons",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 2070,
+        "kleur": "#756959",
+        "bron": "Wikimedia Commons",
+        "maker": "Aliaksei Lastouski",
+        "licentie": "CC0",
+        "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "link": "https://commons.wikimedia.org/wiki/File:Luca_Giordano._Arachne_and_Minerva.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "jupiter-en-io",
+      "titel": "Jupiter en Io",
+      "alternatieveTitels": [
+        "Jupiter and Io"
+      ],
+      "kunstenaar": {
+        "naam": "Antonio da Correggio",
+        "q": "Q8457",
+        "geboren": 1489,
+        "overleden": 1534
+      },
+      "datering": {
+        "tekst": "1530",
+        "jaar": 1530
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "162 × 73,5 cm",
+      "eigenaar": "Kunsthistorisches Museum",
+      "inventarisnummer": "GG_274",
+      "q": "Q700834",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1036,
+        "hoogte": 2400,
+        "kleur": "#514431",
+        "bron": "Wikimedia Commons",
+        "maker": "Antonio Allegri, called Correggio 1489/95 (italian) Born in Correggio. Died in Correggio. Details on Google Art Project",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Antonio_Allegri,_called_Correggio_-_Jupiter_and_Io_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "pygmalion-en-galatee",
+      "titel": "Pygmalion en Galatée",
+      "alternatieveTitels": [
+        "Pygmalion and Galatea"
+      ],
+      "kunstenaar": {
+        "naam": "Jean-Léon Gérôme",
+        "q": "Q212499",
+        "geboren": 1824,
+        "overleden": 1904
+      },
+      "datering": {
+        "tekst": "1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "88,9 × 68,6 cm",
+      "eigenaar": "Metropolitan Museum of Art",
+      "inventarisnummer": "27.200",
+      "q": "Q17305070",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1895,
+        "hoogte": 2400,
+        "kleur": "#4e3a1f",
+        "bron": "Wikimedia Commons",
+        "maker": "Jean-Léon Gérôme",
+        "licentie": "CC0",
+        "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "link": "https://commons.wikimedia.org/wiki/File:Pygmalion_and_Galatea_MET_DT1969.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "apollo-en-marsyas",
+      "titel": "Apollo en Marsyas",
+      "alternatieveTitels": [
+        "Apolo y Marsias",
+        "Apollo and Marsyas"
+      ],
+      "kunstenaar": {
+        "naam": "Luca Giordano",
+        "q": "Q332494",
+        "geboren": 1634,
+        "overleden": 1705
+      },
+      "datering": {
+        "tekst": "1696",
+        "jaar": 1696
+      },
+      "eigenaar": "Koninklijk klooster van El Escorial",
+      "bron": "Wikimedia Commons",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2237,
+        "hoogte": 2400,
+        "kleur": "#7b6259",
+        "bron": "Wikimedia Commons",
+        "maker": "Aliaksei Lastouski",
+        "licentie": "CC0",
+        "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "link": "https://commons.wikimedia.org/wiki/File:Luca_Giordano._Apollo_and_Marsyas.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "tobit-en-anna-met-het-bokje",
+      "titel": "Tobit en Anna met het bokje",
+      "alternatieveTitels": [
+        "Tobit and Anna with the Kid"
+      ],
+      "kunstenaar": {
+        "naam": "Rembrandt van Rijn",
+        "q": "Q5598",
+        "geboren": 1606,
+        "overleden": 1669
+      },
+      "datering": {
+        "tekst": "1626",
+        "jaar": 1626
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "39,5 × 30 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-4717",
+      "q": "Q16610825",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-4717",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1813,
+        "hoogte": 2400,
+        "kleur": "#503925",
+        "bron": "Wikimedia Commons",
+        "maker": "Rembrandt",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_154.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "het-visioen-van-zacharias-in-de-tempel",
+      "titel": "Het visioen van Zacharias in de tempel",
+      "alternatieveTitels": [
+        "The Vision of Zacharias in the Temple"
+      ],
+      "kunstenaar": {
+        "naam": "Rembrandt van Rijn",
+        "q": "Q5598",
+        "geboren": 1606,
+        "overleden": 1669
+      },
+      "datering": {
+        "tekst": "1633",
+        "jaar": 1633
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "58 × 48 cm",
+      "eigenaar": "Particuliere collectie, langdurig in bruikleen bij het Rijksmuseum",
+      "q": "Q21856038",
+      "museumUrl": "https://www.rijksmuseum.nl/en/stories/story/a-new-rembrandt-discovered",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1997,
+        "hoogte": 2400,
+        "kleur": "#1b1208",
+        "bron": "Wikimedia Commons",
+        "maker": "Rembrandt",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Zacharius-vis-high-res-sRGB.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar",
+        "museumUrl"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1,
+        "museumUrl": 1
+      }
+    },
+    {
+      "id": "oude-lezende-vrouw-waarschijnlijk-de-profetes-hanna",
+      "titel": "Oude lezende vrouw, waarschijnlijk de profetes Hanna",
+      "alternatieveTitels": [
+        "An Old Woman Reading, Probably the Prophetess Hannah"
+      ],
+      "kunstenaar": {
+        "naam": "Rembrandt van Rijn",
+        "q": "Q5598",
+        "geboren": 1606,
+        "overleden": 1669
+      },
+      "datering": {
+        "tekst": "1631",
+        "jaar": 1631
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "60 × 48 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-3066",
+      "q": "Q11827829",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-3066",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1914,
+        "hoogte": 2400,
+        "kleur": "#2a1f14",
+        "bron": "Wikimedia Commons",
+        "maker": "Rembrandt",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Oude_lezende_vrouw,_waarschijnlijk_de_profetes_Hanna_Rijksmuseum_SK-A-3066.jpeg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "jeremia-treurend-over-de-verwoesting-van-jeruzalem",
+      "titel": "Jeremia treurend over de verwoesting van Jeruzalem",
+      "alternatieveTitels": [
+        "Jeremiah Lamenting the Destruction of Jerusalem"
+      ],
+      "kunstenaar": {
+        "naam": "Rembrandt van Rijn",
+        "q": "Q5598",
+        "geboren": 1606,
+        "overleden": 1669
+      },
+      "datering": {
+        "tekst": "1630",
+        "jaar": 1630
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "58 × 46 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-3276",
+      "q": "Q740212",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-3276",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1888,
+        "hoogte": 2400,
+        "kleur": "#2f2419",
+        "bron": "Wikimedia Commons",
+        "maker": "Rembrandt",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Jeremia_treurend_over_de_verwoesting_van_Jeruzalem_Rijksmuseum_SK-A-3276.jpeg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "schuttersmaaltijd-ter-viering-van-de-vrede-van-munster",
+      "titel": "Schuttersmaaltijd ter viering van de Vrede van Munster",
+      "alternatieveTitels": [
+        "Banquet at the Crossbowmen’s Guild in Celebration of the Treaty of Münster"
+      ],
+      "kunstenaar": {
+        "naam": "Bartholomeus van der Helst",
+        "q": "Q380704",
+        "geboren": 1613,
+        "overleden": 1670
+      },
+      "datering": {
+        "tekst": "1648",
+        "jaar": 1648
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "232 × 547 cm",
+      "eigenaar": "Amsterdam Museum",
+      "inventarisnummer": "SK-C-2",
+      "q": "Q17341692",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-C-2",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 993,
+        "kleur": "#3c362a",
+        "bron": "Wikimedia Commons",
+        "maker": "Bartholomeus van der Helst",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Schuttersmaaltijd_ter_viering_van_de_Vrede_van_Munster_Rijksmuseum_SK-C-2.jpeg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "riviergezicht-bij-maanlicht",
+      "titel": "Riviergezicht bij maanlicht",
+      "alternatieveTitels": [
+        "River View by Moonlight"
+      ],
+      "kunstenaar": {
+        "naam": "Aert van der Neer",
+        "q": "Q381801",
+        "geboren": 1600,
+        "overleden": 1677
+      },
+      "datering": {
+        "tekst": "omstreeks 1650",
+        "jaar": 1650
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "55 × 103 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-3245",
+      "q": "Q17334097",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-3245",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1292,
+        "kleur": "#4e4236",
+        "bron": "Wikimedia Commons",
+        "maker": "Aert van der Neer",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Riviergezicht_bij_maanlicht_Rijksmuseum_SK-A-3245.jpeg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "het-ponteveer",
+      "titel": "Het ponteveer",
+      "alternatieveTitels": [
+        "The Cattle Ferry"
+      ],
+      "kunstenaar": {
+        "naam": "Esaias van de Velde",
+        "q": "Q467361",
+        "geboren": 1587,
+        "overleden": 1630
+      },
+      "datering": {
+        "tekst": "1622",
+        "jaar": 1622
+      },
+      "techniek": "olieverf op doek op paneel",
+      "afmetingen": "75,5 × 113 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-1293",
+      "q": "Q17323975",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-1293",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1290,
+        "kleur": "#5d5c4a",
+        "bron": "Wikimedia Commons",
+        "maker": "Esaias van de Velde",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Het_ponteveer_Rijksmuseum_SK-A-1293.jpeg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
+    },
+    {
+      "id": "jezus-onder-de-schriftgeleerden",
+      "titel": "Jezus onder de schriftgeleerden",
+      "alternatieveTitels": [
+        "Christ among the Doctors"
+      ],
+      "kunstenaar": {
+        "naam": "Orazio Borgianni",
+        "q": "Q2265356",
+        "geboren": 1574,
+        "overleden": 1616
+      },
+      "datering": {
+        "tekst": "1609",
+        "jaar": 1609
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "78,2 × 104,6 cm",
+      "eigenaar": "Rijksmuseum Amsterdam",
+      "inventarisnummer": "SK-C-1709",
+      "q": "Q17347692",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-C-1709",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1422,
+        "kleur": "#2e1d10",
+        "bron": "Wikimedia Commons",
+        "maker": "Orazio Borgianni",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Orazio_Borgianni_-_Jezus_onder_de_schriftgeleerden_-_SK-C-1709_-_Rijksmuseum.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "de-zondeval",
+      "titel": "De zondeval",
+      "alternatieveTitels": [
+        "The Fall of Man"
+      ],
+      "kunstenaar": {
+        "naam": "Cornelis Cornelisz. van Haarlem",
+        "q": "Q442484",
+        "geboren": 1562,
+        "overleden": 1638
+      },
+      "datering": {
+        "tekst": "1592",
+        "jaar": 1592
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "273 × 220 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "SK-A-129",
+      "q": "Q17319828",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/SK-A-129",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1948,
+        "hoogte": 2400,
+        "kleur": "#5e533c",
+        "bron": "Wikimedia Commons",
+        "maker": "Cornelis van Haarlem",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Cornelis_van_Haarlem_-_De_zondeval.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "eigenaar"
+      ],
+      "correctieTelling": {
+        "eigenaar": 1
+      }
     }
   ],
   "verwijderd": []
