@@ -1,6 +1,8 @@
 # Delta-SRS: Beelden
 
-Status: variant en regel gekozen door de PO na het prototype. Wacht op akkoord bij de PR.
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
+Variant en regel gekozen door de PO na het prototype.
 
 Een beeld is ruimtelijk en hoort niet op een schildersezel. De app zet het op een sokkel in dezelfde zaal. Aanleiding: beelden zoals in de Vaticaanse Musea, vaak heel oud en zonder bekende maker. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Nummers beginnen bij 801 en B-080.
 

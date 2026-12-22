@@ -1,10 +1,10 @@
 # Voortgang: Beelden
 
 ## Stand
-Gebouwd en akkoord van de PO. Geen open vragen. Na de merge: overdragen naar `docs/domein/srs.md`.
+Klaar: op `main`, akkoord van de PO, overgedragen naar `docs/domein/srs.md`. Geen open vragen.
 
 ## PR's
-- Branch: `claude/beelden`. Review: `review-01.md`.
+- [PR 12](https://github.com/Aljosja/artes/pull/12), gemerged. Review: `review-01.md`.
 - Eisen: E-801 t/m E-808. Scenario's: S-801 t/m S-813, allemaal met test.
 - Vier beelden in de collectie: twee gezien in het Rijksmuseum, twee in de Galleria dell'Accademia. Alle vier staan op de sokkel.
 

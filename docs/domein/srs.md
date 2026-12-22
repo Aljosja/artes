@@ -37,7 +37,11 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-110 | Elk werk krijgt de status bevestigd of nakijken, met een reden. Zonder vrije afbeelding is een werk bevestigd als bordje en bron overeenkomen op titel en kunstenaar. Klopt het werk maar verschilt een detail, zoals de datering, dan geldt het bordje, is de status bevestigd en meldt het rapport het verschil. | Must |
 | E-111 | De PO noemt bij een levering het museum en de datum. Die gelden voor alle foto’s, tenzij de PO per foto iets anders zegt. Ontbreekt er iets, dan kijkt Claude in de EXIF en vraagt het anders één keer. Wat dan nog ontbreekt, blijft leeg. Wijkt de EXIF af, dan geldt wat de PO zegt. Het museum komt in de collectiedata. De bezoekdatum niet: die geeft Claude mee in een link in de chat (E-210). | Must |
 | E-112 | Eigenaar en gezien in zijn aparte gegevens. | Must |
-| E-113 | Zonder vrije afbeelding gebruikt Claude een eigen opname, maar alleen als de kunstenaar meer dan 70 jaar geleden is overleden. Anders, of als dat onbekend is, komt er geen afbeelding, wel de gegevens en als het kan een link naar het museum. | Must |
+| E-113 | Zonder vrije afbeelding gebruikt Claude een eigen opname, maar alleen als de kunstenaar meer dan 70 jaar geleden is overleden. Anders, of als dat onbekend is (uitzondering: E-804), komt er geen afbeelding, wel de gegevens en als het kan een link naar het museum. | Must |
+| E-804 | Een eigen opname mag ook als het werk van vóór 1800 is en niet bekend is wanneer de kunstenaar overleed. | Must |
+| E-805 | Claude legt vast of een werk een beeld is, uit Wikidata of door zelf te kijken, en knipt een beeld uit. Claude bekijkt elke uitsnede; lukt het niet netjes, dan komt er geen. | Must |
+| E-807 | Een eigen opname van een beeld is bijgesneden en toont geen herkenbare bezoekers. | Must |
+| E-808 | Oud werk (vóór 1800) met een eigen opname, waarvan bordje en bron geen kunstenaar noemen, is bevestigd als ze overeenkomen op titel of inventarisnummer. | Must |
 | E-114 | Bestanden in de repo bevatten geen EXIF, GPS, XMP of bezoekdatum. Een controle houdt een commit tegen als dat wel zo is. | Must |
 | E-115 | Afbeeldingen zijn er in groot (circa 2400 pixels, niet vergroot), middel en thumbnail, in WebP. | Must |
 | E-116 | Verzoeken aan bronnen noemen het adres van de repo als contactinfo, gaan een voor een, en wachten bij een 429-fout voordat ze opnieuw proberen. | Must |
@@ -78,6 +82,11 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-124 (E-121) | Een werk op nakijken omdat de kunstenaar onbekend is | De PO eerst het jaartal corrigeert en later de kunstenaar noemt | Blijft het werk eerst op nakijken, en wordt het daarna bevestigd met als reden “door de PO” |
 | S-125 (E-118) | Een werk dat al in de collectie staat | De PO het nog een keer aanlevert met hetzelfde museum en dezelfde datum | Verandert er niets: geen tweede werk en geen tweede bezoek |
 | S-126 (E-110) | Een werk dat Claude herkent, zonder bordje en zonder vrije afbeelding (geen foto) | Claude het werk verwerkt | Is de status nakijken, met als reden dat er niets was om mee te vergelijken |
+| S-807 (E-804) | Een eigen opname van een beeld uit de 1e eeuw, zonder bekende kunstenaar | Claude het verwerkt | Komt de eigen opname in de app |
+| S-808 (E-804) | Een eigen opname van een werk uit 1850 of zonder datering, zonder bekende kunstenaar | Claude het verwerkt | Komt er geen afbeelding |
+| S-809 (E-805) | Een foto van een beeld met rommel in de achtergrond | Claude het uitknipt | Blijft alleen het beeld over, met de plek van de voet erbij |
+| S-810 (E-107) | Een vrije afbeelding met CC BY-SA of CC BY-NC zonder versienummer | Claude die beoordeelt | Wordt die geweigerd |
+| S-813 (E-808) | Een eigen opname van een beeld uit de 1e eeuw, zonder kunstenaar op bordje en in de bron | Claude het verwerkt en titel of inventarisnummer overeenkomt | Is de status bevestigd; komt geen van beide overeen, dan nakijken |
 | S-127 (E-122) | Een werk met een favoriet en een notitie | De PO het laat verwijderen en later opnieuw aanlevert | Is het werk eerst weg uit de app, en komt het daarna terug met favoriet en notitie |
 
 ## Galerij
@@ -127,7 +136,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-301 | Tikken op een werk opent de viewer. Het werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
+| E-301 | Tikken op een werk opent de viewer. Een schilderij of ander plat werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
 | E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Geopend vanuit alleen favorieten of een zoekresultaat gaat swipen alleen door de werken in die lijst. | Must |
 | E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. Kwam de PO door te zoomen op volledig scherm, dan brengt helemaal uitzoomen het werk terug op de ezel. Na één tik blijft het op volledig scherm. | Must |
 | E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. Op volledig scherm gaat de eerste keer terug naar de ezel. | Must |
@@ -143,6 +152,12 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-701 | Tikken op een werk laat het vanaf zijn plek in de galerij naar de ezel groeien. Bij sluiten gaat het terug naar zijn plek, ook als de PO intussen naar een ander werk swipete. Staat het werk niet meer in de lijst, dan vervaagt het. | Must |
 | E-702 | Bij omlaag vegen op de ezel volgt het schilderij de vinger en wordt de galerij zichtbaar. Laat de PO te vroeg los, dan veert het terug op de ezel. | Must |
 | E-703 | Swipen, zoomen en verschuiven houden na het loslaten hun snelheid en veren naar hun plek. De PO kan een beweging halverwege oppakken. | Should |
+| E-801 | Een beeld staat in de viewer uitgeknipt op een geschilderde sokkel. Een buste krijgt een hogere sokkel. | Must |
+| E-802 | Is er van een beeld geen uitsnede, of laadt die niet, dan hangt de hele afbeelding ingelijst aan de wand. Een beeld zonder afbeelding hangt er als vlak met titel en kunstenaar. | Must |
+| E-803 | Op volledig scherm en in de galerij toont de app de hele afbeelding van een beeld, met achtergrond. Info meldt dat voor de sokkel de achtergrond is weggehaald. | Must |
+| E-806 | Dateringen vóór het begin van de jaartelling en dateringen op een eeuw staan leesbaar in de app, zoals “40 v.Chr.” en “2e eeuw”. | Must |
+
+Waar hieronder of hierboven “ezel” staat, geldt dat bij een beeld ook voor de sokkel en de wand.
 
 ### Scenario’s
 
@@ -176,6 +191,14 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-712 (E-303) | Een werk op de ezel, ingezoomd met knijpen of dubbeltikken | De PO helemaal uitzoomt | Staat het werk weer op de ezel, en gaat de terugknop naar de galerij |
 | S-713 (E-303) | Een werk dat met één tik op volledig scherm staat | De PO in- en weer uitzoomt | Blijft het op volledig scherm |
 | S-714 (E-701) | Een werk dat bij het sluiten nog naar zijn plek beweegt | De PO meteen door de galerij scrolt | Scrolt het werk mee en komt het op zijn plek aan, zonder over het scherm te zweven |
+| S-801 (E-801) | Een beeld met uitsnede | De PO erop tikt | Staat het zonder achtergrond op een sokkel, met de voet op de bovenkant, en is er geen ezel |
+| S-802 (E-801) | Een buste en een staand beeld | De PO ze na elkaar opent | Staat de buste op een hogere sokkel |
+| S-803 (E-802) | Een beeld zonder uitsnede | De PO het opent | Hangt de hele afbeelding aan de wand |
+| S-804 (E-802) | Een beeld met uitsnede die niet te laden is, bijvoorbeeld zonder internet | De PO het opent | Hangt de afbeelding aan de wand, zonder foutmelding over de uitsnede |
+| S-805 (E-803) | Een beeld op de sokkel | De PO erop tikt, en daarna op de terugknop drukt | Vult de hele afbeelding het scherm, en staat het beeld daarna weer op de sokkel |
+| S-806 (E-801, E-701) | Een schilderij en een beeld naast elkaar in de galerij | De PO van het een naar het ander swipet en sluit | Staat elk werk op zijn eigen plek: ezel of sokkel, en daarna de galerij |
+| S-811 (E-806) | Een beeld uit 40 v.Chr. en een uit de 2e eeuw | De PO de galerij, info en Vraag aan Claude bekijkt | Staan de dateringen er leesbaar, zonder minteken |
+| S-812 (E-803) | Een beeld met uitsnede | De PO info opent | Staat bij de bron dat de achtergrond is weggehaald |
 
 ## Persoonlijk en installeren
 
