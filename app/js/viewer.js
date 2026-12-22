@@ -1,8 +1,8 @@
-// De viewer: een werk op de ezel, op volledig scherm, zoomen, swipen en sluiten.
+// De viewer: een werk op de ezel (een beeld op een sokkel of aan de wand), op volledig scherm, zoomen, swipen en sluiten.
 // Elke stap is een stap in de geschiedenis (galerij, ezel, volledig scherm, info), zodat de terugknop vanzelf klopt.
 import { $, el, meld } from './dom.js';
 import { geenBeeld } from './galerij.js';
-import { schilderZaal, schilderEzel, RICHEL } from './schilder.js';
+import { schilderZaal, schilderEzel, schilderSokkel, schilderLijst, RICHEL } from './schilder.js';
 import { lees, wijzig } from './opslag.js';
 import { RUST, MAX, zoomOp, binnen, rek } from './zoom.js';
 import { maakVeer } from './veer.js';
@@ -21,10 +21,25 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   const vol = () => viewer.classList.contains('vol');
   const werk = () => lijst[nu];
 
-  /* plaats van het werk op de ezel en op volledig scherm */
+  /* ezel, sokkel of wand */
+  const zonderLos = new Set(); // uitsneden die nu niet te laden zijn
+  const opstelling = (w) => (w.soort !== 'beeld' ? 'ezel' : w.afbeelding?.uitsnede && !zonderLos.has(w.id) ? 'sokkel' : 'wand');
+
+  /* plaats van het werk in de zaal en op volledig scherm */
   function kaderVan(w, opVol = vol()) {
     const { b, h } = scherm(), r = verhouding(w);
     if (opVol) { const kb = Math.min(b, h * r); return { b: kb, h: kb / r, x: (b - kb) / 2, y: (h - kb / r) / 2 }; }
+    const o = opstelling(w), u = w.afbeelding?.uitsnede;
+    if (o === 'sokkel') {
+      // De maat volgt het uitgeknipte beeld; de rest van de afbeelding is hier onzichtbaar en mag buiten het scherm vallen.
+      const q = (u.b * r) / u.h, ruim = Math.max(60, h - RICHEL - 40), hb = Math.min(ruim * (u.buste ? 0.62 : 1), Math.min(b - (u.buste ? 150 : 40), 620) / q), bb = hb * q;
+      const top = h - RICHEL - Math.max(0, Math.min(130, (ruim - hb) * 0.6)), kh = hb / u.h, x = (b - bb) / 2, y = top - hb + 4;
+      return { b: kh * r, h: kh, x: x - u.x * kh * r, y: y - u.y * kh, beeld: { b: bb, h: hb, x, y }, sokkel: { midden: x + (bb * (u.voet[0] + u.voet[1])) / 2, breed: bb * (u.voet[1] - u.voet[0]), top } };
+    }
+    if (o === 'wand') {
+      const ruim = h - RICHEL - 24, kb = Math.max(60, Math.min(b - 84, 620, (ruim - 72) * r));
+      return { b: kb, h: kb / r, x: (b - kb) / 2, y: 72 + Math.max(0, ruim - 72 - kb / r) / 2 };
+    }
     const kb = Math.max(60, Math.min(b - 44, 620, (h - RICHEL - 62) * r));
     return { b: kb, h: kb / r, x: (b - kb) / 2, y: h - RICHEL - kb / r };
   }
@@ -37,8 +52,8 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     zaalSleutel = s; ezels.clear(); $('zaal').replaceChildren(schilderZaal(b, h, modus()));
   }
   function schilder(w) {
-    const { b, h } = scherm(), k = kaderVan(w, false), s = [k.b | 0, k.y | 0].join();
-    if (!ezels.has(s)) { if (ezels.size > 9) ezels.delete(ezels.keys().next().value); ezels.set(s, schilderEzel(b, h, k, modus())); }
+    const { b, h } = scherm(), k = kaderVan(w, false), o = opstelling(w), s = [o, k.b | 0, k.y | 0, k.sokkel?.midden | 0].join();
+    if (!ezels.has(s)) { if (ezels.size > 9) ezels.delete(ezels.keys().next().value); ezels.set(s, o === 'sokkel' ? schilderSokkel(b, h, k.sokkel, modus()) : o === 'wand' ? schilderLijst(b, h, k, modus()) : schilderEzel(b, h, k, modus())); }
     return ezels.get(s);
   }
   function ezel(w) {
@@ -53,21 +68,35 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     d.n = n;
     if (!w) return Object.assign(d, { leeg: true });
     d.werk = w;
-    d.doek = el('div', { className: 'doek', style: { backgroundColor: w.afbeelding?.kleur ?? '' } }, w.afbeelding ? el('img', { src: w.afbeelding.thumb, alt: w.titel ?? 'Onbekend werk', draggable: false }) : geenBeeld(w));
+    d.foto = el('div', { className: 'foto', style: { backgroundColor: w.afbeelding?.kleur ?? '' } }, w.afbeelding ? el('img', { src: w.afbeelding.thumb, alt: w.titel ?? 'Onbekend werk', draggable: false }) : geenBeeld(w));
+    d.doek = el('div', { className: 'doek' }, d.foto);
     d.append(d.doek); plaats(d);
+    if (opstelling(w) === 'sokkel') uitgeknipt(d);
     return d;
+  }
+  /** Legt de uitsnede over de afbeelding, precies op zijn plek. Lukt dat niet, dan gaat het beeld naar de wand. */
+  function uitgeknipt(d) {
+    const { uitsnede: u, los } = d.werk.afbeelding, i = el('img', { className: 'los', alt: '', draggable: false, style: { left: u.x * 100 + '%', top: u.y * 100 + '%', width: u.b * 100 + '%', height: u.h * 100 + '%' } });
+    i.src = los;
+    i.decode().then(() => { d.doek.append(i); void i.offsetWidth; d.classList.add('uitgeknipt'); }, () => {
+      zonderLos.add(d.werk.id); if (!d.isConnected) return;
+      d.querySelector('.ezel')?.remove();
+      if (d !== dias[1] || !open) return plaats(d);
+      const oud = d.kader; plaats(d); metEzel(d);
+      if (!vol()) { vanaf(oud, d.kader); naarWerk(RUST); }
+    });
   }
   function plaats(d) {
     if (d.leeg) return;
-    d.kader = kaderVan(d.werk);
+    d.kader = kaderVan(d.werk); d.dataset.opstelling = opstelling(d.werk);
     Object.assign(d.doek.style, { left: d.kader.x + 'px', top: d.kader.y + 'px', width: d.kader.b + 'px', height: d.kader.h + 'px', transform: '' });
   }
   const metEzel = (d) => { if (!d.leeg && !d.querySelector('.ezel')) d.prepend(ezel(d.werk)); };
   function laag(d, formaat) {
     const a = d.werk?.afbeelding;
-    if (!a || d.doek.querySelector(`[data-f=${formaat}]`)) return Promise.resolve();
+    if (!a || d.foto.querySelector(`[data-f=${formaat}]`)) return Promise.resolve();
     const i = el('img', { alt: '', draggable: false }); i.dataset.f = formaat; i.src = a[formaat];
-    return i.decode().then(() => { d.doek.append(i); requestAnimationFrame(() => i.classList.add('zichtbaar')); });
+    return i.decode().then(() => { d.foto.append(i); requestAnimationFrame(() => i.classList.add('zichtbaar')); });
   }
   function laadHuidige() {
     const d = dias[1], w = d.werk;
@@ -129,13 +158,15 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   let viaZoom = false; // op volledig scherm gekomen door te zoomen, niet met één tik
   const stand = (extra) => ({ werk: werk().id, vol: vol(), zoom: viaZoom, info: info.isOpen(), corrigeren: corrigeren.isOpen(), ...extra });
   const adres = () => '#werk/' + encodeURIComponent(werk().id);
+  /** Laat het werk staan waar het stond, ook al is zijn plek in rust veranderd. */
+  const vanaf = (oud, nieuw) => zetWerk({ s: (oud.b * z.s) / nieuw.b, x: oud.x + z.x - nieuw.x, y: oud.y + z.y - nieuw.y });
   function wisselVol(aan) {
     if (aan === vol()) return;
-    const d = dias[1], oud = d.kader, oz = z;
+    const d = dias[1], oud = d.kader;
     viewer.classList.toggle('vol', aan); dias.forEach(plaats);
     // Het werk blijft eerst staan waar het stond en beweegt dan naar zijn nieuwe plek.
-    zetWerk({ s: (oud.b * oz.s) / d.kader.b, x: oud.x + oz.x - d.kader.x, y: oud.y + oz.y - d.kader.y });
-    naarWerk(aan ? binnen(z, d.kader, scherm()) : RUST, { snelheid: snel }); snel = null;
+    vanaf(oud, d.kader);
+    naarWerk(aan && viaZoom ? binnen(z, d.kader, scherm()) : RUST, { snelheid: snel }); snel = null;
   }
   function naarVol(zoom = false) { if (!vol() && werk().afbeelding) { viaZoom = zoom; wisselVol(true); history.pushState(stand(), '', adres()); } }
 
@@ -159,7 +190,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     if (deel === null) { viewer.classList.remove('sleept'); viewer.style.removeProperty('--door'); return; }
     viewer.classList.add('sleept'); viewer.style.setProperty('--door', 1 - deel);
   }
-  const opWerk = (p) => { const k = dias[1].kader; return p.x >= k.x && p.x <= k.x + k.b && p.y >= k.y && p.y <= k.y + k.h; };
+  const opWerk = (p) => { const k = dias[1].kader.beeld ?? dias[1].kader; return p.x >= k.x && p.x <= k.x + k.b && p.y >= k.y && p.y <= k.y + k.h; };
 
   viewer.addEventListener('pointerdown', (e) => {
     if (e.button || e.target.closest('button, a')) return;
@@ -262,7 +293,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   function toon(id, werken, n, vanaf) {
     rondAf?.();
     lijst = werken; nu = n ?? Math.max(0, werken.findIndex((w) => w.id === id));
-    open = true; viewer.inert = false; $('galerij').inert = true;
+    open = true; zonderLos.clear(); viewer.inert = false; $('galerij').inert = true;
     gemeten = Object.values(scherm()).join(); bouw();
     if (vanaf) { zetWerk(opPlek(vanaf, dias[1].kader)); verstopPlek(vanaf); }
     void viewer.offsetWidth; viewer.classList.add('open'); document.documentElement.classList.add('vast');

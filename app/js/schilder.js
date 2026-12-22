@@ -56,3 +56,42 @@ export function schilderEzel(b, h, kader, modus) {
   for (const [ky, r] of [[kader.y - 22, 5], [y + 45, 5.5]]) for (const [o, m, t] of [[0, 1, 3], [-1.5, 0.42, 0]]) { x.fillStyle = rgb(V.hout[t], 0); x.beginPath(); x.arc(c + o, ky + o, r * m, 0, 7); x.fill(); }
   return k.doek;
 }
+
+/* sokkel voor een beeld, en een lijst voor een beeld zonder uitsnede */
+const STEEN = { licht: hex('#fffaf0 #f3ebe4 #e0d7dc #c3b9cd #9d92b3'), donker: hex('#a7a0b2 #87819a #6b6785 #514e6e #3a3856') };
+
+function vlak(k, x0, y0, b, h, toon, dicht = 26) {
+  const { x, R } = k; x.save(); x.beginPath(); x.rect(x0, y0, b, h); x.clip();
+  x.fillStyle = rgb(k.S[Math.round(toon(0.5, 0.5) * 4)], 0); x.fillRect(x0, y0, b, h);
+  for (let i = 0; i < (b * h) / dicht; i++) { const u = R(), v = R(); k.toets(x0 + u * b, y0 + v * h, (h > b ? 1.45 : 0.05) + (R() - 0.5) * 0.7, 9 + R() * 11, 4 + R() * 2.5, k.tint(k.S, klem(toon(u, v), 0, 1)), (R() - 0.5) * 2); }
+  x.restore();
+}
+
+/** Sokkel onder een beeld. midden en breed: waar de voet van het beeld staat. top: bovenkant van de sokkel. */
+export function schilderSokkel(b, h, { midden, breed, top }, modus) {
+  const k = kwast(b, h, 41), { x, R } = k, V = VERF[modus]; k.S = STEEN[modus];
+  const voet = h - VOET, w = klem(breed + 14, 84, b - 24), s = w - 18, l = midden - w / 2, hoog = voet - top;
+  for (let i = 0; i < 130; i++) { const u = R(); k.toets(midden + 10 + (u - 0.36) * (w + 60), voet + 1 + (R() - 0.5) * 15, (R() - 0.5) * 0.15, 14 + R() * 14, 4.5, k.kies(V.schaduw)); }
+  const rond = (u, v) => 0.12 + u * 0.55 + v * 0.1;
+  vlak(k, l + 9, top + 12, s, hoog - 24, rond);
+  // schaduw van de plaat op de schacht
+  for (let px = l + 10; px < l + 9 + s; px += 6) k.toets(px, top + 18, (R() - 0.5) * 0.2, 12, 5, k.tint(k.S, 0.55 + ((px - l) / w) * 0.4));
+  vlak(k, l, top, w, 14, (u) => 0.02 + u * 0.4, 14);
+  vlak(k, l - 1, voet - 14, w + 2, 15, (u) => 0.1 + u * 0.55, 14);
+  // licht op de bovenrand, en de schaduw van het beeld zelf
+  for (let px = l + 5; px < l + w - 4; px += 8) k.toets(px, top + 1.5, 0, 12, 3, k.S[0]);
+  for (let i = 0; i < breed / 3; i++) k.toets(midden + 5 + (R() - 0.5) * breed * 0.95, top + 2 + R() * 3, 0, 12, 3, k.tint(k.S, 0.85));
+  return k.doek;
+}
+
+/** Lijst rond een foto die aan de wand hangt. */
+export function schilderLijst(b, h, r, modus) {
+  const k = kwast(b, h, 17), { x, R } = k, V = VERF[modus], d = 13;
+  for (let i = 0; i < (r.b + r.h) / 2.2; i++) { const u = R(), onder = R() < r.b / (r.b + r.h); k.toets(onder ? r.x + u * r.b + 8 : r.x + r.b + d + 5 + R() * 5, onder ? r.y + r.h + d + 5 + R() * 6 : r.y + u * r.h + 8, onder ? 0 : 1.57, 16, 5, k.tint(V.muur, 0.95)); }
+  for (const [px, py, bb, hh, ton] of [[r.x - d, r.y - d, r.b + 2 * d, d, 0.12], [r.x - d, r.y, d, r.h, 0.25], [r.x + r.b, r.y, d, r.h, 0.55], [r.x - d, r.y + r.h, r.b + 2 * d, d, 0.62]]) {
+    x.save(); x.beginPath(); x.rect(px, py, bb, hh); x.clip(); x.fillStyle = rgb(V.hout[Math.round(ton * 4)], 0); x.fillRect(px, py, bb, hh);
+    const lig = bb > hh; for (let i = 0; i < (bb * hh) / 16; i++) { const v = R(); k.toets(px + (lig ? R() : v) * bb, py + (lig ? v : R()) * hh, lig ? 0 : 1.57, 12 + R() * 10, 3.4, k.tint(V.hout, klem(ton + (v - 0.5) * 0.5, 0, 1))); }
+    x.restore();
+  }
+  return k.doek;
+}

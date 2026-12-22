@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-043.
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-084.
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -44,5 +44,9 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-042 | Met het filter alleen favorieten aan zoekt de app alleen in de favorieten. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
 | B-071 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Keuze PO. | [Beweging](../features/2026-12-beweging/besluiten.md) |
 | B-072 | Uitzoomen brengt het werk terug op de ezel, als de PO door te zoomen op volledig scherm kwam. Vult B-036 en B-039 aan. | Keuze PO, na de test op de telefoon. | [Beweging](../features/2026-12-beweging/besluiten.md) |
+| B-080 | Een beeld staat uitgeknipt op een sokkel; zonder goede uitsnede hangt de foto ingelijst aan de wand. | Een beeld hoort niet op een schildersezel. | [Beelden](../features/2026-12-beelden/besluiten.md) |
+| B-081 | Een eigen opname van werk van vóór 1800 mag, ook als niet bekend is wanneer de kunstenaar overleed. Verruimt B-004. | Anders kreeg antiek zonder bekende maker geen afbeelding. | [Beelden](../features/2026-12-beelden/besluiten.md) |
+| B-082 | Zulk werk zonder kunstenaar is bevestigd als bordje en bron overeenkomen op titel of inventarisnummer. Verruimt B-013. | Anders blijft veel antiek op nakijken staan. | [Beelden](../features/2026-12-beelden/besluiten.md) |
+| B-083 | Geen herkenbare bezoekers op eigen opnames van beelden. | De repo is openbaar. | [Beelden](../features/2026-12-beelden/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
