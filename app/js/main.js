@@ -1,9 +1,11 @@
-import { $, meld } from './dom.js';
+import { $, el, meld } from './dom.js';
 import { teken, bijKolommen } from './galerij.js';
 import { lees, wijzig, bijWijziging } from './opslag.js';
 import { leesLink } from './bezoeklink.js';
 import { maakViewer } from './viewer.js';
 import { maakInfo } from './info.js';
+import { maakBackup, leesBackup, voegSamen } from './backup.js';
+import { startInstalleren } from './installeren.js';
 import { startBijwerken } from './bijwerken.js';
 
 function verwerkBezoeklink() {
@@ -15,25 +17,38 @@ function verwerkBezoeklink() {
   return true;
 }
 
+startInstalleren();
 verwerkBezoeklink();
 let viewer;
 try {
   const collectie = await (await fetch('data/collectie.json')).json();
   let lijst = [];
-  const ververs = () => { lijst = teken(collectie, lees()); };
+  const filter = $('filter');
+  let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
+  const ververs = () => { filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), alleenFavorieten); };
+  // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
+  const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
+  filter.onclick = () => zetFilter(!alleenFavorieten);
   const tegel = (n) => document.querySelector(`.tegel[data-n="${n}"]`);
   viewer = maakViewer({
-    info: maakInfo(collectie, lees),
-    bijSluiten(n) { const t = tegel(n); t?.scrollIntoView({ block: 'nearest' }); t?.focus({ preventScroll: true }); },
+    info: maakInfo(collectie),
+    bijSluiten(werk, n) {
+      ververs(); // hartje, notitie of filter kan veranderd zijn
+      const t = tegel(lijst[n]?.id === werk.id ? n : lijst.findIndex((w) => w.id === werk.id));
+      t?.scrollIntoView({ block: 'nearest' }); t?.focus({ preventScroll: true });
+    },
   });
   ververs();
+  document.querySelector('footer').hidden = false;
   $('lijst').addEventListener('click', (e) => { const t = e.target.closest('.tegel'); if (t) viewer.open(lijst, Number(t.dataset.n)); });
 
   const naam = () => { try { return decodeURIComponent(/^#werk\/(.+)$/.exec(location.hash)?.[1] ?? ''); } catch { return ''; } };
   /** Een eigen URL per werk: eerst de galerij, daarna het werk erop, zodat terug naar de galerij gaat. */
   function volgAdres() {
     if (verwerkBezoeklink()) return ververs();
-    const n = lijst.findIndex((w) => w.id === naam());
+    const id = naam();
+    if (alleenFavorieten) zetFilter(false); // een link moet elk werk kunnen tonen
+    const n = lijst.findIndex((w) => w.id === id);
     history.replaceState(null, '', location.pathname);
     viewer.volg(null, lijst);
     if (n >= 0) viewer.open(lijst, n);
@@ -42,6 +57,21 @@ try {
   else if (location.hash) volgAdres();
   addEventListener('popstate', (e) => { if (e.state || !location.hash) viewer.volg(e.state, lijst); });
   addEventListener('hashchange', () => { if (!history.state && location.hash) volgAdres(); });
+
+  $('exporteer').onclick = () => {
+    const d = new Date(), dag = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
+    const url = URL.createObjectURL(new Blob([maakBackup(lees())], { type: 'application/json' }));
+    el('a', { href: url, download: `mijn-museum-backup-${dag}.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  $('importeer').onclick = () => $('bestand').click();
+  $('bestand').onchange = async (e) => {
+    const [bestand] = e.target.files; if (!bestand) return;
+    const erbij = leesBackup(await bestand.text().catch(() => '')); e.target.value = '';
+    if (!erbij) return meld('Dit is geen geldige back-up. Er is niets veranderd.');
+    meld(wijzig((p) => Object.assign(p, voegSamen(p, erbij))) ? 'Back-up geïmporteerd' : 'Opslaan is niet gelukt op dit toestel');
+    ververs();
+  };
 
   bijKolommen(ververs); bijWijziging(ververs);
   (globalThis.requestIdleCallback ?? setTimeout)(viewer.voorbereiden);

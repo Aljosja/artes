@@ -1,6 +1,7 @@
 // Info: de gegevens over een werk, in een paneel vanaf de onderkant.
 import { $, el, meld } from './dom.js';
 import { bezoekenVan, datumTekst } from './bezoeken.js';
+import { lees as persoonlijk, wijzig } from './opslag.js';
 import { vraagOver, claudeLink } from './vraag.js';
 
 const link = (href, tekst) => el('a', { href, target: '_blank', rel: 'noopener' }, tekst);
@@ -13,7 +14,7 @@ function bron(w) {
   return el('p', { className: 'bron' }, `Afbeelding: ${a.maker}, `, a.licentieUrl ? link(a.licentieUrl, licentieNaam(a.licentie)) : licentieNaam(a.licentie), ', via ', link(a.link, a.bron), '.');
 }
 
-export function maakInfo(collectie, persoonlijk) {
+export function maakInfo(collectie) {
   const paneel = $('info'), inhoud = $('info-inhoud'), greep = $('greep');
 
   function vul(w) {
@@ -27,10 +28,14 @@ export function maakInfo(collectie, persoonlijk) {
       w.kunstenaar && el('p', { className: 'maker' }, w.kunstenaar.naam, leven && el('span', {}, ` (${leven})`)),
       vraag && el('div', { className: 'acties' }, el('a', { className: 'knop vol-knop', href: claudeLink(vraag), target: '_blank', rel: 'noopener' }, 'Vraag aan Claude'),
         el('button', { className: 'knop', id: 'kopieer', type: 'button', onclick: () => navigator.clipboard.writeText(vraag).then(() => meld('Vraag gekopieerd'), () => meld('Kopiëren is niet gelukt')) }, 'Kopieer vraag')),
-      el('div', { id: 'persoonlijk' }),
+      el('label', { className: 'notitie' }, 'Notitie', el('textarea', { id: 'notitie', value: persoonlijk().notities[w.id] ?? '', oninput: (e) => bewaarNotitie(w.id, e.target.value) })),
       el('dl', {}, rijen.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, ...[v].flat())])),
       bron(w)].filter(Boolean));
-    paneel.dispatchEvent(new CustomEvent('vul', { detail: w }));
+  }
+
+  // Elke letter wordt meteen bewaard.
+  function bewaarNotitie(id, tekst) {
+    if (!wijzig((p) => { if (tekst.trim()) p.notities[id] = tekst; else delete p.notities[id]; })) meld('Opslaan is niet gelukt op dit toestel');
   }
 
   const isOpen = () => paneel.classList.contains('open');

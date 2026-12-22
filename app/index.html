@@ -16,13 +16,15 @@
 </head>
 <body>
 <main id="galerij">
-<header><h1>Mijn Museum</h1></header>
+<header><div class="kop"><h1>Mijn Museum</h1><button id="filter" class="hart" type="button" aria-pressed="false" aria-label="Alleen favorieten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.5 3.5 13 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2c0 4-3.5 7.5-8.5 11z"/></svg></button></div></header>
+<div id="installeren" hidden><p>Zet Mijn Museum als app op je telefoon.</p><button id="installeer" class="knop vol-knop" type="button">Installeren</button><button id="installeren-weg" type="button" aria-label="Niet meer tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="lijst"></div>
+<footer hidden><h2>Back-up</h2><p>Je favorieten, notities en bezoekdatums staan alleen op dit toestel. Bewaar af en toe een back-up.</p><div class="acties"><button id="exporteer" class="knop" type="button">Exporteren</button><button id="importeer" class="knop" type="button">Importeren</button><input id="bestand" type="file" accept="application/json,.json" aria-label="Back-up kiezen" hidden></div></footer>
 </main>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Werk bekijken" inert>
 <div id="zaal" aria-hidden="true"></div>
 <div id="baan"></div>
-<div class="boven"><button id="dicht" type="button" aria-label="Terug naar de galerij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="boven"><button id="dicht" type="button" aria-label="Terug naar de galerij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hart" class="hart" type="button" aria-pressed="false" aria-label="Favoriet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.5 3.5 13 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2c0 4-3.5 7.5-8.5 11z"/></svg></button></div>
 <div class="onder"><button id="bordje" type="button"></button><div class="acties"><a class="knop vol-knop" id="vraag" target="_blank" rel="noopener">Vraag aan Claude</a><button class="knop" id="naar-info" type="button">Info</button></div></div>
 </div>
 <div id="dek"></div>
