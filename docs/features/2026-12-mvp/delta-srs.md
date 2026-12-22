@@ -176,7 +176,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 | E-301 | Tikken op een werk opent de viewer op volledig scherm. Het werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
 | E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Geopend vanuit alleen favorieten of een zoekresultaat gaat swipen alleen door de werken in die lijst. | Must |
 | E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. | Must |
-| E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. | Must |
+| E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. Op volledig scherm gaat de eerste keer terug naar de ezel. | Must |
 | E-305 | Info toont kunstenaar, titel, datering, techniek, afmetingen, eigenaar, alle bezoeken (gezien in en bezoekdatum), inventarisnummer, links naar Wikidata en de museumpagina, en de bronvermelding. Lege gegevens worden weggelaten. | Must |
 | E-306 | Bij status nakijken toont info de reden. | Must |
 | E-307 | Bij een bruikleen toont info zowel gezien in als eigenaar. | Must |
@@ -207,6 +207,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 | S-314 (E-309) | Een werk zonder titel | De PO de viewer en info opent | Ontbreken Vraag aan Claude en Kopieer vraag |
 | S-315 (E-313) | De app op de telefoon van de PO, met Woordweb en Wereldkaart ernaast | De PO scrollt, een werk opent, swipet en zoomt | Vindt de PO het net zo soepel |
 | S-316 (E-303) | Een werk op de ezel | De PO één keer op het schilderij tikt | Vult het schilderij het scherm, zonder ezel, zaal en knoppen, en is het te zoomen |
+| S-317 (E-302, E-304) | Een werk op volledig scherm | De PO naar het volgende werk swipet en twee keer op de terugknop drukt | Blijft het volgende werk op volledig scherm, komt daarna de ezel en dan de galerij |
 
 ## F4 Persoonlijk en installeren
 

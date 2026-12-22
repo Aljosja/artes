@@ -42,7 +42,8 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-036 | Hoe staat een werk in de viewer? | Op een schildersezel op een vloer. Bij inzoomen verdwijnen ezel en zaal en vult het werk het scherm. | Besloten (PO) | E-301, E-303, E-208, S-301, S-211 |
 | B-037 | In welke impressionistische stijl zijn de ezel en de zaal geschilderd? | Zacht: losse toetsen in zonlicht, donker als schemering in paars en blauw. De galerij blijft de witte zaal (B-035). | Besloten (PO) | E-207, E-301, E-313 |
 | B-038 | Hoe bekijkt de PO een werk schermvullend? | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Daar is het te zoomen. Komt in de app, niet in het prototype. | Besloten (PO) | E-301, E-303, S-316 |
-| B-039 | Wat doen de terugknop en omlaag vegen op volledig scherm? | **A (voorkeur):** eerst terug naar de ezel, de tweede keer naar de galerij. Swipen naar een ander werk blijft op volledig scherm. **B:** meteen terug naar de galerij; terug naar de ezel gaat met nog een tik. | Voorleggen aan PO | E-302, E-304, S-302, S-304 |
+| B-039 | Wat doen de terugknop en omlaag vegen op volledig scherm? | Eerst terug naar de ezel, de tweede keer naar de galerij. Swipen naar een ander werk blijft op volledig scherm. | Besloten (PO) | E-302, E-304, S-317 |
+| B-040 | Hoe bouwen we de vijf flows? | Als stapel PR's, autonoom achter elkaar: één PR per flow, elk op de vorige. De bovenste PR is de volledige versie. Wachten op review tussen de PR's vervalt voor deze feature. Mergen doet Claude niet; dat blijft na akkoord van de PO. | Besloten (PO) | Werkwijze |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
