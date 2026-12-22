@@ -40,7 +40,9 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-034 | Hoe kiezen we de vormgeving? | Interactief prototype met twee stijlvarianten; de PO kiest. De prototypecode wordt niet gebruikt voor de app. | Besloten (PO) | E-207, E-313 |
 | B-035 | Welke stijl krijgt de app? | Witte zaal: strak en rustig, galerij in twee kolommen, titel op een wit kaartje als museumbordje. Licht en donker. De zaal met spots vervalt. | Besloten (PO) | E-201, E-207 |
 | B-036 | Hoe staat een werk in de viewer? | Op een schildersezel op een vloer. Bij inzoomen verdwijnen ezel en zaal en vult het werk het scherm. | Besloten (PO) | E-301, E-303, E-208, S-301, S-211 |
-| B-037 | In welke impressionistische stijl zijn de ezel en de zaal geschilderd? | **A (voorkeur):** zacht, losse toetsen in zonlicht. **B:** wervelend, dikke streken met donkere contouren. **C:** stippen. Alle drie in licht en donker. De galerij blijft de witte zaal (B-035). | Voorleggen aan PO (te beoordelen in het prototype) | E-207, E-301, E-313 |
+| B-037 | In welke impressionistische stijl zijn de ezel en de zaal geschilderd? | Zacht: losse toetsen in zonlicht, donker als schemering in paars en blauw. De galerij blijft de witte zaal (B-035). | Besloten (PO) | E-207, E-301, E-313 |
+| B-038 | Hoe bekijkt de PO een werk schermvullend? | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Daar is het te zoomen. Komt in de app, niet in het prototype. | Besloten (PO) | E-301, E-303, S-316 |
+| B-039 | Wat doen de terugknop en omlaag vegen op volledig scherm? | **A (voorkeur):** eerst terug naar de ezel, de tweede keer naar de galerij. Swipen naar een ander werk blijft op volledig scherm. **B:** meteen terug naar de galerij; terug naar de ezel gaat met nog een tik. | Voorleggen aan PO | E-302, E-304, S-302, S-304 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |

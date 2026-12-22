@@ -4,7 +4,7 @@ Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. 
 
 ## Stand
 Fase: afgestemd, akkoord van de PO op de delta-SRS. De app is nog niet gebouwd.
-Gekozen: witte zaal (B-035) en werk op een schildersezel (B-036). Nu: de PO kiest de schilderstijl van ezel en zaal in het prototype (B-037): https://claude.ai/artifact/3pcL4j4258QWbHCvW9EJGz
+Vormgeving klaar: witte zaal (B-035), werk op een ezel (B-036), schilderstijl zacht (B-037). Prototype: https://claude.ai/artifact/3pcL4j4258QWbHCvW9EJGz. B-039 (terug vanuit volledig scherm) is open en alleen nodig vóór F3. Volgende stap: plan voor F1.
 
 ## PR's
 Nog geen. Eén per flow, F1 t/m F5.
