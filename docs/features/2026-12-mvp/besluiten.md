@@ -31,9 +31,9 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-025 | Waar gaat swipen heen als het werk geopend is vanuit alleen favorieten of een zoekresultaat? | Alleen door de werken in die lijst. | Besloten (PO, ronde 3) | E-302, E-304, S-313 |
 | B-026 | Waar stemmen we de delta-SRS af? | In Claude Docs, waar de PO leest en commentaar geeft. Na akkoord komt hij in markdown in de repo. | Besloten (PO, ronde 2) | Werkwijze, geen eisen |
 | B-027 | Wat doet een correctie van de PO met de status van het werk? | Het werk wordt alleen bevestigd als de correctie de reden voor nakijken oplost; anders blijft de status zoals hij was. | Besloten (PO, ronde 3) | E-110, E-121, S-124; begrip Bevestigd |
-| B-028 | Wat doet Vraag aan Claude bij een werk zonder titel? | **A (voorkeur):** de knop ontbreekt bij dat werk. **B:** de knop stelt een vraag met wat wel bekend is, zoals de kunstenaar. | Voorleggen aan PO (ronde 4) | E-309, S-310 |
-| B-029 | Hoe leggen we vast dat de app soepel moet aanvoelen? | **A (voorkeur):** als Should: scrollen, swipen en zoomen voelen soepel op de telefoon van de PO, en de PO beoordeelt dat. **B:** als Must: 60 beelden per seconde, gemeten in een test. | Voorleggen aan PO (ronde 4) | Nieuwe eis in F2 en F3 |
-| B-030 | Kan de PO een werk laten verwijderen? | **A (voorkeur):** ja, via de chat; werk en afbeeldingen gaan uit de app, favoriet en notitie blijven onzichtbaar bewaard op het toestel. In de git-geschiedenis blijven de gegevens staan. **B:** niet in de MVP. | Voorleggen aan PO (ronde 4) | Nieuwe eis in F1, E-403 |
+| B-028 | Wat doet Vraag aan Claude bij een werk zonder titel? | De knop ontbreekt bij dat werk, net als Kopieer vraag. | Besloten (PO, ronde 4) | E-309, S-314 |
+| B-029 | Hoe leggen we vast dat de app soepel moet aanvoelen? | Als Should; de PO beoordeelt het in een test op de eigen telefoon. Maatstaf: beleving en animaties van Woordweb (etymos) en Wereldkaart (orbis). | Besloten (PO, ronde 4) | E-313, S-315 |
+| B-030 | Kan de PO een werk laten verwijderen? | Ja, via de chat; werk en afbeeldingen gaan uit de app, favoriet en notitie blijven onzichtbaar bewaard op het toestel. In de git-geschiedenis blijven de gegevens staan. | Besloten (PO, ronde 4) | E-122, S-127 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
