@@ -10,7 +10,7 @@ button,input,textarea,a{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--knop);outline-offset:2px}
 [hidden]{display:none!important}
-#galerij{max-width:1240px;margin:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 40px env(safe-area-inset-left)}
+#galerij{touch-action:pan-y;max-width:1240px;margin:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 40px env(safe-area-inset-left)}
 header{padding:20px 16px 0}
 h1{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0}
 .kop{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -34,7 +34,14 @@ footer h2{font-size:17px;font-weight:600;margin:0}footer p{color:var(--zacht);ma
 .bezoek>p{color:var(--zacht);margin:2px 0 16px;font-size:15px}
 .kolommen{display:flex;gap:18px;align-items:flex-start}
 .kolommen>div{flex:1;display:grid;gap:24px}
-.tegel{display:block;width:100%;text-align:left}
+.tegel{display:block;position:relative;width:100%;text-align:left;transform-origin:0 0}
+#lijst{overflow-anchor:none}
+.smal,.smal>div{gap:8px}
+.smal .tegel b,.smal .tegel small{display:none}
+.smal .tegel small:has(.hartje){display:block;position:absolute;right:5px;bottom:5px;margin:0;font-size:0}
+.smal .hartje{margin:0;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
+.smal .geen-beeld{font-size:12px;padding:6px}.smal .geen-beeld i{font-size:11px}
+.smal .nakijken{left:4px;top:4px;font-size:11px;padding:4px 6px}
 .kader{display:block;position:relative;width:100%;background:var(--vlak);overflow:hidden;box-shadow:0 1px 2px #0003,0 8px 18px #0002}
 .kader img{display:block;width:100%;height:100%;object-fit:cover}
 .tegel b{display:block;font-weight:500;font-size:15px;line-height:1.3;margin-top:9px}
@@ -49,21 +56,25 @@ footer h2{font-size:17px;font-weight:600;margin:0}footer p{color:var(--zacht);ma
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
 /* viewer */
 .vast{overflow:hidden}
-#viewer{position:fixed;inset:0;z-index:10;overflow:hidden;background:var(--grond);touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
-#viewer.open{opacity:1;visibility:visible}
-#zaal{position:absolute;inset:0;transition:opacity .25s}
+#viewer{position:fixed;inset:0;z-index:10;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;visibility:hidden}
+#viewer.open,#viewer.sluit{visibility:visible}
+#viewer.sluit{pointer-events:none}
+#wand,#zaal{position:absolute;inset:0}
+#wand{background:var(--grond)}
+#wand,#zaal,.ezel,.boven,.onder{opacity:0;transition:opacity .28s,visibility .18s}
+.open #wand,.open #zaal,.open .ezel,.open .boven,.open .onder{opacity:var(--door,1)}
+.sleept :is(#wand,#zaal,.ezel,.boven,.onder){transition:none}
+.sluit .dia:not(:nth-child(2)){visibility:hidden}
 #zaal canvas,.ezel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ezel{transition:opacity .25s}
-#baan{position:absolute;inset:0;transform:scale(.94);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
-.open #baan{transform:none}
+#baan{position:absolute;inset:0}
 .dia{position:absolute;inset:0;will-change:transform}
 .doek{position:absolute;transform-origin:0 0;will-change:transform;background:var(--vlak);box-shadow:0 3px 5px #0005,0 12px 26px #0004}
 .doek .geen-beeld{font-size:22px;padding:24px}
 .doek img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .doek img+img{opacity:0;transition:opacity .25s}
 .doek img.zichtbaar{opacity:1}
-.rustig{transition:transform .3s cubic-bezier(.2,.85,.25,1)}
-.boven,.onder{position:absolute;left:0;right:0;z-index:2;pointer-events:none;transition:opacity .18s,visibility .18s}
+.vervaagt{opacity:0;transition:opacity .2s}
+.boven,.onder{position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .boven{top:env(safe-area-inset-top);display:flex;justify-content:space-between;padding:8px}
 .boven button,.onder button,.onder a{pointer-events:auto}
 .boven button{width:46px;height:46px;border-radius:50%;background:var(--kaart);box-shadow:0 1px 5px #0003}
