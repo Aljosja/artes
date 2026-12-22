@@ -16,6 +16,7 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
 7. Beelden (standbeeld, buste, reliëf): Wikidata zet `soort` meestal zelf, anders `"soort": "beeld"` in de waarneming. Eenmalig: `npm i --prefix .werk/knip @imgly/background-removal-node@1.4.5`. Knip ze uit met `node verwerken/levering.mjs uitknippen <werk-ID>`, een buste met `--buste`. Bekijk elke `data/img/<werk-ID>-los.webp`. Rommel onderaan: opnieuw met `--onder 0.93`. Voetstuk weggevallen: wijs het aan met `--erbij 'x,y x,y x,y'`, punten als delen van de afbeelding. Lukt het niet netjes, of is het een reliëf: `--weg`, dan hangt het aan de wand. Een eigen opname van een beeld toont geen herkenbare bezoekers.
 8. `npm test`, bekijk de nieuwe afbeeldingen, commit `data/`. De controle houdt foto's, metadata en bezoekdatums tegen; omzeil hem nooit.
 9. Geef het rapport en de link met de bezoekdatum in de chat. De datum komt nergens in de repo, ook niet in een commitbericht.
+10. Zet bevestigde werken zelf online (B-043): PR per bezoek, wacht op de test op GitHub en merge. Houd werken met de status nakijken eruit en leg ze voor aan de PO.
 
 ```json
 { "geziensIn": "Naam museum", "datum": "JJJJ-MM-DD",

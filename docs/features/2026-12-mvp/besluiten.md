@@ -46,6 +46,7 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-040 | Hoe bouwen we de vijf flows? | Als stapel PR's, autonoom achter elkaar: één PR per flow, elk op de vorige. De bovenste PR is de volledige versie. Wachten op review tussen de PR's vervalt voor deze feature. Mergen doet Claude niet; dat blijft na akkoord van de PO. | Besloten (PO) | Werkwijze |
 | B-041 | Een back-up heeft een andere datum voor een bezoek dat al een datum heeft op het toestel. Welke geldt? | De datum op het toestel blijft staan. | Besloten (PO, na de bouw) | E-404, S-411 |
 | B-042 | Zoeken terwijl het filter alleen favorieten aanstaat: waarin zoekt de app? | Alleen in de favorieten. | Besloten (PO, na de bouw) | E-501, S-506 |
+| B-043 | Mag Claude een levering zelf online zetten? | Ja. Werken die bevestigd zijn, zet Claude zonder te vragen op main, met een PR per bezoek en alleen als alle tests slagen, ook op GitHub. Werken met de status nakijken houdt Claude apart en legt hij voor aan de PO. Dit geldt alleen voor leveringen, niet voor wijzigingen aan de app. | Besloten (PO, na de bouw) | Werkwijze; vervangt voor leveringen de regel over mergen in CLAUDE.md en B-040 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |

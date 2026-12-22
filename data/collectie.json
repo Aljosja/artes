@@ -7,6 +7,9 @@
     "kroller-muller-museum-2": {
       "geziensIn": "Kröller-Müller Museum"
     },
+    "van-gogh-museum-1": {
+      "geziensIn": "Van Gogh Museum"
+    },
     "rijksmuseum-1": {
       "geziensIn": "Rijksmuseum"
     },
@@ -999,6 +1002,841 @@
       },
       "bezoeken": [
         "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "uitzicht-door-een-balkon",
+      "titel": "Uitzicht door een balkon",
+      "alternatieveTitels": [
+        "View Seen Through a Balcony"
+      ],
+      "kunstenaar": {
+        "naam": "Gustave Caillebotte",
+        "q": "Q295144",
+        "geboren": 1848,
+        "overleden": 1894
+      },
+      "datering": {
+        "tekst": "1880",
+        "jaar": 1880
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0508S2003",
+      "q": "Q19833783",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0508S2003",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1985,
+        "hoogte": 2400,
+        "kleur": "#6a6566",
+        "bron": "Wikimedia Commons",
+        "maker": "Gustave Caillebotte",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Uitzicht_door_een_balkon_-_s0508S2003_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "montmartre-achter-de-moulin-de-la-galette",
+      "titel": "Montmartre: achter de Moulin de la Galette",
+      "alternatieveTitels": [
+        "Montmartre: behind the Moulin de la Galette"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1887",
+        "jaar": 1887
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "81 × 100 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0018V1962",
+      "q": "Q18689453",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0018V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1933,
+        "kleur": "#a6aea0",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "tuin-in-montmartre-met-geliefden",
+      "titel": "Tuin in Montmartre met geliefden",
+      "alternatieveTitels": [
+        "Garden with courting couples - Square Saint-Pierre"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1887",
+        "jaar": 1887
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "75 × 113 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0019V1962",
+      "q": "Q18689455",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0019V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1611,
+        "kleur": "#91987b",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "bos-met-kreupelhout",
+      "titel": "Bos met kreupelhout",
+      "alternatieveTitels": [
+        "Trees and Undergrowth"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1887",
+        "jaar": 1887
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "46,5 × 55,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0066V1962",
+      "q": "Q19836101",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0066V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1599,
+        "kleur": "#465d41",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Bos_met_kreupelhout_-_s0066V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "brug-in-de-regen-naar-hiroshige",
+      "titel": "Brug in de regen (naar Hiroshige)",
+      "alternatieveTitels": [
+        "Bridge in the rain, after Hiroshige"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1887",
+        "jaar": 1887
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "73 × 54 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0114V1962",
+      "q": "Q18689448",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0114V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1777,
+        "hoogte": 2400,
+        "kleur": "#595046",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Brug_in_de_regen-_naar_Hiroshige_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "spoorwegknooppunt-bij-bois-colombes",
+      "titel": "Spoorwegknooppunt bij Bois-Colombes",
+      "alternatieveTitels": [
+        "Railway Junction near Bois-Colombes"
+      ],
+      "kunstenaar": {
+        "naam": "Paul Signac",
+        "q": "Q151573",
+        "geboren": 1863,
+        "overleden": 1935
+      },
+      "datering": {
+        "tekst": "1885-1886",
+        "jaar": 1885
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0381M1986",
+      "q": "Q19838010",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0381M1986",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1358,
+        "kleur": "#8b8277",
+        "bron": "Wikimedia Commons",
+        "maker": "Paul Signac",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Paul_Signac_-_Railway_junction_near_Bois-Colombes_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "landschap-met-een-tekenaar",
+      "titel": "Landschap met een tekenaar",
+      "alternatieveTitels": [
+        "Landscape with a Draughtsman"
+      ],
+      "kunstenaar": {
+        "naam": "Émile Schuffenecker",
+        "q": "Q286456",
+        "geboren": 1851,
+        "overleden": 1934
+      },
+      "datering": {
+        "tekst": "1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "59,5 × 73,2 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0379M1986",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0379M1986",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 713,
+        "hoogte": 581,
+        "kleur": "#898077",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "zeegezicht-bij-les-saintes-maries-de-la-mer",
+      "titel": "Zeegezicht bij Les Saintes-Maries-de-la-Mer",
+      "alternatieveTitels": [
+        "Seascape near Les Saintes-Maries-de-la-Mer"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "64,3 × 50,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0117V1962",
+      "q": "Q19836177",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0117V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1848,
+        "kleur": "#7b908d",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Zeegezicht_bij_Les_Saintes-Maries-de-la-Mer_-_Google_Art_Project.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "het-gele-huis-de-straat",
+      "titel": "Het gele huis (‘De straat’)",
+      "alternatieveTitels": [
+        "Het gele huis",
+        "The Yellow House"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "72 × 91,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0032V1962",
+      "q": "Q2200610",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0032V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1862,
+        "kleur": "#6c7560",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_yellow_house_(%27The_street%27).jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "montmartre-in-de-sneeuw",
+      "titel": "Montmartre in de sneeuw",
+      "alternatieveTitels": [
+        "Montmartre in the Snow"
+      ],
+      "kunstenaar": {
+        "naam": "Auguste Lepère",
+        "q": "Q2871286",
+        "geboren": 1849,
+        "overleden": 1918
+      },
+      "datering": {
+        "tekst": "1876-1877",
+        "jaar": 1876
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "61 × 38 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0248V1962",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0248V1962",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 405,
+        "hoogte": 659,
+        "kleur": "#7e8489",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "cipressen-en-twee-vrouwen",
+      "titel": "Cipressen en twee vrouwen",
+      "alternatieveTitels": [
+        "Cypresses and Two Women"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "43,5 × 27 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0147V1962",
+      "q": "Q19836204",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0147V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1476,
+        "hoogte": 2400,
+        "kleur": "#50533c",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Cipressen_en_twee_vrouwen_-_s0147V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "kreupelhout",
+      "titel": "Kreupelhout",
+      "alternatieveTitels": [
+        "Undergrowth"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "73 × 92,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0051V1962",
+      "q": "Q19836309",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0051V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1888,
+        "kleur": "#485c4e",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Kreupelhout_-_s0051V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "pieta-naar-delacroix",
+      "titel": "Pietà (naar Delacroix)",
+      "alternatieveTitels": [
+        "Pietà (after Delacroix), The"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "73 × 60,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0168V1962",
+      "q": "Q4385510",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0168V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1914,
+        "hoogte": 2400,
+        "kleur": "#6b6a55",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_083.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-tuin-van-de-inrichting",
+      "titel": "De tuin van de inrichting",
+      "alternatieveTitels": [
+        "Garden of the Asylum"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "71,5 × 90,5 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0196V1962",
+      "q": "Q19836218",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0196V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1899,
+        "kleur": "#6e614e",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:De_tuin_van_de_inrichting_-_s0196V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-rode-boom",
+      "titel": "De rode boom",
+      "alternatieveTitels": [
+        "The Red Tree"
+      ],
+      "kunstenaar": {
+        "naam": "Odilon Redon",
+        "q": "Q154349",
+        "geboren": 1840,
+        "overleden": 1916
+      },
+      "datering": {
+        "tekst": "1905",
+        "jaar": 1905
+      },
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0464N1996",
+      "q": "Q19838015",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0464N1996",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1230,
+        "hoogte": 2400,
+        "kleur": "#9b8a73",
+        "bron": "Wikimedia Commons",
+        "maker": "Odilon Redon",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:De_rode_boom_by_Odilon_Redon_(Van_Gogh_Museum).jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-familiebijeenkomst",
+      "titel": "De familiebijeenkomst",
+      "alternatieveTitels": [
+        "The Family Gathering"
+      ],
+      "kunstenaar": {
+        "naam": "Édouard Vuillard",
+        "q": "Q239394",
+        "geboren": 1868,
+        "overleden": 1940
+      },
+      "datering": {
+        "tekst": "1894-1895",
+        "jaar": 1894
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "48,6 × 64,9 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0556S2025",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0556S2025",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 820,
+        "hoogte": 594,
+        "kleur": "#473835",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "landschap-bij-avondschemering",
+      "titel": "Landschap bij avondschemering",
+      "alternatieveTitels": [
+        "Landscape at Twilight"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "50 × 107 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0107V1962",
+      "q": "Q19836317",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0107V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 941,
+        "kleur": "#616136",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Landschap_bij_avondschemering_-_s0107V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "herfstdag",
+      "titel": "Herfstdag",
+      "alternatieveTitels": [
+        "Autumn Day"
+      ],
+      "kunstenaar": {
+        "naam": "Leo Gestel",
+        "q": "Q597999",
+        "geboren": 1881,
+        "overleden": 1941
+      },
+      "datering": {
+        "tekst": "1909",
+        "jaar": 1909
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0528N2012",
+      "q": "Q19837994",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0528N2012",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1831,
+        "kleur": "#6f7a7c",
+        "bron": "Wikimedia Commons",
+        "maker": "Leo Gestel",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Herfstdag_-_s0528N2012_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-zaaier",
+      "titel": "De zaaier",
+      "alternatieveTitels": [
+        "De zaaier III",
+        "The Sower III (version 2)"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "32,5 × 40,3 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0029V1962",
+      "q": "Q19833771",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0029V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1928,
+        "kleur": "#575b3b",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:De_zaaier_-_s0029V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-seine-bij-nanterre",
+      "titel": "De Seine bij Nanterre",
+      "alternatieveTitels": [
+        "The Seine at Nanterre"
+      ],
+      "kunstenaar": {
+        "naam": "Maurice de Vlaminck",
+        "q": "Q241098",
+        "geboren": 1876,
+        "overleden": 1958
+      },
+      "datering": {
+        "tekst": "1906-1907",
+        "jaar": 1906
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "60 × 73 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0514S2007",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0514S2007",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ]
+    },
+    {
+      "id": "de-aardappeleters",
+      "titel": "De aardappeleters",
+      "alternatieveTitels": [
+        "The Potato Eaters"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1885",
+        "jaar": 1885
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "82 × 114 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0005V1962",
+      "q": "Q154469",
+      "museumUrl": "http://www.vangoghmuseum.nl/nl/collectie/s0005V1962",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1697,
+        "kleur": "#1e2115",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
       ]
     },
     {
