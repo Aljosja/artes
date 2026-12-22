@@ -1,4 +1,5 @@
 // Gegevens en vrije afbeeldingen opzoeken, netjes: één verzoek tegelijk, met pauzes en contactinfo.
+import { jaarTekst } from '../app/js/tekst.js';
 const CONTACT = 'MijnMuseum/0.1 (https://github.com/Aljosja/artes)';
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -18,33 +19,42 @@ export function maakHaler({ fetch = globalThis.fetch, slaap = wacht, pauze = 150
 export const haal = maakHaler();
 
 const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
-const jaar = (t) => (t ? Number(t.slice(0, t.indexOf('-', 1))) : null);
+// Wikidata telt met een jaar nul: -0039 is 40 v.Chr.
+const jaar = (t) => { if (!/^-?\d/.test(t ?? '')) return null; const j = Number(t.slice(0, t.indexOf('-', 1))); return j <= 0 ? j - 1 : j; };
 function datering(tijd, precisie) {
   if (!tijd) return null;
-  const [j, m, d] = tijd.slice(0, 10).split('-').map(Number), p = Number(precisie);
-  if (p < 9) return { tekst: `omstreeks ${j}`, jaar: j };
+  const j = jaar(tijd), [m, d] = tijd.slice(tijd.indexOf('-', 1) + 1).slice(0, 5).split('-').map(Number), p = Number(precisie);
+  if (j === null) return null;
+  if (p === 7) { const e = Math.ceil(Math.abs(j) / 100); return { tekst: `${e}e eeuw${j < 0 ? ' v.Chr.' : ''}`, jaar: j < 0 ? -e * 100 : (e - 1) * 100 + 1 }; }
+  if (p < 9) return { tekst: `omstreeks ${jaarTekst(j)}`, jaar: j };
+  if (j < 1000) return { tekst: jaarTekst(j), jaar: j };
   return { tekst: [p >= 11 && d, p >= 10 && MAAND[m - 1], j].filter(Boolean).join(' '), jaar: j };
 }
-const getal = (s) => (s ? String(Number(s)).replace('.', ',') : null);
+/** Alleen een jaar dat echt bekend is; bij “ergens in die eeuw” blijft het leeg. */
+const opJaar = (t, precisie) => (Number(precisie) >= 9 ? jaar(t) : null);
+/** Meters naar centimeters; Wikidata rekent elke eenheid om naar meters. */
+const cm = (s) => String(Math.round(Number(s) * 1000) / 10).replace('.', ',');
 
 /** Gegevens van werken uit Wikidata, per Q-nummer. */
 export async function wikidata(qs, ophalen = haal) {
   if (!qs.length) return {};
   const vraag = `SELECT * WHERE { VALUES ?i {${qs.map((q) => 'wd:' + q).join(' ')}}
     OPTIONAL{?i rdfs:label ?nl. FILTER(lang(?nl)="nl")} OPTIONAL{?i rdfs:label ?en. FILTER(lang(?en)="en")}
-    OPTIONAL{?i wdt:P170 ?k. OPTIONAL{?k rdfs:label ?kn. FILTER(lang(?kn)="nl")} OPTIONAL{?k rdfs:label ?ke. FILTER(lang(?ke)="en")} OPTIONAL{?k wdt:P569 ?geb} OPTIONAL{?k wdt:P570 ?dood}}
+    OPTIONAL{?i wdt:P170 ?k. OPTIONAL{?k rdfs:label ?kn. FILTER(lang(?kn)="nl")} OPTIONAL{?k rdfs:label ?ke. FILTER(lang(?ke)="en")} OPTIONAL{?k p:P569 [a wikibase:BestRank; psv:P569 [wikibase:timeValue ?geb; wikibase:timePrecision ?gebp]]} OPTIONAL{?k p:P570 [a wikibase:BestRank; psv:P570 [wikibase:timeValue ?dood; wikibase:timePrecision ?doodp]]}}
     OPTIONAL{?i p:P571/psv:P571 [wikibase:timeValue ?dt; wikibase:timePrecision ?dp]}
     OPTIONAL{?i wdt:P195 ?c. ?c rdfs:label ?cn. FILTER(lang(?cn)="nl")}
-    OPTIONAL{?i wdt:P217 ?inv} OPTIONAL{?i wdt:P2048 ?h} OPTIONAL{?i wdt:P2049 ?b}
+    OPTIONAL{?i wdt:P217 ?inv} OPTIONAL{?i p:P2048 [a wikibase:BestRank; psn:P2048/wikibase:quantityAmount ?h]} OPTIONAL{?i p:P2049 [a wikibase:BestRank; psn:P2049/wikibase:quantityAmount ?b]}
+    BIND(EXISTS{?i wdt:P31/wdt:P279* wd:Q860861} AS ?beeld)
     OPTIONAL{?i wdt:P186 ?m. ?m rdfs:label ?mn. FILTER(lang(?mn)="nl")}
     OPTIONAL{?i wdt:P973 ?url} }`;
   const r = await ophalen('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(vraag));
   const uit = {};
   for (const rij of (await r.json()).results.bindings) {
     const v = (n) => rij[n]?.value, q = v('i').split('/').pop(), w = (uit[q] ??= { bron: 'Wikidata', q, titelNl: v('nl') ?? null, titels: v('en') ? [v('en')] : [], materialen: new Set(), urls: new Set() });
-    if (v('k')) w.kunstenaar ??= { naam: v('kn') ?? v('ke'), q: v('k').split('/').pop(), geboren: jaar(v('geb')), overleden: jaar(v('dood')) };
+    if (v('kn') ?? v('ke')) w.kunstenaar ??= { naam: v('kn') ?? v('ke'), q: v('k').split('/').pop(), geboren: opJaar(v('geb'), v('gebp')), overleden: opJaar(v('dood'), v('doodp')) };
     w.datering ??= datering(v('dt'), v('dp')); w.eigenaar ??= v('cn'); w.inventarisnummer ??= v('inv');
-    if (v('h') && v('b')) w.afmetingen ??= `${getal(v('h'))} × ${getal(v('b'))} cm`;
+    if (v('h')) w.afmetingen ??= v('b') ? `${cm(v('h'))} × ${cm(v('b'))} cm` : `hoogte ${cm(v('h'))} cm`;
+    if (v('beeld') === 'true') w.soort = 'beeld';
     if (v('mn')) w.materialen.add(v('mn')); if (v('url')) w.urls.add(v('url'));
   }
   for (const w of Object.values(uit)) {
@@ -61,7 +71,7 @@ const COMMONS = 'https://commons.wikimedia.org/w/api.php?action=query&format=jso
 const alsAfbeelding = (p) => {
   const i = p.imageinfo?.[0]; if (!i) return null;
   const m = (n) => kaal(i.extmetadata?.[n]?.value);
-  return { soort: 'vrij', bestand: p.title, licentie: m('LicenseShortName'), licentieUrl: i.extmetadata?.LicenseUrl?.value, maker: m('Artist') || 'onbekend', bron: 'Wikimedia Commons', link: i.descriptionurl, breedte: i.width, hoogte: i.height, url: i.thumburl ?? i.url };
+  return { soort: 'vrij', bestand: p.title, licentie: m('LicenseShortName'), licentieUrl: i.extmetadata?.LicenseUrl?.value, maker: (m('Artist') || 'onbekend').replace(/^(.+?)\s*\1$/, '$1').replace(/^unknown (artist|author)$/i, 'onbekend'), bron: 'Wikimedia Commons', link: i.descriptionurl, breedte: i.width, hoogte: i.height, url: i.thumburl ?? i.url };
 };
 
 /** Eén bestand op Commons, met een adres om het groot genoeg op te halen. */

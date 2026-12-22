@@ -68,10 +68,18 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #zaal canvas,.ezel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #baan{position:absolute;inset:0}
 .dia{position:absolute;inset:0;will-change:transform}
-.doek{position:absolute;transform-origin:0 0;will-change:transform;background:var(--vlak);box-shadow:0 3px 5px #0005,0 12px 26px #0004}
+.doek{position:absolute;transform-origin:0 0;will-change:transform}
+.foto{position:absolute;inset:0;background:var(--vlak);box-shadow:0 3px 5px #0005,0 12px 26px #0004;transition:opacity .22s}
+[data-opstelling=wand] .foto{box-shadow:none}
+/* Een beeld op de sokkel: de afbeelding met achtergrond is er alleen op volledig scherm en onderweg naar de galerij. */
+.open:not(.vol) .uitgeknipt .foto{opacity:0}
+.dia:not(:nth-child(2)) .foto{transition:none}
+.vol .los{visibility:hidden}
+@media(prefers-color-scheme:dark){.los{filter:brightness(.8) saturate(.85)}}
 .doek .geen-beeld{font-size:22px;padding:24px}
 .doek img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.doek img+img{opacity:0;transition:opacity .25s}
+.doek .los{inset:auto}
+.foto img+img{opacity:0;transition:opacity .25s}
 .doek img.zichtbaar{opacity:1}
 .vervaagt{opacity:0;transition:opacity .2s}
 .boven,.onder{position:absolute;left:0;right:0;z-index:2;pointer-events:none}
@@ -80,7 +88,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .boven button{width:46px;height:46px;border-radius:50%;background:var(--kaart);box-shadow:0 1px 5px #0003}
 .onder{bottom:0;max-width:620px;margin:auto;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
 .vol .boven,.vol .onder,.ingezoomd .boven,.ingezoomd .onder,.vol .ezel,.vol #zaal,.ingezoomd .ezel,.ingezoomd #zaal{opacity:0;visibility:hidden}
-.vol .doek{box-shadow:none}
+.vol .foto{box-shadow:none}
 #bordje{display:block;width:100%;text-align:left;background:var(--kaart);padding:12px 14px;border-radius:3px;box-shadow:0 1px 2px #0003,0 5px 16px #0002}
 #bordje b{display:block;font-weight:600;font-size:18px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bordje span{display:block;color:var(--zacht);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
