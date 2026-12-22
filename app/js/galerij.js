@@ -1,10 +1,11 @@
 import { $, el } from './dom.js';
 import { groepen } from './groepen.js';
+import { aantalKolommen, leesStand } from './raster.js';
 import { zoek } from './zoeken.js';
 import { datumTekst, bezoekenVan } from './bezoeken.js';
 
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
-const aantalKolommen = () => (innerWidth >= 1000 ? 4 : innerWidth >= 700 ? 3 : 2);
+const kolomTal = () => aantalKolommen(innerWidth, leesStand());
 const dagnaam = (d) => (d.length === 10 ? new Date(d + 'T12:00').toLocaleDateString('nl', { weekday: 'long' }) + ' ' : '');
 
 export function geenBeeld(werk) {
@@ -15,23 +16,31 @@ const hartje = () => { const s = $('hart').querySelector('svg').cloneNode(true);
 
 function tegel(werk, n, favoriet) {
   const a = werk.afbeelding;
-  return el('button', { className: 'tegel', type: 'button', 'data-n': n, 'aria-label': [werk.titel ?? 'Onbekend werk', werk.kunstenaar?.naam, favoriet && 'favoriet'].filter(Boolean).join(', ') },
+  const t = el('button', { className: 'tegel', type: 'button', 'data-n': n, 'aria-label': [werk.titel ?? 'Onbekend werk', werk.kunstenaar?.naam, favoriet && 'favoriet'].filter(Boolean).join(', ') },
     el('span', { className: 'kader', style: { aspectRatio: String(verhouding(werk)), backgroundColor: a?.kleur ?? '' } },
       werk.status.waarde === 'nakijken' && el('span', { className: 'nakijken' }, 'Nakijken'),
       a ? el('img', { src: a.thumb, alt: '', decoding: 'async' }) : geenBeeld(werk)),
     a && el('b', {}, werk.titel ?? 'Onbekend werk'),
     el('small', {}, String(werk.datering?.jaar ?? 'Jaar onbekend'), favoriet && hartje()));
+  t.hoogte = 1 / verhouding(werk);
+  return t;
 }
 
-/** Hangt werken in kolommen; elk volgend werk komt in de kortste kolom. */
-function hang(werken, van, favorieten) {
-  const kolommen = Array.from({ length: aantalKolommen() }, () => ({ hoogte: 0, tegels: [] }));
-  for (const [i, w] of werken.entries()) {
+/** Verdeelt tegels over kolommen; elke volgende tegel komt in de kortste kolom. */
+function verdeel(tegels, houder = el('div', { className: 'kolommen' })) {
+  const n = kolomTal(), smal = innerWidth / n < 150, kolommen = Array.from({ length: n }, () => ({ hoogte: 0, tegels: [] }));
+  for (const t of tegels) {
     const k = kolommen.reduce((a, b) => (b.hoogte < a.hoogte - 0.001 ? b : a));
-    k.tegels.push(tegel(w, van + i, favorieten.includes(w.id))); k.hoogte += 1 / verhouding(w) + 0.38;
+    k.tegels.push(t); k.hoogte += t.hoogte + (smal ? 0.08 : 0.38);
   }
-  return el('div', { className: 'kolommen' }, kolommen.map((k) => el('div', {}, k.tegels)));
+  houder.classList.toggle('smal', smal);
+  houder.replaceChildren(...kolommen.map((k) => el('div', {}, k.tegels)));
+  return houder;
 }
+const hang = (werken, van, favorieten) => verdeel(werken.map((w, i) => tegel(w, van + i, favorieten.includes(w.id))));
+
+/** Hangt de bestaande tegels opnieuw, na een ander aantal kolommen. */
+export const herschik = () => document.querySelectorAll('.kolommen').forEach((h) => verdeel([...h.querySelectorAll('.tegel')].sort((a, b) => a.dataset.n - b.dataset.n), h));
 
 const uitleg = (kop, tekst) => el('div', { className: 'uitleg' }, el('strong', {}, kop), tekst);
 
@@ -54,6 +63,6 @@ export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdrac
 
 /** Tekent opnieuw als het aantal kolommen verandert, bijvoorbeeld bij kantelen. */
 export function bijKolommen(f) {
-  let n = aantalKolommen();
-  addEventListener('resize', () => { if (n !== aantalKolommen()) { n = aantalKolommen(); f(); } });
+  let n = kolomTal();
+  addEventListener('resize', () => { if (n !== kolomTal()) f(); n = kolomTal(); });
 }

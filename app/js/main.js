@@ -1,5 +1,5 @@
 import { $, el, meld } from './dom.js';
-import { teken, bijKolommen } from './galerij.js';
+import { teken, herschik, bijKolommen } from './galerij.js';
 import { lees, wijzig, bijWijziging } from './opslag.js';
 import { leesLink } from './bezoeklink.js';
 import { maakViewer } from './viewer.js';
@@ -8,6 +8,7 @@ import { maakBackup, leesBackup, voegSamen } from './backup.js';
 import { pasToe } from './correcties.js';
 import { maakCorrigeren } from './corrigeren.js';
 import { startInstalleren } from './installeren.js';
+import { startRaster } from './raster.js';
 import { startBijwerken } from './bijwerken.js';
 
 function verwerkBezoeklink() {
@@ -38,18 +39,27 @@ try {
   filter.onclick = () => zetFilter(!alleenFavorieten);
   const tegel = (n) => document.querySelector(`.tegel[data-n="${n}"]`);
   const corrigeren = maakCorrigeren({ ruw: () => ruw, huidig: () => collectie, bijOpslaan() { collectie = pasToe(ruw, lees()); viewer.ververs(collectie.werken); } });
+  /** Brengt een werk in de galerij in beeld en geeft de plek van het schilderij. */
+  const zoekPlek = (werk, n) => {
+    const t = tegel(lijst[n]?.id === werk.id ? n : lijst.findIndex((w) => w.id === werk.id));
+    t?.scrollIntoView({ block: 'nearest' });
+    return t?.querySelector('.kader');
+  };
   viewer = maakViewer({
     info: maakInfo({ huidig: () => collectie, bijCorrigeren: () => viewer.naarCorrigeren() }),
     corrigeren,
+    zoekPlek,
     bijSluiten(werk, n) {
       ververs(); // hartje, notitie of filter kan veranderd zijn
-      const t = tegel(lijst[n]?.id === werk.id ? n : lijst.findIndex((w) => w.id === werk.id));
-      t?.scrollIntoView({ block: 'nearest' }); t?.focus({ preventScroll: true });
+      const plek = zoekPlek(werk, n);
+      plek?.closest('.tegel').focus({ preventScroll: true });
+      return plek;
     },
   });
   ververs();
   document.querySelector('footer').hidden = false;
-  $('lijst').addEventListener('click', (e) => { const t = e.target.closest('.tegel'); if (t) viewer.open(lijst, Number(t.dataset.n)); });
+  $('lijst').addEventListener('click', (e) => { const t = e.target.closest('.tegel'); if (t) viewer.open(lijst, Number(t.dataset.n), t.querySelector('.kader')); });
+  startRaster($('galerij'), $('lijst'), herschik);
 
   const naam = () => { try { return decodeURIComponent(/^#werk\/(.+)$/.exec(location.hash)?.[1] ?? ''); } catch { return ''; } };
   /** Een eigen URL per werk: eerst de galerij, daarna het werk erop, zodat terug naar de galerij gaat. */
@@ -85,7 +95,7 @@ try {
   };
 
   bijKolommen(ververs); bijWijziging(ververs);
-  (globalThis.requestIdleCallback ?? setTimeout)(viewer.voorbereiden);
+  viewer.voorbereiden(lijst);
 } catch {
   $('lijst').textContent = 'De collectie kon niet worden geladen. Open de app nog een keer met internet.';
 }

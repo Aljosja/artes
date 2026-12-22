@@ -33,3 +33,9 @@ test('S-622 S-604 zoeken na een correctie', async () => {
   assert.equal((await beeld(p)).scherm, 'galerij'); assert.equal(await p.inputValue('#zoek'), 'gogh'); assert.deepEqual((await titels()).sort(), voor.slice(1).sort()); // de kolommen verschuiven
   for (const q of ['nachtwacht', voor[0], 'rembrandt']) { await p.fill('#zoek', q); assert.equal((await titels())[0], 'Nachtwacht', q); } await p.klaar();
 });
+test('S-613 S-701 na een bezoekcorrectie gaat het werk naar zijn nieuwe plek en verdwijnt er niets', async () => {
+  const p = await telefoon(s.url); await formulier(p, 0); await datum(p, 0, '', '', '1999'); await p.fill('#v-titel', 'Verhuisd'); await opslaan(p); await terug(p); await terug(p); await p.waitForTimeout(700);
+  assert.equal((await bezoeken(p)).find((b) => b.sub === '1999').werken[0], 'Verhuisd');
+  assert.deepEqual(await p.$$eval('.kader', (k) => k.filter((x) => x.style.visibility === 'hidden').length), 0); assert.equal(await p.$$eval('.dia', (d) => d.length), 0); assert.match(await p.evaluate(() => document.activeElement.textContent), /Verhuisd/);
+  await tikTegel(p, 1); assert.equal((await beeld(p)).scherm, 'ezel'); await p.klaar();
+});
