@@ -1,4 +1,5 @@
 // Persoonlijke gegevens: alleen op dit toestel, gekoppeld aan het werk-ID of het bezoek-ID.
+// Correcties komen er pas bij als de PO iets corrigeert, zie correcties.js.
 // localStorage schrijft meteen weg, dus er gaat niets verloren als de app direct daarna sluit.
 const SLEUTEL = 'mijn-museum';
 const leeg = () => ({ favorieten: [], notities: {}, datums: {} });

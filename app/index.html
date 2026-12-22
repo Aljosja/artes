@@ -20,7 +20,7 @@
 <div class="zoekveld"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="zoek" type="search" placeholder="Zoeken" aria-label="Zoeken" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"><button id="wis" type="button" aria-label="Zoekopdracht wissen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
 <div id="installeren" hidden><p>Zet Mijn Museum als app op je telefoon.</p><button id="installeer" class="knop vol-knop" type="button">Installeren</button><button id="installeren-weg" type="button" aria-label="Niet meer tonen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="lijst"></div>
-<footer hidden><h2>Back-up</h2><p>Je favorieten, notities en bezoekdatums staan alleen op dit toestel. Bewaar af en toe een back-up.</p><div class="acties"><button id="exporteer" class="knop" type="button">Exporteren</button><button id="importeer" class="knop" type="button">Importeren</button><input id="bestand" type="file" accept="application/json,.json" aria-label="Back-up kiezen" hidden></div></footer>
+<footer hidden><h2>Back-up</h2><p>Je favorieten, notities, bezoekdatums en correcties staan alleen op dit toestel. Bewaar af en toe een back-up.</p><div class="acties"><button id="exporteer" class="knop" type="button">Exporteren</button><button id="importeer" class="knop" type="button">Importeren</button><input id="bestand" type="file" accept="application/json,.json" aria-label="Back-up kiezen" hidden></div></footer>
 </main>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Werk bekijken" inert>
 <div id="wand"></div>
@@ -31,6 +31,8 @@
 </div>
 <div id="dek"></div>
 <div id="info" role="dialog" aria-modal="true" aria-label="Info" inert><button id="greep" type="button" aria-label="Info sluiten"></button><div id="info-inhoud"></div></div>
+<div id="formulier" role="dialog" aria-modal="true" aria-label="Corrigeren" inert></div>
+<dialog id="dialoog" aria-labelledby="dialoog-kop"></dialog>
 <div id="melding" role="status"></div>
 <noscript>Mijn Museum heeft JavaScript nodig.</noscript>
 <script type="module" src="js/main.js"></script>

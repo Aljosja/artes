@@ -5,6 +5,8 @@ import { leesLink } from './bezoeklink.js';
 import { maakViewer } from './viewer.js';
 import { maakInfo } from './info.js';
 import { maakBackup, leesBackup, voegSamen } from './backup.js';
+import { pasToe } from './correcties.js';
+import { maakCorrigeren } from './corrigeren.js';
 import { startInstalleren } from './installeren.js';
 import { startRaster } from './raster.js';
 import { startBijwerken } from './bijwerken.js';
@@ -22,12 +24,12 @@ startInstalleren();
 verwerkBezoeklink();
 let viewer;
 try {
-  const collectie = await (await fetch('data/collectie.json')).json();
-  let lijst = [];
+  const ruw = await (await fetch('data/collectie.json')).json(); // zoals Claude haar maakte
+  let collectie = pasToe(ruw, lees()), lijst = []; // met de correcties van de PO
   const filter = $('filter'), veld = $('zoek');
   veld.value = sessionStorage.getItem('mijn-museum-zoek') ?? '';
   let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
-  const ververs = () => { filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
+  const ververs = () => { collectie = pasToe(ruw, lees()); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
   // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
   const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
   const zetZoek = (tekst) => { if (veld.value !== tekst) veld.value = tekst; sessionStorage.setItem('mijn-museum-zoek', tekst); ververs(); };
@@ -36,6 +38,7 @@ try {
   $('wis').onclick = () => { zetZoek(''); veld.focus(); };
   filter.onclick = () => zetFilter(!alleenFavorieten);
   const tegel = (n) => document.querySelector(`.tegel[data-n="${n}"]`);
+  const corrigeren = maakCorrigeren({ ruw: () => ruw, huidig: () => collectie, bijOpslaan() { collectie = pasToe(ruw, lees()); viewer.ververs(collectie.werken); } });
   /** Brengt een werk in de galerij in beeld en geeft de plek van het schilderij. */
   const zoekPlek = (werk, n) => {
     const t = tegel(lijst[n]?.id === werk.id ? n : lijst.findIndex((w) => w.id === werk.id));
@@ -43,7 +46,8 @@ try {
     return t?.querySelector('.kader');
   };
   viewer = maakViewer({
-    info: maakInfo(collectie),
+    info: maakInfo({ huidig: () => collectie, bijCorrigeren: () => viewer.naarCorrigeren() }),
+    corrigeren,
     zoekPlek,
     bijSluiten(werk, n) {
       ververs(); // hartje, notitie of filter kan veranderd zijn
@@ -61,6 +65,7 @@ try {
   /** Een eigen URL per werk: eerst de galerij, daarna het werk erop, zodat terug naar de galerij gaat. */
   function volgAdres() {
     if (verwerkBezoeklink()) return ververs();
+    if (corrigeren.vuil()) { history.back(); return meld('Sla eerst je correctie op, of ga terug'); }
     const id = naam();
     if (alleenFavorieten) zetFilter(false);
     if (veld.value) zetZoek(''); // een link moet elk werk kunnen tonen

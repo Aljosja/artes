@@ -1,7 +1,7 @@
 // Bezoeken: het museum komt uit de collectiedata, de bezoekdatum alleen van het toestel.
 import { zelfde } from './tekst.js';
 
-const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+export const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
 /** Een dag (2001-02-03), maand (2001-02) of jaar (2001) die echt bestaat. */
 export function geldigeDatum(s) {

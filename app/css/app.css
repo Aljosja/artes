@@ -105,5 +105,20 @@ dt{color:var(--zacht);padding:3px 0}dd{margin:0;padding:3px 0;overflow-wrap:anyw
 dd a{color:var(--knop);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;margin:-11px 18px -11px 0}
 .bron{font-size:14px;color:var(--zacht);margin:20px 0 0}
 .bron a{color:var(--knop);text-underline-offset:3px;padding:13px 0}
+/* corrigeren */
+#formulier{position:fixed;inset:0;z-index:22;background:var(--grond);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+#formulier.open{opacity:1;visibility:visible}
+#formulier form{max-width:620px;margin:auto;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+.formulier-kop{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;margin:0 -8px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;background:var(--grond);border-bottom:1px solid var(--lijn)}
+.formulier-kop h2{flex:1;font-size:18px;font-weight:600;margin:0}.formulier-kop .knop{flex:none;min-width:96px}
+fieldset{border:0;margin:22px 0 0;padding:0}legend{font-size:19px;font-weight:600;padding:0}
+#formulier label,#formulier .label{display:block;margin-top:14px;font-size:15px;color:var(--zacht)}
+#formulier input,#formulier select{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--kaart);color:var(--inkt);font:inherit}
+.datum{display:grid;grid-template-columns:4.6em minmax(0,1fr) 5.6em;gap:8px}
+.hulp{margin:4px 0 0;font-size:15px;color:var(--zacht)}
+.fout{margin:8px 0 0;font-size:15px;font-weight:500;color:var(--hart)}
+#dialoog{border:0;border-radius:18px;padding:22px 20px;width:min(440px,calc(100vw - 32px));background:var(--kaart);color:var(--inkt)}
+#dialoog::backdrop{background:#0009}
+#dialoog h2{font-size:21px;font-weight:600;line-height:1.2;margin:0}#dialoog p{margin:8px 0 0}#dialoog .acties{margin-top:18px;flex-wrap:wrap}
 @media(min-width:700px){.kolommen{gap:28px}.kolommen>div{gap:32px}h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
