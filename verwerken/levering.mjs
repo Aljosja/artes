@@ -2,11 +2,12 @@
 //   node verwerken/levering.mjs zoek Q24022746             kandidaten voor een vrije afbeelding
 //   node verwerken/levering.mjs verwerk .werk/levering.json
 //   node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}' [--lost-op]
+//   node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'
 //   node verwerken/levering.mjs verwijder <werk-ID>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { haal, wikidata, commons, commonsVoor } from './bronnen.mjs';
-import { verwerk, corrigeer, verwijder, licentieToegestaan } from './samenvoegen.mjs';
+import { verwerk, corrigeer, corrigeerMuseum, verwijder, licentieToegestaan } from './samenvoegen.mjs';
 import { formaten, rechtzetten } from './afbeelding.mjs';
 import { rapport } from './rapport.mjs';
 import { maakLink } from '../app/js/bezoeklink.js';
@@ -48,5 +49,6 @@ try { execFileSync('git', ['config', 'core.hooksPath', '.githooks']); } catch { 
 if (opdracht === 'zoek') for (const k of await commonsVoor(a)) console.log(`${licentieToegestaan(k.licentie) ? 'mag ' : 'NIET'} ${k.licentie} ${k.breedte}x${k.hoogte} ${k.bestand}`);
 else if (opdracht === 'verwerk') await verwerkLevering(a);
 else if (opdracht === 'corrigeer') { schrijf(corrigeer(lees(), a, JSON.parse(b), c === '--lost-op')); console.log('Correctie vastgelegd.'); }
+else if (opdracht === 'corrigeer-museum') { schrijf(corrigeerMuseum(lees(), a, b)); console.log('Correctie vastgelegd, voor alle werken van dit bezoek.'); }
 else if (opdracht === 'verwijder') { schrijf(verwijder(lees(), a)); for (const f of ['groot', 'middel', 'thumb']) rmSync(`${IMG}/${a}-${f}.webp`, { force: true }); console.log('Werk verwijderd.'); }
-else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | verwijder'); process.exit(1); }
+else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | corrigeer-museum | verwijder'); process.exit(1); }

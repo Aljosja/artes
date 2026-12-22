@@ -30,4 +30,6 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
 Laat weg wat niet bekend is; `bordje` is `null` als er geen bordje is. Gebruik `commons` of `eigen`, niet allebei. Hoeken: linksboven, rechtsboven, rechtsonder, linksonder van het werk zonder lijst.
 
 Correctie: `node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}'`, met `--lost-op` alleen als die de reden voor nakijken wegneemt.
+Museum van een bezoek corrigeren (geldt voor alle werken van dat bezoek): `node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'`. Een andere bezoekdatum gaat via een nieuwe link in de chat.
+Corrigeer altijd met deze opdrachten en niet met de hand in `collectie.json`: alleen dan gaat de correctie voor op een eerdere correctie in de app.
 Verwijderen: `node verwerken/levering.mjs verwijder <werk-ID>`.

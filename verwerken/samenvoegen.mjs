@@ -90,7 +90,7 @@ export function verwerk(oud, levering) {
       const i = collectie.verwijderd.findIndex((x) => isZelfdeWerk(x, nieuw));
       const terug = i >= 0 ? collectie.verwijderd.splice(i, 1)[0] : null;
       const bezet = new Set([...collectie.werken, ...collectie.verwijderd].map((x) => x.id));
-      werk = { id: terug?.id ?? nieuwId(slug(nieuw.titel) || 'onbekend-werk', bezet), ...nieuw, bezoeken: terug?.bezoeken ?? [] };
+      werk = { id: terug?.id ?? nieuwId(slug(nieuw.titel) || 'onbekend-werk', bezet), ...nieuw, ...(terug?.correctieTelling && { correctieTelling: terug.correctieTelling }), bezoeken: terug?.bezoeken ?? [] };
       collectie.werken.push(werk); nieuwWerk = true;
     } else {
       // Een bekend werk houdt zijn gegevens; alleen wat nog ontbrak komt erbij.
@@ -114,8 +114,18 @@ export function corrigeer(oud, id, velden, lostOp = false) {
     if (v === 'titel' && werk.titel && !zelfde(werk.titel, waarde)) werk.alternatieveTitels = [...new Set([werk.titel, ...(werk.alternatieveTitels ?? [])])];
     werk[v] = waarde;
     werk.correcties = [...new Set([...(werk.correcties ?? []), v])];
+    // Hieraan ziet de app dat deze correctie nieuwer is dan die op het toestel.
+    werk.correctieTelling = { ...werk.correctieTelling, [v]: (werk.correctieTelling?.[v] ?? 0) + 1 };
   }
   if (lostOp && werk.status.waarde === 'nakijken') werk.status = { waarde: 'bevestigd', reden: DOOR_PO };
+  return collectie;
+}
+
+/** Correctie van de PO op het museum van een bezoek; geldt voor alle werken van dat bezoek. */
+export function corrigeerMuseum(oud, id, geziensIn) {
+  const collectie = kopie(oud), b = collectie.bezoeken[id];
+  if (!b) throw new Error(`Onbekend bezoek: ${id}`);
+  collectie.bezoeken[id] = schoon({ geziensIn, correctieTelling: (b.correctieTelling ?? 0) + 1 });
   return collectie;
 }
 
@@ -124,6 +134,6 @@ export function verwijder(oud, id) {
   const collectie = kopie(oud), i = collectie.werken.findIndex((w) => w.id === id);
   if (i < 0) throw new Error(`Onbekend werk: ${id}`);
   const [w] = collectie.werken.splice(i, 1);
-  collectie.verwijderd.push(schoon({ id: w.id, titel: w.titel, kunstenaar: w.kunstenaar, q: w.q, inventarisnummer: w.inventarisnummer, eigenaar: w.eigenaar, bezoeken: w.bezoeken }));
+  collectie.verwijderd.push(schoon({ id: w.id, titel: w.titel, kunstenaar: w.kunstenaar, q: w.q, inventarisnummer: w.inventarisnummer, eigenaar: w.eigenaar, correctieTelling: w.correctieTelling, bezoeken: w.bezoeken }));
   return collectie;
 }

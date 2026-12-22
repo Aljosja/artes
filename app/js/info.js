@@ -14,11 +14,11 @@ function bron(w) {
   return el('p', { className: 'bron' }, `Afbeelding: ${a.maker}, `, a.licentieUrl ? link(a.licentieUrl, licentieNaam(a.licentie)) : licentieNaam(a.licentie), ', via ', link(a.link, a.bron), '.');
 }
 
-export function maakInfo(collectie) {
+export function maakInfo({ huidig, bijCorrigeren }) {
   const paneel = $('info'), inhoud = $('info-inhoud'), greep = $('greep');
 
   function vul(w) {
-    const bezoeken = bezoekenVan(w, collectie, persoonlijk().datums).map((b) => [b.geziensIn, b.datum && datumTekst(b.datum)].filter(Boolean).join(', ')).filter(Boolean);
+    const bezoeken = bezoekenVan(w, huidig(), persoonlijk().datums).map((b) => [b.geziensIn, b.datum && datumTekst(b.datum)].filter(Boolean).join(', ')).filter(Boolean);
     const verder = [w.q && link(`https://www.wikidata.org/wiki/${w.q}`, 'Wikidata'), w.museumUrl && link(w.museumUrl, 'Museumpagina')].filter(Boolean);
     const rijen = [['Datering', w.datering?.tekst], ['Techniek', w.techniek], ['Afmetingen', w.afmetingen], ['Ook bekend als', w.alternatieveTitels?.join('; ')], ['Gezien in', bezoeken.length && bezoeken.map((b) => el('div', {}, b))], ['Eigenaar', w.eigenaar], ['Inventarisnr.', w.inventarisnummer], ['Meer weten', verder.length && verder]];
     const vraag = vraagOver(w), leven = w.kunstenaar?.geboren && `${w.kunstenaar.geboren}${w.kunstenaar.overleden ? `–${w.kunstenaar.overleden}` : ''}`;
@@ -30,6 +30,7 @@ export function maakInfo(collectie) {
         el('button', { className: 'knop', id: 'kopieer', type: 'button', onclick: () => navigator.clipboard.writeText(vraag).then(() => meld('Vraag gekopieerd'), () => meld('Kopiëren is niet gelukt')) }, 'Kopieer vraag')),
       el('label', { className: 'notitie' }, 'Notitie', el('textarea', { id: 'notitie', value: persoonlijk().notities[w.id] ?? '', oninput: (e) => bewaarNotitie(w.id, e.target.value) })),
       el('dl', {}, rijen.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, ...[v].flat())])),
+      el('div', { className: 'acties' }, el('button', { className: 'knop', id: 'corrigeer', type: 'button', onclick: bijCorrigeren }, 'Corrigeren')),
       bron(w)].filter(Boolean));
   }
 
@@ -50,5 +51,5 @@ export function maakInfo(collectie) {
   greep.addEventListener('pointerup', los); greep.addEventListener('pointercancel', los);
   greep.addEventListener('click', () => { if (dy < 6) history.back(); });
 
-  return { isOpen, dicht, open(w) { vul(w); paneel.inert = false; inhoud.scrollTop = 0; paneel.classList.add('open'); $('dek').classList.add('open'); greep.focus({ preventScroll: true }); } };
+  return { isOpen, dicht, vul, open(w) { vul(w); paneel.inert = false; inhoud.scrollTop = 0; paneel.classList.add('open'); $('dek').classList.add('open'); greep.focus({ preventScroll: true }); } };
 }
