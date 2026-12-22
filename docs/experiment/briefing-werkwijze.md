@@ -1,6 +1,6 @@
 # Briefing: Mijn Museum als experiment met een AI-werkwijze
 
-*Stand: december 2026, vlak na het online zetten van de MVP. Geschreven door Claude (Claude Code) aan het eind van de sessie waarin alles is gemaakt. Bedoeld om de werkwijze te vergelijken met die van Charitas en te vertalen naar werk aan bestaande software in een team. De app is dan nog niet op de telefoon van de PO getest.*
+*Stand: december 2026, vlak na het online zetten van de MVP. Geschreven door Claude (Claude Code) aan het eind van de sessie waarin alles is gemaakt. Bedoeld om de werkwijze te vergelijken met die van Charitas en te vertalen naar werk aan bestaande software in een team.*
 
 ## Het experiment
 
@@ -47,7 +47,7 @@ Alles gebeurde in één lange sessie. Van de eerste commit tot de laatste PR duu
 - **Eerst afstemmen, dan bouwen.** De PO nam 40 besluiten vóór de bouw. Daardoor kon het bouwen zonder tussenstops.
 - **Vragen met opties en een voorkeur.** De PO kon vaak antwoorden met "1A 2C 3A".
 - **De delta-SRS en het besluitenlog in de repo.** Eisen, besluiten, code en tests staan bij elkaar en veranderen in dezelfde commit.
-- **Scenario's als tests.** 72 van de 73 scenario's hebben een automatische test. Een extra test bewaakt dat dit zo blijft. Alleen "voelt het soepel" blijft voor de PO.
+- **Scenario's als tests.** 72 van de 73 scenario's hebben een automatische test. Een extra test bewaakt dat dit zo blijft. Alleen hoe soepel de app voelt, beoordeelde de PO zelf: goed.
 - **Testen in een echte browser met aanraakgebaren.** Dat vond fouten die bij het lezen van de code niet opvielen: een nieuwe levering die pas de derde keer verscheen, en een hartje dat vlak na een veeg niet reageerde.
 - **Een prototype met varianten.** Kiezen uit iets zichtbaars leverde ideeën op die in geen enkele vragenronde naar boven kwamen.
 - **Een harde controle op privacy.** Een script houdt commits met foto's, metadata of bezoekdatums tegen. Dat is betrouwbaarder dan een afspraak.
@@ -101,6 +101,6 @@ Dit zijn vragen en vermoedens, geen conclusies.
 
 ## Nog open
 
-- De PO test de app op de telefoon: de link met de bezoekdatum in de geïnstalleerde app, hoe soepel het voelt en de museumlinks. Bij Charitas leverde juist die stap veel feedback op over teksten en plaatsing. Vul deze briefing daarna aan.
+- Nog niet bevestigd: de link met de bezoekdatum in de geïnstalleerde app, en de museumlinks.
 - B-041 en B-042 wachten op een keuze.
 - De feature is nog niet overgedragen naar `docs/domein/srs.md`.
