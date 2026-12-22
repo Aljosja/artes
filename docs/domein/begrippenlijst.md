@@ -35,10 +35,13 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Persoonlijke gegevens | Favorieten, notities en bezoekdatums. Staan alleen op het toestel van de PO. | Collectiedata |
 | Favoriet | Een werk dat de PO een hartje gaf. | |
 | Notitie | Vrije tekst van de PO bij een werk. | Vraag aan Claude |
-| Correctie | Een gegeven dat de PO in de chat verbetert. Claude legt het vast in de collectiedata, en latere leveringen veranderen het niet. Zelf corrigeren in de app komt na de MVP. | Notitie |
+| Correctie | Een gegeven dat de PO in de chat verbetert. Claude legt het vast in de collectiedata, en latere leveringen veranderen het niet. Zelf corrigeren in de app kan niet. | Notitie |
 | Back-up | Een JSON-bestand met de persoonlijke gegevens. | Collectiedata |
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
-| Viewer | Het werk op volledig scherm. | Info |
+| Viewer | Het scherm waarin de PO één werk bekijkt: op de ezel of op volledig scherm. | Info |
+| Ezel | De eerste weergave in de viewer: het werk op een geschilderde schildersezel in een zaal, met knoppen. | Volledig scherm |
+| Volledig scherm | De weergave in de viewer met alleen het werk, zonder ezel, zaal en knoppen. | Viewer |
 | Info | De gegevens over een werk, te openen vanuit de viewer. | Bordje |
-| Zoeken | Werken vinden door te typen, ook in notities. | Filter "alleen favorieten" |
+| Alleen favorieten | Het filter dat in de galerij en bij het zoeken alleen favorieten toont. | Zoeken |
+| Zoeken | Werken vinden door te typen, ook in notities. | Alleen favorieten |
 | Vraag aan Claude | De knop die Claude opent met een ingevulde vraag over het werk. | Notitie |

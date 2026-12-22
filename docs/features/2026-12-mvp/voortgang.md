@@ -3,7 +3,7 @@
 Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. De geschiedenis staat in git.
 
 ## Stand
-De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/artes/. De app voelt goed aan volgens de PO (S-315). Volgende stap: B-041 en B-042 beslissen, daarna feature-overdragen.
+De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/artes/. De app voelt goed aan volgens de PO (S-315). Overgedragen naar `docs/domein/srs.md`; deze feature is klaar.
 
 ## PR's
 ### F1 Foto's verwerken
@@ -24,15 +24,15 @@ De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/art
 ### F4 Persoonlijk en installeren
 - Branch: `claude/f4-persoonlijk`. Review: `review-04.md`.
 - Eisen: E-401 t/m E-405. Scenario's: S-401 t/m S-410.
-- B-041 voorgelegd. Los te releasen: ja.
+- B-041 besloten. Los te releasen: ja.
 
 ### F5 Snel zoeken
 - Branch: `claude/f5-snel-zoeken`. Review: `review-05.md`.
 - Eisen: E-501 t/m E-505. Scenario's: S-501 t/m S-505.
-- B-042 voorgelegd. Los te releasen: ja, dit is de volledige MVP.
+- B-042 besloten. Los te releasen: ja, dit is de volledige MVP.
 
 ## Open punten
 - PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Werken de museumlinks?
 - De tests hebben op GitHub nog nooit gedraaid (bij de vijf PR's startte er niets), alleen in de omgeving van Claude.
 
-Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk; welke datum geldt als een back-up afwijkt; of zoeken binnen het filter werkt.
+Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk.

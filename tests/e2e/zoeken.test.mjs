@@ -27,7 +27,7 @@ test('S-505 niets gevonden, en leeg toont de galerij', async () => {
   const p = await telefoon(s.url), voor = await werken(p); await p.fill('#zoek', 'Rembrandt'); assert.match(await p.textContent('.uitleg'), /Niets gevonden/);
   await p.tap('#wis'); assert.deepEqual(await werken(p), voor); await p.klaar();
 });
-test('zoeken en filter samen, en een link naar een werk gaat voor', async () => {
+test('S-506 zoeken en filter samen, en een link naar een werk gaat voor', async () => {
   const p = await telefoon(s.url, { persoonlijk: { favorieten: ['dennen', 'cafe'] } }); await p.tap('#filter'); await p.fill('#zoek', 'zonsondergang'); assert.deepEqual(await titels(p), ['Dennenbomen bij zonsondergang']);
   await p.evaluate(() => { location.hash = '#werk/ravijn'; }); await p.waitForTimeout(400); assert.equal((await beeld(p)).titel, 'Het ravijn (Les Peiroulets)'); await p.klaar();
 });

@@ -1,6 +1,6 @@
 # Delta-SRS: MVP Mijn Museum
 
-Status: **akkoord van de PO**. Dit bestand is leidend; de versie in Claude Docs is alleen nog geschiedenis.
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
 
 Mijn Museum maakt van museumfoto’s een eigen galerij, met goede afbeeldingen en betrouwbare gegevens. De MVP is geslaagd als de zes foto’s van deze levering als werken op de telefoon staan, en een volgende levering erbij kan zonder nieuwe bouw.
 
@@ -218,7 +218,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 | E-401 | De PO maakt een werk favoriet met een hartje en kan filteren op alleen favorieten. | Must |
 | E-402 | De PO schrijft een notitie per werk. Die wordt automatisch opgeslagen. | Must |
 | E-403 | Favorieten, notities en bezoekdatums staan alleen op het toestel, gekoppeld aan het werk-ID. Nieuwe collectiedata verandert ze niet. | Must |
-| E-404 | De PO kan een back-up van favorieten, notities en bezoekdatums exporteren en importeren als JSON. Import voegt samen. Verschillen twee notities bij hetzelfde werk, dan blijven beide staan. Staat de ene tekst al in de andere, dan komt hij er niet nog een keer bij. Een ongeldig bestand verandert niets. | Must |
+| E-404 | De PO kan een back-up van favorieten, notities en bezoekdatums exporteren en importeren als JSON. Import voegt samen. Verschillen twee notities bij hetzelfde werk, dan blijven beide staan. Staat de ene tekst al in de andere, dan komt hij er niet nog een keer bij. Hebben back-up en toestel een andere datum voor hetzelfde bezoek, dan blijft de datum op het toestel staan. Een ongeldig bestand verandert niets. | Must |
 | E-405 | De app toont op Android een installeerknop als de browser dat toestaat. De PO kan hem wegklikken en dat wordt onthouden. Draait de app al geïnstalleerd, dan verschijnt er niets. | Should |
 
 ### Scenario’s F4
@@ -235,6 +235,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 | S-408 (E-404) | Een werk met een notitie, en een back-up met een andere notitie bij dat werk | De PO de back-up importeert | Staan beide notities onder elkaar |
 | S-409 (E-405) | De PO heeft de installeerknop weggeklikt | De PO de app opnieuw opent | Blijft de knop weg |
 | S-410 (E-404) | Een back-up die al eerder is geïmporteerd | De PO hem nog een keer importeert | Staat er geen notitie dubbel |
+| S-411 (E-404) | Een bezoek met een datum op het toestel, en een back-up met een andere datum voor dat bezoek | De PO de back-up importeert | Blijft de datum op het toestel staan |
 
 ## F5 Snel zoeken
 
@@ -242,7 +243,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-501 | Zoeken toont direct resultaten tijdens het typen, ook offline. | Must |
+| E-501 | Zoeken toont direct resultaten tijdens het typen, ook offline. Staat het filter alleen favorieten aan, dan zoekt de app alleen in de favorieten. | Must |
 | E-502 | Zoeken kijkt in titel, alternatieve titels, kunstenaar, gezien in, eigenaar, techniek en notities. | Must |
 | E-503 | Zoeken negeert hoofdletters en accenten, en verdraagt één tikfout in woorden van vier letters of meer. Exacte resultaten staan bovenaan. | Must |
 | E-504 | Een resultaat opent de viewer. Sluiten keert terug naar dezelfde zoekopdracht. | Must |
@@ -257,6 +258,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 | S-503 (E-502) | De zes werken | De PO “zonsondergang” typt | Staan Dennenbomen en Knotwilgen bij zonsondergang er |
 | S-504 (E-504) | Resultaten voor “zonsondergang” | De PO een werk opent en weer sluit | Staan de zoekopdracht en de resultaten er nog |
 | S-505 (E-505) | De zes werken | De PO “Rembrandt” typt en daarna alles wist | Verschijnt eerst een melding dat er niets is gevonden, en daarna de galerij |
+| S-506 (E-501, E-401) | Het filter alleen favorieten staat aan, en één favoriet is Dennenbomen bij zonsondergang | De PO “zonsondergang” typt | Staat alleen dat werk er, en niet Knotwilgen bij zonsondergang |
 
 ## Open vragen
 

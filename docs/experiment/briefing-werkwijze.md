@@ -23,7 +23,8 @@ Een PWA voor kunstwerken die de PO in musea heeft gezien. De PO geeft foto's in 
 | Wat | Waar |
 |---|---|
 | De app | https://aljosja.github.io/artes/ |
-| Eisen en scenario's (55 eisen, 73 scenario's) | `docs/features/2026-12-mvp/delta-srs.md` |
+| Eisen en scenario's (55 eisen, 75 scenario's) | `docs/features/2026-12-mvp/delta-srs.md` |
+| Wat de app nu doet | `docs/domein/srs.md` |
 | Besluiten (B-001 t/m B-042) | `docs/features/2026-12-mvp/besluiten.md` |
 | Begrippenlijst | `docs/domein/begrippenlijst.md` |
 | Reviews per flow | `docs/features/2026-12-mvp/review-01.md` t/m `review-05.md` |
@@ -47,7 +48,7 @@ Alles gebeurde in één lange sessie. Van de eerste commit tot de laatste PR duu
 - **Eerst afstemmen, dan bouwen.** De PO nam 40 besluiten vóór de bouw. Daardoor kon het bouwen zonder tussenstops.
 - **Vragen met opties en een voorkeur.** De PO kon vaak antwoorden met "1A 2C 3A".
 - **De delta-SRS en het besluitenlog in de repo.** Eisen, besluiten, code en tests staan bij elkaar en veranderen in dezelfde commit.
-- **Scenario's als tests.** 72 van de 73 scenario's hebben een automatische test. Een extra test bewaakt dat dit zo blijft. Alleen hoe soepel de app voelt, beoordeelde de PO zelf: goed.
+- **Scenario's als tests.** Op één na hebben alle scenario's een automatische test. Een extra test bewaakt dat dit zo blijft. Alleen hoe soepel de app voelt, beoordeelde de PO zelf: goed.
 - **Testen in een echte browser met aanraakgebaren.** Dat vond fouten die bij het lezen van de code niet opvielen: een nieuwe levering die pas de derde keer verscheen, en een hartje dat vlak na een veeg niet reageerde.
 - **Een prototype met varianten.** Kiezen uit iets zichtbaars leverde ideeën op die in geen enkele vragenronde naar boven kwamen.
 - **Een harde controle op privacy.** Een script houdt commits met foto's, metadata of bezoekdatums tegen. Dat is betrouwbaarder dan een afspraak.
@@ -102,5 +103,3 @@ Dit zijn vragen en vermoedens, geen conclusies.
 ## Nog open
 
 - Nog niet bevestigd: de link met de bezoekdatum in de geïnstalleerde app, en de museumlinks.
-- B-041 en B-042 wachten op een keuze.
-- De feature is nog niet overgedragen naar `docs/domein/srs.md`.
