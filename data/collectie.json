@@ -808,8 +808,8 @@
       "museumUrl": "https://www.krollermuller.nl/en/collection/eug-ne-boch-view-of-a-village-in-the-borinage-km-106-119",
       "bron": "website van het museum",
       "status": {
-        "waarde": "nakijken",
-        "reden": "De titel op het bordje is anders dan in de bron"
+        "waarde": "bevestigd",
+        "reden": "Door de PO"
       },
       "afbeelding": {
         "soort": "eigen",
@@ -820,7 +820,13 @@
       },
       "bezoeken": [
         "kroller-muller-museum-2"
-      ]
+      ],
+      "correcties": [
+        "titel"
+      ],
+      "correctieTelling": {
+        "titel": 1
+      }
     },
     {
       "id": "februari-opkomende-zon-bazincourt",
@@ -925,8 +931,8 @@
       "q": "Q5784794",
       "bron": "Wikidata",
       "status": {
-        "waarde": "nakijken",
-        "reden": "Het bordje noemt Hendrick van Cleve (III), de bron Hendrick van Cleve"
+        "waarde": "bevestigd",
+        "reden": "Door de PO"
       },
       "afbeelding": {
         "soort": "vrij",
@@ -940,7 +946,13 @@
       },
       "bezoeken": [
         "kroller-muller-museum-2"
-      ]
+      ],
+      "correcties": [
+        "kunstenaar"
+      ],
+      "correctieTelling": {
+        "kunstenaar": 1
+      }
     },
     {
       "id": "de-wraak-van-de-nar-hop-frog",
