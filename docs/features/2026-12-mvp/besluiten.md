@@ -38,6 +38,8 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-032 | Welke gegevens van een werk mogen in de repo, naast titel, kunstenaar, museum, jaartal en afbeelding? | Ook de overige museumgegevens: techniek, afmetingen, inventarisnummer, eigenaar, levensjaren en links. | Besloten (PO, ronde 5) | E-106, E-305, E-307, E-502 |
 | B-033 | Op welke branch werken we tijdens het afstemmen? | Rechtstreeks op main committen en pushen. | Besloten (PO, ronde 5) | Werkwijze, geen eisen |
 | B-034 | Hoe kiezen we de vormgeving? | Interactief prototype met twee stijlvarianten; de PO kiest. De prototypecode wordt niet gebruikt voor de app. | Besloten (PO) | E-207, E-313 |
+| B-035 | Welke stijl krijgt de app? | Witte zaal: strak en rustig, galerij in twee kolommen, titel op een wit kaartje als museumbordje. Licht en donker. De zaal met spots vervalt. | Besloten (PO) | E-201, E-207 |
+| B-036 | Hoe staat een werk in de viewer? | **A (voorkeur):** op een schildersezel op een museumvloer; bij inzoomen verdwijnen ezel en vloer en vult het werk het scherm. **B:** aan een witte muur, zonder ezel. | Voorleggen aan PO (idee van de PO, te beoordelen in het prototype) | E-301, E-303, E-208, S-301, S-211 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
