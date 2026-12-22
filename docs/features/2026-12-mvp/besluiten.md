@@ -25,11 +25,12 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-019 | Komt er uit "Later" nog iets in de MVP? | Nee; eerst de basis op het toestel gebruiken. | Besloten (PO, ronde 2) | Geen wijziging in eisen |
 | B-020 | Op welke toestellen moet de app werken? | Voor nu alleen Android. | Besloten (PO, ronde 1) | E-405, S-406; iOS-stappen en apple-touch-icon vervallen |
 | B-021 | Is een JPEG-fallback nog nodig? | Nee, alleen WebP. | Besloten (PO, ronde 2) | E-115, S-114 |
-| B-022 | Wat als bordje en bron verschillen op een detail, zoals de datering, maar het werk wel klopt? | **A (voorkeur):** bevestigd; het bordje geldt en het rapport meldt het verschil. **B:** nakijken. | Voorleggen aan PO (ronde 3) | E-110, E-117 |
-| B-023 | Welke titel toont de app zonder bordje, of zonder Nederlandse titel op het bordje? | **A (voorkeur):** de Nederlandse titel uit Wikidata of van het museum, en anders de titel in de taal van het bordje. **B:** altijd de taal van het bordje, en alleen zonder bordje de Nederlandse titel uit de bron. | Voorleggen aan PO (ronde 3) | E-120, S-106 |
-| B-024 | Wat gebeurt er als de PO in de chat een correctie op een werk geeft? | **A (voorkeur):** Claude past het werk aan, zet het op bevestigd met reden "door de PO", en latere leveringen veranderen die waarde niet. **B:** Claude past het aan, maar de status blijft wat een bron ondersteunt. | Voorleggen aan PO (ronde 3) | E-110, E-118, nieuwe eis in F1; begrip Bevestigd |
-| B-025 | Waar gaat swipen heen als het werk geopend is vanuit alleen favorieten of een zoekresultaat? | **A (voorkeur):** alleen door de werken in die lijst. **B:** altijd door de hele galerij. | Voorleggen aan PO (ronde 3) | E-302, E-304, E-504 |
+| B-022 | Wat als bordje en bron verschillen op een detail, maar het werk wel klopt? | Bevestigd; het bordje geldt en het rapport meldt het verschil. | Besloten (PO, ronde 3) | E-110, E-117, S-121 |
+| B-023 | Welke titel toont de app zonder bordje, of zonder Nederlandse titel op het bordje? | De Nederlandse titel uit Wikidata of van het museum, en anders de titel in de taal van het bordje. | Besloten (PO, ronde 3) | E-120, S-122 |
+| B-024 | Wat gebeurt er als de PO in de chat een correctie op een werk geeft? | Claude past het gegeven aan en legt vast dat het van de PO komt; latere leveringen veranderen het niet. Gevolg voor de status: zie B-027. | Besloten (PO, ronde 3) | E-121, S-123 |
+| B-025 | Waar gaat swipen heen als het werk geopend is vanuit alleen favorieten of een zoekresultaat? | Alleen door de werken in die lijst. | Besloten (PO, ronde 3) | E-302, E-304, S-313 |
 | B-026 | Waar stemmen we de delta-SRS af? | In Claude Docs, waar de PO leest en commentaar geeft. Na akkoord komt hij in markdown in de repo. | Besloten (PO, ronde 2) | Werkwijze, geen eisen |
+| B-027 | Wat doet een correctie van de PO met de status van het werk? | **A (voorkeur):** het werk wordt alleen bevestigd als de correctie de reden voor nakijken oplost; anders blijft de status zoals hij was. **B:** elke correctie zet het werk op bevestigd. | Voorleggen aan PO (ronde 3) | E-110, E-121; begrip Bevestigd |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
