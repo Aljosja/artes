@@ -39,4 +39,5 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
 | Viewer | Het werk op volledig scherm. | Info |
 | Info | De gegevens over een werk, te openen vanuit de viewer. | Bordje |
+| Zoeken | Werken vinden door te typen, ook in notities. | Filter "alleen favorieten" |
 | Vraag aan Claude | De knop die Claude opent met een ingevulde vraag over het werk. | Notitie |
