@@ -1,7 +1,7 @@
 # Voortgang: Zelf corrigeren in de app
 
 ## Stand
-De PO gaf akkoord op de delta-SRS. F6 is gebouwd en wacht op review en akkoord van de PO. Nog niet live.
+F6 is gemerged (PR 7) en live. De PO probeert het nog op de telefoon. Nog niet overgedragen naar de domein-SRS.
 
 - Leidend: `delta-srs.md`. De versie in Claude Docs is het afstemdocument.
 - Prototype (variant 1, B-058): https://claude.ai/artifact/MpktXrHWeAeThHDW8udEHt.
@@ -18,4 +18,4 @@ De PO gaf akkoord op de delta-SRS. F6 is gebouwd en wacht op review en akkoord v
 
 Na het mergen: feature-overdragen (domein-SRS, begrippenlijst, blijvende besluiten).
 
-Miste: een echte telefoon om de terugknop en het toetsenbord op te testen; een regel voor twee leveringen op dezelfde dag.
+Miste: een echte telefoon om de terugknop en het toetsenbord op te testen; een regel voor twee leveringen op dezelfde dag; een seintje dat Beweging intussen naar `main` ging en dezelfde bestanden raakte.
