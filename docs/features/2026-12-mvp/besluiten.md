@@ -39,7 +39,8 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-033 | Op welke branch werken we tijdens het afstemmen? | Rechtstreeks op main committen en pushen. | Besloten (PO, ronde 5) | Werkwijze, geen eisen |
 | B-034 | Hoe kiezen we de vormgeving? | Interactief prototype met twee stijlvarianten; de PO kiest. De prototypecode wordt niet gebruikt voor de app. | Besloten (PO) | E-207, E-313 |
 | B-035 | Welke stijl krijgt de app? | Witte zaal: strak en rustig, galerij in twee kolommen, titel op een wit kaartje als museumbordje. Licht en donker. De zaal met spots vervalt. | Besloten (PO) | E-201, E-207 |
-| B-036 | Hoe staat een werk in de viewer? | **A (voorkeur):** op een schildersezel op een museumvloer; bij inzoomen verdwijnen ezel en vloer en vult het werk het scherm. **B:** aan een witte muur, zonder ezel. | Voorleggen aan PO (idee van de PO, te beoordelen in het prototype) | E-301, E-303, E-208, S-301, S-211 |
+| B-036 | Hoe staat een werk in de viewer? | Op een schildersezel op een vloer. Bij inzoomen verdwijnen ezel en zaal en vult het werk het scherm. | Besloten (PO) | E-301, E-303, E-208, S-301, S-211 |
+| B-037 | In welke impressionistische stijl zijn de ezel en de zaal geschilderd? | **A (voorkeur):** zacht, losse toetsen in zonlicht. **B:** wervelend, dikke streken met donkere contouren. **C:** stippen. Alle drie in licht en donker. De galerij blijft de witte zaal (B-035). | Voorleggen aan PO (te beoordelen in het prototype) | E-207, E-301, E-313 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |

@@ -173,9 +173,9 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-301 | Tikken op een werk opent de viewer op volledig scherm. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
+| E-301 | Tikken op een werk opent de viewer op volledig scherm. Het werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
 | E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Geopend vanuit alleen favorieten of een zoekresultaat gaat swipen alleen door de werken in die lijst. | Must |
-| E-303 | Knijpen en dubbeltikken zoomt in de grote afbeelding. | Must |
+| E-303 | Knijpen en dubbeltikken zoomt in de grote afbeelding. Ezel en zaal verdwijnen dan. | Must |
 | E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. | Must |
 | E-305 | Info toont kunstenaar, titel, datering, techniek, afmetingen, eigenaar, alle bezoeken (gezien in en bezoekdatum), inventarisnummer, links naar Wikidata en de museumpagina, en de bronvermelding. Lege gegevens worden weggelaten. | Must |
 | E-306 | Bij status nakijken toont info de reden. | Must |
@@ -191,7 +191,7 @@ Must = nodig voor de MVP. Should = belangrijk, maar de app werkt ook zonder.
 
 | ID | Gegeven | Als | Dan |
 | --- | --- | --- | --- |
-| S-301 (E-301, E-303) | De galerij | De PO op Caféterras bij nacht tikt en knijpt | Vult het werk het scherm en is het in te zoomen |
+| S-301 (E-301, E-303) | De galerij | De PO op Caféterras bij nacht tikt en knijpt | Staat het werk eerst op de ezel, en vult het bij inzoomen het scherm, zonder ezel en zaal |
 | S-302 (E-302, E-304) | De viewer op het tweede werk | De PO naar het derde swipet en omlaag veegt | Is de galerij terug op de plek van het derde werk |
 | S-303 (E-302) | De viewer op het laatste werk | De PO verder swipet | Veert het werk terug |
 | S-304 (E-303, E-304) | Een ingezoomd werk | De PO omlaag veegt | Verschuift het beeld en blijft de viewer open |
