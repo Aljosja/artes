@@ -3,6 +3,7 @@
 import { $, el, meld } from './dom.js';
 import { geenBeeld } from './galerij.js';
 import { schilderZaal, schilderEzel, RICHEL } from './schilder.js';
+import { lees, wijzig } from './opslag.js';
 import { RUST, MAX, zoomOp, binnen } from './zoom.js';
 import { vraagOver, claudeLink } from './vraag.js';
 
@@ -82,8 +83,15 @@ export function maakViewer({ info, bijSluiten }) {
     const w = werk(), vraag = vraagOver(w);
     $('bordje').replaceChildren(el('b', {}, w.titel ?? 'Onbekend werk'), el('span', {}, [w.kunstenaar?.naam, w.datering?.tekst].filter(Boolean).join(', ') || 'Nakijken'));
     $('vraag').hidden = !vraag; if (vraag) $('vraag').href = claudeLink(vraag);
-    viewer.dispatchEvent(new CustomEvent('werk', { detail: w }));
+    toonHart();
   }
+
+  const toonHart = () => $('hart').setAttribute('aria-pressed', lees().favorieten.includes(werk().id));
+  $('hart').onclick = () => {
+    const { id } = werk();
+    if (!wijzig((p) => { p.favorieten = p.favorieten.includes(id) ? p.favorieten.filter((x) => x !== id) : [...p.favorieten, id]; })) meld('Opslaan is niet gelukt op dit toestel');
+    toonHart();
+  };
 
   function schuif(r) {
     const n = nu + r;
@@ -149,6 +157,8 @@ export function maakViewer({ info, bijSluiten }) {
     else if (soort === 'omhoog') { if (!af && dy < -50 && !vol()) toonInfo(); }
     else if (!soort && !af && (vol() || opWerk(p))) tikOp(p, e.timeStamp);
   }
+  // Anders ziet Chrome een veeg ook als scrollen en negeert hij vlak daarna een tik op een knop.
+  viewer.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   viewer.addEventListener('pointerup', los); viewer.addEventListener('pointercancel', los);
 
   function tikOp(p, tijd) {
@@ -199,7 +209,7 @@ export function maakViewer({ info, bijSluiten }) {
     if (!open) return;
     open = false; clearTimeout(tikKlok); clearTimeout(uitgesteld); info.dicht();
     viewer.classList.remove('open', 'vol', 'ingezoomd'); viewer.inert = true; document.documentElement.classList.remove('vast'); $('galerij').inert = false;
-    bijSluiten(nu);
+    bijSluiten(werk(), nu);
   }
 
   return {
