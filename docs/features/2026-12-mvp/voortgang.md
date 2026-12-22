@@ -13,7 +13,7 @@ De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/art
 - Tweede levering: elf werken, alle elf bevestigd. Staat op `main` en online (PR 10).
 - Derde levering, zelfde bezoek als de tweede: zeven werken, vijf bevestigd uit de bronnen en twee door de PO (Boch: titel van het museum; Van Cleve: "(III)" zonder het vraagteken van het bordje). Staat op `main` en online (PR 11).
 - Vierde levering: Van Gogh Museum, 23 werken, waarvan 21 zeker. Boch (titel) en Bonnard (bordje half in beeld) wachten op de PO. Staat op `main` en online (PR 13).
-- Vijfde levering: Rijksmuseum, eerste twintig foto's, waarvan 17 zeker. Drie wachten op de PO (twee onbekende landschappen, paus-duivel). Bezoek `rijksmuseum-2`, omdat PR 12 `rijksmuseum-1` gebruikt.
+- Vijfde levering: Rijksmuseum, eerste twintig foto's. Vijftien werken bevestigd; Finson en Rubens volgen zodra Wikimedia de afbeeldingen geeft. Drie wachten op de PO (twee onbekende landschappen, paus-duivel). Bezoek `rijksmuseum-2`, omdat de beelden `rijksmuseum-1` gebruiken.
 
 ### F2 Galerij
 - Branch: `claude/f2-galerij`. Review: `review-02.md`.
