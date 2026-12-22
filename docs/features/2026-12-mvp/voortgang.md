@@ -3,13 +3,18 @@
 Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. De geschiedenis staat in git.
 
 ## Stand
-Gebouwd t/m F1 Foto's verwerken, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
+Gebouwd t/m F2 Galerij, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
 
 ## PR's
 ### F1 Foto's verwerken
 - Branch: `claude/f1-fotos-verwerken`. Review: `review-01.md`.
 - Eisen: E-101 t/m E-122. Scenario's: S-101 t/m S-127.
 - Zes werken verwerkt, alle zes bevestigd. Los te releasen: ja, nog niets zichtbaar.
+
+### F2 Galerij
+- Branch: `claude/f2-galerij`. Review: `review-02.md`.
+- Eisen: E-201 t/m E-210. Scenario's: S-201 t/m S-214 (S-211 in F3).
+- Bevat de publicatie op GitHub Pages. Los te releasen: ja, nadat de PO Pages op "GitHub Actions" zet.
 
 ## Open punten
 - PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Voelt het soepel (S-315)? Werken de museumlinks?
