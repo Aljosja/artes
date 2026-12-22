@@ -6,6 +6,12 @@
     },
     "kroller-muller-museum-2": {
       "geziensIn": "Kröller-Müller Museum"
+    },
+    "rijksmuseum-1": {
+      "geziensIn": "Rijksmuseum"
+    },
+    "galleria-dell-accademia-1": {
+      "geziensIn": "Galleria dell'Accademia"
     }
   },
   "werken": [
@@ -993,6 +999,192 @@
       },
       "bezoeken": [
         "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "david",
+      "titel": "David",
+      "kunstenaar": {
+        "naam": "Pietro Magni",
+        "q": "Q51116",
+        "overleden": 1877
+      },
+      "datering": {
+        "tekst": "1851",
+        "jaar": 1851
+      },
+      "techniek": "marmer",
+      "afmetingen": "hoogte 182 cm",
+      "eigenaar": "Rijksmuseum",
+      "inventarisnummer": "BK-B-84",
+      "museumUrl": "https://www.rijksmuseum.nl/nl/collectie/object/BK-B-84--9c0f86fa6a09d17e9c29faa16e1a81e0",
+      "soort": "beeld",
+      "bron": "Rijksmuseum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1800,
+        "hoogte": 2400,
+        "kleur": "#adaca9",
+        "bron": "Rijksmuseum",
+        "maker": "Rijksmuseum",
+        "licentie": "Public domain",
+        "licentieUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "link": "https://www.rijksmuseum.nl/nl/collectie/object/BK-B-84--9c0f86fa6a09d17e9c29faa16e1a81e0",
+        "uitsnede": {
+          "x": 0.2533,
+          "y": 0.0862,
+          "b": 0.4842,
+          "h": 0.5688,
+          "voet": [
+            0,
+            1
+          ]
+        }
+      },
+      "bezoeken": [
+        "rijksmuseum-1"
+      ]
+    },
+    {
+      "id": "perseus-met-het-hoofd-van-medusa",
+      "titel": "Perseus met het hoofd van Medusa",
+      "alternatieveTitels": [
+        "Perseus with the Head of Medusa"
+      ],
+      "kunstenaar": {
+        "naam": "Hubert Gerhard",
+        "q": "Q316824"
+      },
+      "datering": {
+        "tekst": "ca. 1590",
+        "jaar": 1590
+      },
+      "techniek": "brons",
+      "eigenaar": "Residenz München",
+      "soort": "beeld",
+      "bron": "Rijksmuseum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 900,
+        "hoogte": 2172,
+        "kleur": "#969797",
+        "bron": "Eigen opname",
+        "uitsnede": {
+          "x": 0.1101,
+          "y": 0.045,
+          "b": 0.8175,
+          "h": 0.955,
+          "voet": [
+            0.0609,
+            0.7288
+          ]
+        }
+      },
+      "bezoeken": [
+        "rijksmuseum-1"
+      ]
+    },
+    {
+      "id": "david-2",
+      "titel": "David",
+      "kunstenaar": {
+        "naam": "Michelangelo Buonarroti",
+        "q": "Q5592",
+        "geboren": 1475,
+        "overleden": 1564
+      },
+      "datering": {
+        "tekst": "omstreeks 1500",
+        "jaar": 1500
+      },
+      "techniek": "Carrara-marmer",
+      "afmetingen": "517 × 199 cm",
+      "eigenaar": "Galleria dell'Accademia",
+      "inventarisnummer": "1076",
+      "q": "Q179900",
+      "soort": "beeld",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1522,
+        "hoogte": 2400,
+        "kleur": "#7a7971",
+        "bron": "Wikimedia Commons",
+        "maker": "Jörg Bittner Unna",
+        "licentie": "CC BY 3.0",
+        "licentieUrl": "https://creativecommons.org/licenses/by/3.0",
+        "link": "https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_JBU04.JPG",
+        "uitsnede": {
+          "x": 0.2374,
+          "y": 0.1206,
+          "b": 0.5241,
+          "h": 0.8644,
+          "voet": [
+            0.1222,
+            1
+          ]
+        }
+      },
+      "bezoeken": [
+        "galleria-dell-accademia-1"
+      ]
+    },
+    {
+      "id": "sabijnse-maagdenroof-model",
+      "titel": "Sabijnse maagdenroof (model)",
+      "alternatieveTitels": [
+        "Rape of the Sabine Women (plaster model)"
+      ],
+      "kunstenaar": {
+        "naam": "Giambologna",
+        "q": "Q220136",
+        "geboren": 1529,
+        "overleden": 1608
+      },
+      "datering": {
+        "tekst": "ca. 1580",
+        "jaar": 1580
+      },
+      "techniek": "ongebakken klei en gips",
+      "eigenaar": "Galleria dell'Accademia",
+      "q": "Q131613881",
+      "soort": "beeld",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "nakijken",
+        "reden": "Er was niets om mee te vergelijken: geen bordje en geen vrije afbeelding"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 630,
+        "hoogte": 1135,
+        "kleur": "#595034",
+        "bron": "Eigen opname",
+        "uitsnede": {
+          "x": 0.0698,
+          "y": 0.0476,
+          "b": 0.7921,
+          "h": 0.941,
+          "voet": [
+            0.3507,
+            1
+          ]
+        }
+      },
+      "bezoeken": [
+        "galleria-dell-accademia-1"
       ]
     }
   ],

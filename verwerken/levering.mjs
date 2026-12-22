@@ -3,14 +3,14 @@
 //   node verwerken/levering.mjs verwerk .werk/levering.json
 //   node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}' [--lost-op]
 //   node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'
-//   node verwerken/levering.mjs uitknippen <werk-ID> [--buste] [--onder 0.93] [--weg]
+//   node verwerken/levering.mjs uitknippen <werk-ID> [--buste] [--onder 0.93] [--erbij '0.3,0.92 0.7,0.92 0.7,0.98'] [--weg]
 //   node verwerken/levering.mjs verwijder <werk-ID>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { haal, wikidata, commons, commonsVoor } from './bronnen.mjs';
 import { verwerk, corrigeer, corrigeerMuseum, verwijder, licentieToegestaan } from './samenvoegen.mjs';
 import { formaten, rechtzetten } from './afbeelding.mjs';
-import { zonderAchtergrond, maakUitsnede } from './uitknippen.mjs';
+import { zonderAchtergrond, maakUitsnede, metVlak } from './uitknippen.mjs';
 import { rapport } from './rapport.mjs';
 import { maakLink } from '../app/js/bezoeklink.js';
 
@@ -25,6 +25,7 @@ async function verwerkLevering(bestand) {
   for (const w of invoer.waarnemingen) {
     let afbeelding = null;
     if (w.commons) try { afbeelding = { ...(await commons(w.commons)), komtOvereen: w.komtOvereen === true, bestandOpSchijf: w.opSchijf }; } catch (e) { storingen.set(w, `De afbeelding kon niet worden opgezocht (${e.message})`); }
+    else if (w.vrij) afbeelding = { ...w.vrij, soort: 'vrij', komtOvereen: w.komtOvereen === true }; // rechtstreeks van een museum
     else if (w.eigen) afbeelding = { soort: 'eigen', komtOvereen: true, bron: 'Eigen opname', ...w.eigen };
     waarnemingen.push({ ...w, gevonden: w.q || w.museum ? { ...gevonden[w.q], ...w.museum } : null, afbeelding });
   }
@@ -54,7 +55,10 @@ async function knipUit(id, opties) {
   if (werk.soort !== 'beeld') throw new Error(`Dit werk is geen beeld: ${id}`);
   const onder = opties.includes('--onder') ? Number(opties[opties.indexOf('--onder') + 1]) : 1;
   if (!(onder > 0 && onder <= 1)) throw new Error('--onder is een getal tussen 0 en 1');
-  const { bestand, uitsnede } = await maakUitsnede(await zonderAchtergrond(`${IMG}/${id}-groot.webp`), { onder, buste: opties.includes('--buste') });
+  const erbij = opties.includes('--erbij') ? opties[opties.indexOf('--erbij') + 1].trim().split(/\s+/).map((p) => p.split(',').map(Number)) : null;
+  if (erbij && !(erbij.length > 2 && erbij.every((p) => p.length === 2 && p.every((v) => v >= 0 && v <= 1)))) throw new Error('--erbij is een lijst van minstens drie punten "x,y" tussen 0 en 1');
+  const groot = `${IMG}/${id}-groot.webp`, los = await zonderAchtergrond(groot);
+  const { bestand, uitsnede } = await maakUitsnede(erbij ? await metVlak(los, readFileSync(groot), erbij) : los, { onder, buste: opties.includes('--buste') });
   writeFileSync(pad, bestand); werk.afbeelding.uitsnede = uitsnede; schrijf(c);
   console.log(`Uitgeknipt: ${pad}. Bekijk hem voordat je hem vastlegt.`);
 }

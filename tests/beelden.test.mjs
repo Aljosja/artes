@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { maakUitsnede } from '../verwerken/uitknippen.mjs';
+import { maakUitsnede, metVlak } from '../verwerken/uitknippen.mjs';
 import { wikidata } from '../verwerken/bronnen.mjs';
 import { jaarTekst } from '../app/js/tekst.js';
 import { vraagOver } from '../app/js/vraag.js';
@@ -14,6 +14,12 @@ test('S-809 alleen het beeld blijft over, met de plek van de voet', async () => 
   const m = await sharp(bestand).metadata(); assert.equal(m.format, 'webp'); assert.ok(m.hasAlpha); assert.equal(m.exif, undefined);
   const kort = await maakUitsnede(await sharp(Buffer.from(svg)).png().toBuffer(), { onder: 0.5, buste: true }); bij(kort.uitsnede.h, 0.4); assert.equal(kort.uitsnede.buste, true);
   await assert.rejects(maakUitsnede(await sharp({ create: { width: 50, height: 50, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).png().toBuffer()), /geen beeld/i);
+});
+test('S-809 een weggevallen voetstuk komt terug, zonder de rest van de achtergrond', async () => {
+  const plaat = (binnen) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400">${binnen}</svg>`)).png().toBuffer();
+  const beeld = '<rect x="80" y="40" width="40" height="280" fill="#ddd"/>';
+  const { uitsnede: u } = await maakUitsnede(await metVlak(await plaat(beeld), await plaat(`<rect width="200" height="400" fill="#345"/>${beeld}`), [[0.25, 0.8], [0.75, 0.8], [0.75, 0.9], [0.25, 0.9]]));
+  for (const [a, b] of [[u.x, 0.25], [u.b, 0.5], [u.h, 0.8], [u.voet[0], 0], [u.voet[1], 1]]) assert.ok(Math.abs(a - b) < 0.012, `${a} ${b}`);
 });
 const uitBron = async (o) => (await wikidata(['Q9'], async () => ({ json: async () => ({ results: { bindings: [Object.fromEntries(Object.entries({ i: 'http://www.wikidata.org/entity/Q9', nl: 'Beeld', ...o }).map(([k, value]) => [k, { value }]))] } }) }))).Q9;
 test('S-811 oude dateringen zijn leesbaar', async () => {

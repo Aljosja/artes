@@ -16,6 +16,14 @@ export async function zonderAchtergrond(pad) {
   return Buffer.from(await uit.arrayBuffer());
 }
 
+/** Zet een vlak terug dat het model ten onrechte weghaalde, meestal het voetstuk. punten: hoekpunten als delen van de afbeelding. */
+export async function metVlak(png, origineel, punten) {
+  const { width: w, height: h } = await sharp(png).metadata();
+  const vorm = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><polygon points="${punten.map(([x, y]) => `${x * w},${y * h}`).join(' ')}"/></svg>`);
+  const vlak = await sharp(origineel).resize(w, h, { fit: 'fill' }).ensureAlpha().composite([{ input: vorm, blend: 'dest-in' }]).png().toBuffer();
+  return sharp(png).composite([{ input: vlak }]).png().toBuffer();
+}
+
 const VAST = 150; // vanaf deze dekking hoort een punt bij het beeld
 
 /** Houdt van een afbeelding met doorzichtige achtergrond alleen het grootste vlak over: het beeld.
