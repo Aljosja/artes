@@ -29,13 +29,13 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Licentie | De voorwaarde waaronder een afbeelding gebruikt mag worden. Toegestaan: publiek domein, CC0 en CC BY. | Bronvermelding |
 | Bronvermelding | Maker, bron, licentie en link van een afbeelding, zichtbaar bij het werk. | Licentie |
 | Status | Hoe zeker de herkenning van een werk is: bevestigd of nakijken, altijd met een reden. | Status van een besluit |
-| Bevestigd | Het werk is gevonden in een betrouwbare bron, en foto, bordje en bron spreken elkaar niet tegen. | Door de PO gecontroleerd |
+| Bevestigd | Zeker is welk werk het is: titel, kunstenaar en beeld kloppen met een betrouwbare bron, of een correctie van de PO nam de twijfel weg. Een klein verschil in bijvoorbeeld de datering mag. | Alle gegevens zijn gecontroleerd |
 | Nakijken | Er is twijfel over het werk of een van de gegevens; de PO moet kijken. | Fout |
 | Rapport | Het overzicht na een levering: wat is bevestigd, wat is nakijken, en waarom. | Collectiedata |
-| Persoonlijke gegevens | Favorieten, notities (en later correcties). Staan alleen op het toestel van de PO. | Collectiedata |
+| Persoonlijke gegevens | Favorieten en notities. Staan alleen op het toestel van de PO. | Collectiedata |
 | Favoriet | Een werk dat de PO een hartje gaf. | |
 | Notitie | Vrije tekst van de PO bij een werk. | Vraag aan Claude |
-| Correctie | Een eigen waarde van de PO voor titel, kunstenaar of jaartal. (Na de MVP.) | Nieuwe collectiedata |
+| Correctie | Een gegeven dat de PO in de chat verbetert. Claude legt het vast in de collectiedata, en latere leveringen veranderen het niet. Zelf corrigeren in de app komt na de MVP. | Notitie |
 | Back-up | Een JSON-bestand met de persoonlijke gegevens. | Collectiedata |
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
 | Viewer | Het werk op volledig scherm. | Info |
