@@ -21,3 +21,5 @@ jobs:
       - run: npm ci
       - run: node verwerken/controle.mjs --geschiedenis
       - run: npm test
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm run e2e
