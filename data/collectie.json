@@ -2681,6 +2681,86 @@
       "correctieTelling": {
         "eigenaar": 1
       }
+    },
+    {
+      "id": "de-vier-elementen",
+      "titel": "De vier elementen",
+      "alternatieveTitels": [
+        "The Four Elements"
+      ],
+      "kunstenaar": {
+        "naam": "Louis Finson",
+        "q": "Q2701472",
+        "geboren": 1580,
+        "overleden": 1617
+      },
+      "datering": {
+        "tekst": "1611",
+        "jaar": 1611
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Museum of Fine Arts, Houston",
+      "inventarisnummer": "BF.2018.1",
+      "q": "Q58455400",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2267,
+        "hoogte": 2400,
+        "kleur": "#422618",
+        "bron": "Wikimedia Commons",
+        "maker": "Louis Finson",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Louis_Finson_-_The_Four_Elements_-_BF.2018.1_-_Museum_of_Fine_Arts,_Houston.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
+    },
+    {
+      "id": "arachne-en-minerva",
+      "titel": "Arachne en Minerva",
+      "alternatieveTitels": [
+        "Pallas and Arachne"
+      ],
+      "kunstenaar": {
+        "naam": "Pieter Paul Rubens",
+        "q": "Q5599",
+        "geboren": 1577,
+        "overleden": 1640
+      },
+      "datering": {
+        "tekst": "1637",
+        "jaar": 1637
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "26,7 × 38,1 cm",
+      "eigenaar": "Virginia Museum of Fine Arts",
+      "inventarisnummer": "58.18",
+      "q": "Q65049971",
+      "museumUrl": "https://www.vmfa.museum/piction/6027262-8059131/",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 500,
+        "hoogte": 352,
+        "kleur": "#956236",
+        "bron": "Wikimedia Commons",
+        "maker": "Peter Paul Rubens",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Rubens_-_RKDimages,_247736.jpg"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ]
     }
   ],
   "verwijderd": []
