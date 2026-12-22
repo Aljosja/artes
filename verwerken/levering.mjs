@@ -21,7 +21,7 @@ async function verwerkLevering(bestand) {
   const waarnemingen = [];
   for (const w of invoer.waarnemingen) {
     let afbeelding = null;
-    if (w.commons) try { afbeelding = { ...(await commons(w.commons)), komtOvereen: w.komtOvereen === true }; } catch (e) { storingen.set(w, `De afbeelding kon niet worden opgezocht (${e.message})`); }
+    if (w.commons) try { afbeelding = { ...(await commons(w.commons)), komtOvereen: w.komtOvereen === true, bestandOpSchijf: w.opSchijf }; } catch (e) { storingen.set(w, `De afbeelding kon niet worden opgezocht (${e.message})`); }
     else if (w.eigen) afbeelding = { soort: 'eigen', komtOvereen: true, bron: 'Eigen opname', ...w.eigen };
     waarnemingen.push({ ...w, gevonden: w.q || w.museum ? { ...gevonden[w.q], ...w.museum } : null, afbeelding });
   }
