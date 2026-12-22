@@ -18,4 +18,6 @@ F6 is gemerged (PR 7) en live. De PO probeert het nog op de telefoon. Nog niet o
 
 Na het mergen: feature-overdragen (domein-SRS, begrippenlijst, blijvende besluiten).
 
+- Terugblik op de werkwijze: `docs/experiment/briefing-delta-srs.md`.
+
 Miste: een echte telefoon om de terugknop en het toetsenbord op te testen; een regel voor twee leveringen op dezelfde dag; een seintje dat Beweging intussen naar `main` ging en dezelfde bestanden raakte.
