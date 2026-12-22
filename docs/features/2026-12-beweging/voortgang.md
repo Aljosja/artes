@@ -1,7 +1,7 @@
 # Voortgang: Beweging
 
 ## Stand
-Klaar: PR 6 gemerged, live en overgedragen naar `docs/domein/srs.md`. B-071 is besloten. De PO probeert het nog op de telefoon.
+Klaar: PR 6 gemerged, live en overgedragen naar `docs/domein/srs.md`. B-071 is besloten. De PO testte op de telefoon: goed, op één punt na. Dat is B-072 (uitzoomen gaat terug naar de ezel), gebouwd op branch `claude/uitzoomen-naar-ezel` en direct in de domein-SRS verwerkt; wacht op merge.
 
 ## PR's
 - Branch: `claude/beweging`. Review: `review-01.md`.

@@ -126,7 +126,8 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
   }
 
   /* volledig scherm */
-  const stand = (extra) => ({ werk: werk().id, vol: vol(), info: info.isOpen(), ...extra });
+  let viaZoom = false; // op volledig scherm gekomen door te zoomen, niet met één tik
+  const stand = (extra) => ({ werk: werk().id, vol: vol(), zoom: viaZoom, info: info.isOpen(), ...extra });
   const adres = () => '#werk/' + encodeURIComponent(werk().id);
   function wisselVol(aan) {
     if (aan === vol()) return;
@@ -136,7 +137,13 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
     zetWerk({ s: (oud.b * oz.s) / d.kader.b, x: oud.x + oz.x - d.kader.x, y: oud.y + oz.y - d.kader.y });
     naarWerk(aan ? binnen(z, d.kader, scherm()) : RUST, { snelheid: snel }); snel = null;
   }
-  function naarVol() { if (!vol() && werk().afbeelding) { wisselVol(true); history.pushState(stand(), '', adres()); } }
+  function naarVol(zoom = false) { if (!vol() && werk().afbeelding) { viaZoom = zoom; wisselVol(true); history.pushState(stand(), '', adres()); } }
+
+  /** Wie door te zoomen op volledig scherm kwam, gaat na helemaal uitzoomen terug naar de ezel. */
+  function uitgezoomd() {
+    if (!vol() || !viaZoom) return false;
+    viaZoom = false; history.back(); return true;
+  }
 
   /* gebaren */
   const vingers = new Map(); let g = null, tik = null, tikKlok;
@@ -190,7 +197,7 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
     if (!vingers.delete(e.pointerId) || !g) return;
     const { soort, dx, dy, naar } = g, p = punt(e), af = e.type === 'pointercancel', k = dias[1].kader, v = soort === 'knijp' || af ? { x: 0, y: 0 } : vaart(e), oudBx = g.bx; g = null;
     if (soort === 'knijp') {
-      if (!vol() && z.s > 1.02) naarVol(); else naarWerk(binnen(z, k, scherm()));
+      if (!vol() && z.s > 1.02) naarVol(true); else if (z.s > 1.02 || !uitgezoomd()) naarWerk(binnen(z, k, scherm()));
       const [rest] = vingers.values(); if (rest) { werkVeer.stop(); g = { soort: z.s > 1.02 ? 'verschuif' : 'klaar', ...rest, z, bx, naar: doel, dx: 0, dy: 0, spoor: [] }; }
     } else if (soort === 'verschuif') {
       const rem = (q) => Math.max(-2500, Math.min(2500, q)), vrij = { s: z.s, x: z.x + rem(v.x) * 0.2, y: z.y + rem(v.y) * 0.2 }, w = binnen(vrij, k, scherm());
@@ -222,15 +229,16 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
     if (!vol()) tikKlok = setTimeout(() => { tik = null; if (open) naarVol(); }, DUBBELTIK);
   }
   function dubbeltik(p) {
-    if (doel.s > 1.02) return naarWerk(RUST);
+    if (doel.s > 1.02) { if (!uitgezoomd()) naarWerk(RUST); return; }
     const k = dias[1].kader, u = (p.x - k.x) / k.b, v = (p.y - k.y) / k.h; // zelfde plek op het werk
-    naarVol(); const n = dias[1].kader, q = { x: n.x + u * n.b, y: n.y + v * n.h };
+    naarVol(true); const n = dias[1].kader, q = { x: n.x + u * n.b, y: n.y + v * n.h };
     naarWerk(binnen(zoomOp(RUST, n, q, 2.6), n, scherm()));
   }
   viewer.addEventListener('wheel', (e) => {
     e.preventDefault(); if (!werk().afbeelding) return;
-    if (e.deltaY < 0) naarVol(); if (!vol()) return;
+    if (e.deltaY < 0) naarVol(true); if (!vol()) return;
     zetWerk(binnen(zoomOp(z, dias[1].kader, punt(e), Math.min(MAX, Math.max(1, z.s * Math.exp(-e.deltaY / 400)))), dias[1].kader, scherm()));
+    if (e.deltaY > 0 && z.s <= 1.02) uitgezoomd();
   }, { passive: false });
   addEventListener('keydown', (e) => {
     if (!open || e.target.matches?.('textarea, input')) return;
@@ -291,7 +299,7 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
       if (!s?.werk || !werken.some((w) => w.id === s.werk)) return verberg();
       if (!open) toon(s.werk, werken);
       if (!s.info && info.isOpen()) { info.dicht(); viewer.inert = false; $('naar-info').focus({ preventScroll: true }); if (!zaalSleutel) bouw(); }
-      wisselVol(!!s.vol);
+      viaZoom = !!(s.vol && s.zoom); wisselVol(!!s.vol);
       if (s.info && !info.isOpen()) { info.open(werk()); viewer.inert = true; }
       history.replaceState(stand(), '', adres()); // na swipen hoort hier het huidige werk
     },

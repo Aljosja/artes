@@ -72,3 +72,17 @@ test('S-711 minder beweging: alles staat meteen goed', async () => {
   const maten = new Set(f.map((q) => Math.round(q.b))); assert.ok(maten.size <= 2, [...maten].join()); assert.equal((await beeld(p)).scherm, 'galerij');
   await knijp(p, 130, 60, 420, 30); assert.equal(await p.$$eval('.tegel', (t) => t.filter((x) => x.style.transform).length), 0); assert.equal(await kolommen(p), 3); await p.klaar();
 });
+const knijpKlein = (p) => vinger(p, Array.from({ length: 13 }, (_, i) => [{ x: 60 + i * 10, y: 330, id: 1 }, { x: 330 - i * 10, y: 330, id: 2 }]), 700);
+const dubbel = async (p) => { await p.touchscreen.tap(195, 330); await p.waitForTimeout(80); await p.touchscreen.tap(195, 330); await p.waitForTimeout(700); };
+test('S-712 uitzoomen brengt terug naar de ezel na knijpen of dubbeltikken', async () => {
+  const p = await telefoon(s.url); await tikTegel(p, 1);
+  for (const [groot, klein] of [[knijpUit, knijpKlein], [dubbel, dubbel], [knijpUit, dubbel]]) {
+    await groot(p); assert.equal((await beeld(p)).scherm, 'vol'); await klein(p); const b = await beeld(p); assert.equal(b.scherm, 'ezel'); assert.equal(b.b, 346);
+  }
+  await terug(p); assert.equal((await beeld(p)).scherm, 'galerij'); await p.klaar();
+});
+test('S-713 na één tik blijft uitzoomen op volledig scherm', async () => {
+  const p = await telefoon(s.url); await tikTegel(p, 1); await tik(p); await knijpUit(p); await knijpKlein(p); assert.equal((await beeld(p)).scherm, 'vol');
+  await dubbel(p); await dubbel(p); assert.equal((await beeld(p)).scherm, 'vol'); await terug(p); assert.equal((await beeld(p)).scherm, 'ezel');
+  await knijpUit(p); await knijpKlein(p); assert.equal((await beeld(p)).scherm, 'ezel'); await p.klaar();
+});
