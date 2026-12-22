@@ -12,6 +12,8 @@ Nog geen. Eén per flow, F1 t/m F5.
 ## Open punten
 - In F2 testen of de link met de bezoekdatum dezelfde opslag gebruikt als de geïnstalleerde app.
 - Vormgeving kiezen op basis van het prototype.
-- Eigenaar van de zes werken is op Wikidata bevestigd (Kröller-Müller). Licenties van de afbeeldingen controleren in F1.
+- Eigenaar van de zes werken is op Wikidata bevestigd (Kröller-Müller).
+- F1: de Wikidata-afbeeldingen van Treurende oude man en Het ravijn zijn CC BY-SA en vallen af (B-016). Bestanden in het publieke domein gevonden: "Van Gogh - Trauernder alter Mann.jpeg" en "Van Gogh - Die Schlucht "Les Peiroulets"2.jpeg". Voor Knotwilgen is "Van Gogh - Weiden bei Sonnenuntergang.jpeg" groter dan de Wikidata-afbeelding. Alle zes komen overeen met de foto's.
+- F1: Commons geeft vaak een 429-fout; de wachttijd uit de Retry-After-header volgen werkt.
 
 Miste: waar de delta-SRS tijdens het afstemmen staat (nu B-026); voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk.
