@@ -56,7 +56,9 @@ export const tekst = (p, s) => p.textContent(s);
 
 /* gebaren met echte aanraakgebeurtenissen */
 export async function vinger(p, stappen, na = 450) {
-  const cdp = (p.cdp ??= await p.context().newCDPSession(p)), stuur = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const cdp = (p.cdp ??= await p.context().newCDPSession(p)), stuur = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: (tijd += 0.016) });
+  // Vaste tijdstippen: anders bepaalt de drukte op de testmachine hoe snel de vinger ging.
+  let tijd = Date.now() / 1000;
   await stuur('touchStart', stappen[0]);
   for (const s of stappen.slice(1)) { await stuur('touchMove', s); await p.waitForTimeout(12); }
   await stuur('touchEnd', []); await p.waitForTimeout(na);

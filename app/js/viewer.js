@@ -274,15 +274,15 @@ export function maakViewer({ info, zoekPlek, bijSluiten }) {
     viewer.classList.remove('open', 'sleept'); viewer.classList.add('sluit'); viewer.inert = true; document.documentElement.classList.remove('vast'); $('galerij').inert = false;
     const { doek, kader } = dias[1], k = bijSluiten(werk(), nu), snelheid = snel; snel = null; plek = null;
     let klok;
-    const volg = () => { if (k.isConnected) naarWerk(opPlek(k, kader), { freq: 15, klaar: rondAf }); else rondAf(); };
     rondAf = () => {
-      rondAf = null; clearTimeout(klok); removeEventListener('scroll', volg); werkVeer.stop(); baanVeer.stop(); toonPlek(); schijnDoor(null);
+      rondAf = null; clearTimeout(klok); viewer.style.top = ''; werkVeer.stop(); baanVeer.stop(); toonPlek(); schijnDoor(null);
       viewer.classList.remove('sluit', 'vol', 'ingezoomd'); baan.replaceChildren(); dias = []; weg = [];
     };
     naarBaan();
+    // De galerij is al te bedienen: de viewer hangt nu aan de pagina, zodat het werk met het scrollen meegaat.
+    viewer.style.top = scrollY + 'px';
     if (!k) { doek.classList.add('vervaagt'); klok = setTimeout(rondAf, 220); return; }
-    verstopPlek(k); addEventListener('scroll', volg, { passive: true }); // de galerij is al te bedienen
-    naarWerk(opPlek(k, kader), { freq: 15, snelheid, klaar: rondAf });
+    verstopPlek(k); naarWerk(opPlek(k, kader), { freq: 15, snelheid, klaar: rondAf });
   }
 
   return {

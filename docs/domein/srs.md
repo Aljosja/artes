@@ -175,6 +175,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-711 (E-701 t/m E-704) | Een toestel dat om minder beweging vraagt | De PO opent, swipet, sluit en knijpt | Staat alles meteen op zijn plek |
 | S-712 (E-303) | Een werk op de ezel, ingezoomd met knijpen of dubbeltikken | De PO helemaal uitzoomt | Staat het werk weer op de ezel, en gaat de terugknop naar de galerij |
 | S-713 (E-303) | Een werk dat met één tik op volledig scherm staat | De PO in- en weer uitzoomt | Blijft het op volledig scherm |
+| S-714 (E-701) | Een werk dat bij het sluiten nog naar zijn plek beweegt | De PO meteen door de galerij scrolt | Scrolt het werk mee en komt het op zijn plek aan, zonder over het scherm te zweven |
 
 ## Persoonlijk en installeren
 
