@@ -44,6 +44,7 @@ test('S-109 eigenaar en gezien in verschillen bij een bruikleen', () => {
   const r = een(foto({ bordje: bordje({ eigenaar: 'Musée d’Orsay' }) }));
   assert.equal(r.werk.eigenaar, 'Musée d’Orsay'); assert.equal(r.collectie.bezoeken[r.werk.bezoeken[0]].geziensIn, KM);
 });
+test('E-112 één schrijfwijze voor hetzelfde museum', () => assert.equal(een(foto({ gevonden: bronVan({ eigenaar: KM.replace('-', ' ') }) })).werk.eigenaar, KM));
 test('S-110 niet op Wikidata: gegevens van het museum, geen Q-nummer', () => {
   const { werk } = een(foto({ gevonden: bronVan({ bron: 'website van het museum', q: null }) }));
   assert.equal(werk.q, undefined); assert.equal(werk.techniek, 'olieverf op doek'); assert.equal(werk.bron, 'website van het museum');

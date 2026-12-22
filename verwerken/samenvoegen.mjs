@@ -72,6 +72,7 @@ export function verwerk(oud, levering) {
   for (const w of levering.waarnemingen) {
     const { werk: nieuw, meldingen } = maakWerk(w);
     const geziensIn = w.geziensIn ?? levering.geziensIn ?? null, vanPo = w.datum ?? levering.datum, datum = vanPo ?? w.exifDatum ?? null;
+    if (nieuw.eigenaar && zelfde(nieuw.eigenaar, geziensIn)) nieuw.eigenaar = geziensIn; // één schrijfwijze per museum
     if (vanPo && w.exifDatum && !w.exifDatum.startsWith(vanPo) && !vanPo.startsWith(w.exifDatum)) meldingen.push(`De EXIF noemt een andere datum (${w.exifDatum}). De datum van de PO geldt`);
     const sleutel = `${geziensIn}|${datum}`;
     if (!bezoeken.has(sleutel)) {

@@ -3,16 +3,16 @@
 Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. De geschiedenis staat in git.
 
 ## Stand
-Fase: afgestemd, akkoord van de PO op de delta-SRS. De app is nog niet gebouwd.
-Vormgeving klaar: witte zaal (B-035), werk op een ezel (B-036), schilderstijl zacht (B-037). Prototype: https://claude.ai/artifact/3pcL4j4258QWbHCvW9EJGz. B-039 (terug vanuit volledig scherm) is open en alleen nodig vóór F3. Volgende stap: plan voor F1.
+Gebouwd t/m F1 Foto's verwerken, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
 
 ## PR's
-Nog geen. Eén per flow, F1 t/m F5.
+### F1 Foto's verwerken
+- Branch: `claude/f1-fotos-verwerken`. Review: `review-01.md`.
+- Eisen: E-101 t/m E-122. Scenario's: S-101 t/m S-127.
+- Zes werken verwerkt, alle zes bevestigd. Los te releasen: ja, nog niets zichtbaar.
 
 ## Open punten
-- In F2 testen of de link met de bezoekdatum dezelfde opslag gebruikt als de geïnstalleerde app.
-- Eigenaar van de zes werken is op Wikidata bevestigd (Kröller-Müller).
-- F1: de Wikidata-afbeeldingen van Treurende oude man en Het ravijn zijn CC BY-SA en vallen af (B-016). Bestanden in het publieke domein gevonden: "Van Gogh - Trauernder alter Mann.jpeg" en "Van Gogh - Die Schlucht "Les Peiroulets"2.jpeg". Voor Knotwilgen is "Van Gogh - Weiden bei Sonnenuntergang.jpeg" groter dan de Wikidata-afbeelding. Alle zes komen overeen met de foto's.
-- F1: Commons geeft vaak een 429-fout; de wachttijd uit de Retry-After-header volgen werkt.
+- PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Voelt het soepel (S-315)? Werken de museumlinks?
+- Mergen van onder naar boven met een gewone merge (geen squash), anders krijgen de volgende PR's conflicten.
 
-Miste: waar de delta-SRS tijdens het afstemmen staat (nu B-026); voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk.
+Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk; welke datum geldt als een back-up afwijkt; of zoeken binnen het filter werkt.

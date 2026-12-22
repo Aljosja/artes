@@ -1,0 +1,259 @@
+{
+  "versie": 1,
+  "bezoeken": {
+    "kroller-muller-museum-1": {
+      "geziensIn": "Kröller-Müller Museum"
+    }
+  },
+  "werken": [
+    {
+      "id": "treurende-oude-man-at-eternity-s-gate",
+      "titel": "Treurende oude man (‘At Eternity’s Gate’)",
+      "alternatieveTitels": [
+        "Op de drempel van de eeuwigheid",
+        "At Eternity's Gate"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "mei 1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "81,8 × 65,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 111.041",
+      "q": "Q500554",
+      "museumUrl": "https://krollermuller.nl/en/vincent-van-gogh-sorrowing-old-man-at-eternity-s-gate",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1825,
+        "hoogte": 2400,
+        "kleur": "#95846f",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Trauernder_alter_Mann.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "landweg-in-de-provence-bij-nacht",
+      "titel": "Landweg in de Provence bij nacht",
+      "alternatieveTitels": [
+        "Road with Cypress and Star"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "circa 12-15 mei 1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "92 × 73 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 108.488",
+      "q": "Q5930190",
+      "museumUrl": "http://www.kmm.nl/object/KM%20108.488",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1904,
+        "hoogte": 2400,
+        "kleur": "#5b615e",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Road_with_Cypress_and_Star_-_c._12-15_May_1890.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "het-ravijn-les-peiroulets",
+      "titel": "Het ravijn (Les Peiroulets)",
+      "alternatieveTitels": [
+        "Les Peiroulets Ravine"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "december 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "72 × 92 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 106.109",
+      "q": "Q24022746",
+      "museumUrl": "http://www.kmm.nl/object/KM%20106.109",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1511,
+        "kleur": "#6c736d",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Die_Schlucht_%22Les_Peiroulets%222.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "dennenbomen-bij-zonsondergang",
+      "titel": "Dennenbomen bij zonsondergang",
+      "alternatieveTitels": [
+        "Pine Trees against a Red Sky with Setting Sun"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "december 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "92 × 73 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 102.808",
+      "q": "Q24022741",
+      "museumUrl": "http://www.kmm.nl/object/KM%20102.808",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1878,
+        "hoogte": 2400,
+        "kleur": "#7d715a",
+        "bron": "Wikimedia Commons",
+        "maker": "GoldenArtists",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Pine_trees_at_sunset_-_Vincent_van_Gogh.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "knotwilgen-bij-zonsondergang",
+      "titel": "Knotwilgen bij zonsondergang",
+      "alternatieveTitels": [
+        "Knotwilgen bij ondergaande zon",
+        "Willows at Sunset"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "maart 1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op canvasplaat",
+      "afmetingen": "31,5 × 34,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 107.313",
+      "q": "Q3945503",
+      "museumUrl": "http://www.kmm.nl/object/KM%20107.313",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 2236,
+        "kleur": "#9f784d",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Weiden_bei_Sonnenuntergang.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "cafeterras-bij-nacht",
+      "titel": "Caféterras bij nacht",
+      "alternatieveTitels": [
+        "Café Terrace at Night"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "september 1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "80,7 × 65,3 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 108.565",
+      "q": "Q1025704",
+      "museumUrl": "https://krollermuller.nl/en/vincent-van-gogh-terrace-of-a-cafe-at-night-place-du-forum-1",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1924,
+        "hoogte": 2400,
+        "kleur": "#515748",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_(Place_du_Forum)_1888.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-1"
+      ]
+    }
+  ],
+  "verwijderd": []
+}

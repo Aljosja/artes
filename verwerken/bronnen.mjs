@@ -69,8 +69,10 @@ export async function commons(bestand, ophalen = haal) {
   const vraag = async (extra) => Object.values((await (await ophalen(`${COMMONS}${extra}&titles=${encodeURIComponent(bestand)}`)).json()).query.pages)[0];
   const a = alsAfbeelding(await vraag(''));
   if (!a) throw new Error(`Niet gevonden op Commons: ${bestand}`);
-  // Commons levert vaste breedtes; neem de kleinste die 2400 pixels op de lange zijde haalt.
-  const breedte = [1920, 3840].find((b) => b < a.breedte && b * Math.max(1, a.hoogte / a.breedte) >= 2400);
+  // Wikimedia vraagt om vaste breedtes en houdt het ophalen van originelen tegen.
+  // Neem de kleinste die 2400 pixels op de lange zijde haalt, anders de grootste die er is.
+  const kan = [1280, 1920, 3840].filter((b) => b < a.breedte);
+  const breedte = kan.find((b) => b * Math.max(1, a.hoogte / a.breedte) >= 2400) ?? kan.at(-1);
   return breedte ? { ...a, url: alsAfbeelding(await vraag(`&iiurlwidth=${breedte}`)).url } : a;
 }
 

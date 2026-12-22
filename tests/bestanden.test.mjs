@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { formaten, rechtzetten } from '../verwerken/afbeelding.mjs';
-import { maakHaler } from '../verwerken/bronnen.mjs';
+import { maakHaler, commons } from '../verwerken/bronnen.mjs';
 import { keur } from '../verwerken/controle.mjs';
 
 const vlak = (w, h, kl = '#3366aa') => sharp({ create: { width: w, height: h, channels: 3, background: kl } });
@@ -60,4 +60,10 @@ test('S-113 een commit met een foto wordt echt tegengehouden', async () => {
   mkdirSync(join(d, 'data')); writeFileSync(join(d, 'data/foto.jpg'), await vlak(9, 9).jpeg().toBuffer()); git('add', '-f', '-A');
   const r = spawnSync('git', ['commit', '-qm', 'fout'], { cwd: d, encoding: 'utf8' });
   assert.notEqual(r.status, 0); assert.match(r.stderr + r.stdout, /foto\.jpg/);
+});
+test('E-116 Commons: altijd een vaste breedte, geen origineel', async () => {
+  for (const [b, h, breedte] of [[5000, 3000, 3840], [2538, 1998, 1920], [3000, 4000, 1920], [1500, 1500, 1280], [900, 700, null]]) {
+    const a = await commons('File:X.jpg', async (u) => { const w = new URL(u).searchParams.get('iiurlwidth'); return { json: async () => ({ query: { pages: { 1: { title: 'File:X.jpg', imageinfo: [{ width: b, height: h, url: 'origineel', ...(w && { thumburl: w }) }] } } } }) }; });
+    assert.equal(a.url, breedte ? String(breedte) : 'origineel', `${b}x${h}`);
+  }
 });
