@@ -1,7 +1,7 @@
 # Voortgang: Beweging
 
 ## Stand
-Klaar: PR 6 gemerged, live en overgedragen naar `docs/domein/srs.md`. B-071 is besloten. De PO testte op de telefoon: goed, op twee punten na. Een schilderij zweefde over de galerij als je tijdens het sluiten scrolde; opgelost, S-714. En B-072 (uitzoomen gaat terug naar de ezel), gebouwd op branch `claude/uitzoomen-naar-ezel` en direct in de domein-SRS verwerkt. Beide in PR 8; wacht op merge.
+Klaar: PR 6 gemerged, live en overgedragen naar `docs/domein/srs.md`. B-071 is besloten. De PO testte op de telefoon: goed, op twee punten na. Een schilderij zweefde over de galerij als je tijdens het sluiten scrolde; opgelost, S-714. En B-072 (uitzoomen gaat terug naar de ezel), direct in de domein-SRS verwerkt. Beide in PR 8, gemerged en live. De PO probeert dit nog op de telefoon.
 
 ## PR's
 - Branch: `claude/beweging`. Review: `review-01.md`.
