@@ -3,6 +3,9 @@
   "bezoeken": {
     "kroller-muller-museum-1": {
       "geziensIn": "Kröller-Müller Museum"
+    },
+    "kroller-muller-museum-2": {
+      "geziensIn": "Kröller-Müller Museum"
     }
   },
   "werken": [
@@ -252,6 +255,448 @@
       },
       "bezoeken": [
         "kroller-muller-museum-1"
+      ]
+    },
+    {
+      "id": "aardappelrooiende-boerinnen",
+      "titel": "Aardappelrooiende boerinnen",
+      "alternatieveTitels": [
+        "Two Peasant Women Digging Potatoes"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "augustus 1885",
+        "jaar": 1885
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "31,5 × 42,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 106.520",
+      "q": "Q24022722",
+      "museumUrl": "http://krollermuller.nl/en/vincent-van-gogh-peasant-women-digging-up-potatoes",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1427,
+        "kleur": "#8e7657",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "CC0",
+        "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh-Zwei_B%C3%A4uerinnen_bei_der_Kartoffelernte-03986_(cropped).jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "korenschelf-onder-wolkenlucht",
+      "titel": "Korenschelf onder wolkenlucht",
+      "alternatieveTitels": [
+        "Haystacks under a Rainy Sky"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "oktober 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "64 × 52,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 109.773",
+      "q": "Q24022806",
+      "museumUrl": "http://www.kmm.nl/object/KM%20109.773",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2010,
+        "hoogte": 2400,
+        "kleur": "#8c8675",
+        "bron": "Wikimedia Commons",
+        "maker": "GoldenArtists",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Wheat_Stack_under_a_Cloudy_Sky_-_Vincent_Van_Gogh.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "de-groene-wijngaard",
+      "titel": "De groene wijngaard",
+      "alternatieveTitels": [
+        "The green vineyard"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "circa 3 oktober 1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "72 × 92 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 104.607",
+      "q": "Q9390988",
+      "museumUrl": "http://www.kmm.nl/object/KM%20104.607",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1868,
+        "kleur": "#828474",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Der_gr%C3%BCne_Weinberg.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "kop-van-een-vrouw",
+      "titel": "Kop van een vrouw",
+      "alternatieveTitels": [
+        "Head of a Woman"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "1885",
+        "jaar": 1885
+      },
+      "techniek": "olieverf op paneel op doek",
+      "afmetingen": "38 × 28,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 111.262",
+      "q": "Q24020216",
+      "museumUrl": "http://krollermuller.nl/en/vincent-van-gogh-head-of-a-woman-4",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1571,
+        "hoogte": 2400,
+        "kleur": "#4e4944",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Kopf_einer_B%C3%A4uerin_mit_gr%C3%BCnlicher_Haube.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "herfstlandschap",
+      "titel": "Herfstlandschap",
+      "alternatieveTitels": [
+        "Autumn Landscape with Four Trees"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "november 1885",
+        "jaar": 1885
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "64 × 89 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 103.463",
+      "q": "Q24020507",
+      "museumUrl": "http://www.kmm.nl/object/KM%20103.463",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "nakijken",
+        "reden": "Er was niets om mee te vergelijken: geen bordje en geen vrije afbeelding"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "olijfgaard",
+      "titel": "Olijfgaard",
+      "alternatieveTitels": [
+        "Olive Grove"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "juni 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "72 × 92 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 104.278",
+      "q": "Q24022809",
+      "museumUrl": "http://www.kmm.nl/object/KM%20104.278",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1972,
+        "kleur": "#8c946c",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Olivenhain1.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "de-barmhartige-samaritaan-naar-delacroix",
+      "titel": "De barmhartige Samaritaan (naar Delacroix)",
+      "alternatieveTitels": [
+        "The Good Samaritan"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "begin mei 1890",
+        "jaar": 1890
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "73 × 60 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 104.010",
+      "q": "Q9208356",
+      "museumUrl": "http://www.kmm.nl/object/KM%20104.010",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1831,
+        "hoogte": 2400,
+        "kleur": "#97916b",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Der_barmherzige_Samariter.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "cipressen-met-twee-figuren",
+      "titel": "Cipressen met twee figuren",
+      "alternatieveTitels": [
+        "Cypressen met twee figuren",
+        "Cypresses with two figures"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "juni 1889-februari 1890",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "92 × 73 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 103.931",
+      "q": "Q24024027",
+      "museumUrl": "http://www.kmm.nl/object/KM%20103.931",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1280,
+        "hoogte": 1618,
+        "kleur": "#4f5642",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Cypresses_with_two_figures.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "wandelpad-in-het-park",
+      "titel": "Wandelpad in het park",
+      "alternatieveTitels": [
+        "A Lane in the Public Garden at Arles"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "september 1888",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "73 × 92 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 100.251",
+      "q": "Q4657632",
+      "museumUrl": "http://www.kmm.nl/object/KM%20100.251",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 2400,
+        "hoogte": 1879,
+        "kleur": "#7f8c5b",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Weg_im_Park_von_Arles_mit_Spazierg%C3%A4ngern.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "de-tuin-van-de-inrichting-in-saint-remy",
+      "titel": "De tuin van de inrichting in Saint-Rémy",
+      "alternatieveTitels": [
+        "The garden at the asylum at Saint-Rémy"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "mei 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "95 × 75,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 101.508",
+      "q": "Q24020196",
+      "museumUrl": "http://www.kmm.nl/object/KM%20101.508",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1911,
+        "hoogte": 2400,
+        "kleur": "#6b6c53",
+        "bron": "Wikimedia Commons",
+        "maker": "GoldenArtists",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:The_garden_at_the_asylum_at_Saint-R%C3%A9my_-_Vincent_Van_Gogh.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "dennenbomen-in-de-tuin-van-de-inrichting",
+      "titel": "Dennenbomen in de tuin van de inrichting",
+      "alternatieveTitels": [
+        "Study with spruce in the fall"
+      ],
+      "kunstenaar": {
+        "naam": "Vincent van Gogh",
+        "q": "Q5582",
+        "geboren": 1853,
+        "overleden": 1890
+      },
+      "datering": {
+        "tekst": "november 1889",
+        "jaar": 1889
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 109.315",
+      "q": "Q24020514",
+      "museumUrl": "http://www.kmm.nl/object/KM%20109.315",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1729,
+        "kleur": "#846a4b",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Studie_mit_Fichten_im_Herbst.jpeg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
       ]
     }
   ],
