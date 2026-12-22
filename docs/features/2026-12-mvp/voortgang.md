@@ -3,7 +3,7 @@
 Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. De geschiedenis staat in git.
 
 ## Stand
-Gebouwd t/m F5 Snel zoeken, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
+De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/artes/. Volgende stap: test door de PO op de telefoon, B-041 en B-042 beslissen, daarna feature-overdragen.
 
 ## PR's
 ### F1 Foto's verwerken
@@ -33,6 +33,6 @@ Gebouwd t/m F5 Snel zoeken, als stapel PR's (B-040): elke PR staat op de vorige.
 
 ## Open punten
 - PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Voelt het soepel (S-315)? Werken de museumlinks?
-- Mergen van onder naar boven met een gewone merge (geen squash), anders krijgen de volgende PR's conflicten.
+- De tests hebben op GitHub nog nooit gedraaid (bij de vijf PR's startte er niets), alleen in de omgeving van Claude.
 
 Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk; welke datum geldt als een back-up afwijkt; of zoeken binnen het filter werkt.
