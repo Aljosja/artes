@@ -10,7 +10,8 @@ De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/art
 - Branch: `claude/f1-fotos-verwerken`. Review: `review-01.md`.
 - Eisen: E-101 t/m E-122. Scenario's: S-101 t/m S-127.
 - Zes werken verwerkt, alle zes bevestigd. Los te releasen: ja, nog niets zichtbaar.
-- Tweede levering: elf werken, alle elf bevestigd, op branch `claude/dazzling-hawking-xnrv09`. Nog niet op `main`.
+- Tweede levering: elf werken, alle elf bevestigd. Staat op `main` en online (PR 10).
+- Derde levering, zelfde bezoek als de tweede: zeven werken, vijf bevestigd, twee nakijken (Boch: titel; Van Cleve: kunstenaar). Op branch `claude/dazzling-hawking-xnrv09`, nog niet op `main`.
 
 ### F2 Galerij
 - Branch: `claude/f2-galerij`. Review: `review-02.md`.
@@ -34,6 +35,7 @@ De hele MVP (F1 t/m F5) staat op `main` en online: https://aljosja.github.io/art
 
 ## Open punten
 - PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Werken de museumlinks?
-- De tests hebben op GitHub nog nooit gedraaid (bij de vijf PR's startte er niets), alleen in de omgeving van Claude.
+- Nakijken door de PO: de titel van het werk van Boch en de toeschrijving aan Van Cleve (het bordje zet er een vraagteken bij).
+- De afbeeldingen van Pissarro (330 pixels breed) en Ensor (500) zijn klein: Wikimedia weigerde de grotere bestanden tijdelijk.
 
-Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk; een regel voor twee werken die allebei helemaal op één foto staan; welke adressen de omgeving moet toestaan (`www.wikidata.org`, `query.wikidata.org`, `commons.wikimedia.org`, `thumb.wikimedia.org`, `upload.wikimedia.org`); een manier om na een storing één werk opnieuw te verwerken zonder dubbel bezoek.
+Miste: een echte telefoon om op te testen; voorbeeldfoto's voor bruikleen, apart bordje, modern werk en onherkenbaar werk; een regel voor twee werken die allebei helemaal op één foto staan; welke adressen de omgeving moet toestaan (`www.wikidata.org`, `query.wikidata.org`, `commons.wikimedia.org`, `thumb.wikimedia.org`, `upload.wikimedia.org`); een manier om na een storing één werk opnieuw te verwerken zonder dubbel bezoek; een manier om een levering bij een bestaand bezoek te voegen; dat de site van het Kröller-Müller Museum automatische verzoeken weigert.

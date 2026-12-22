@@ -708,6 +708,280 @@
       "bezoeken": [
         "kroller-muller-museum-2"
       ]
+    },
+    {
+      "id": "la-fonderie",
+      "titel": "La Fonderie",
+      "kunstenaar": {
+        "naam": "Maximilien Luce",
+        "q": "Q545293",
+        "geboren": 1858,
+        "overleden": 1941
+      },
+      "datering": {
+        "tekst": "1899",
+        "jaar": 1899
+      },
+      "techniek": "olieverf op doek",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 100.763",
+      "q": "Q24018519",
+      "museumUrl": "http://www.kmm.nl/object/KM%20100.763",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 1121,
+        "hoogte": 781,
+        "kleur": "#5e545b",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "boerderij-in-duivendrecht-bij-avond",
+      "titel": "Boerderij in Duivendrecht bij avond",
+      "alternatieveTitels": [
+        "Farm in Duivendrecht at evening"
+      ],
+      "kunstenaar": {
+        "naam": "Piet Mondriaan",
+        "q": "Q151803",
+        "geboren": 1872,
+        "overleden": 1944
+      },
+      "datering": {
+        "tekst": "circa 1916",
+        "jaar": 1916
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "85 × 100 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 107.061",
+      "q": "Q24021142",
+      "museumUrl": "https://krollermuller.nl/piet-mondriaan-boerderij-in-duivendrecht-bij-avond",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 960,
+        "hoogte": 837,
+        "kleur": "#2d3437",
+        "bron": "Wikimedia Commons",
+        "maker": "Piet Mondrian",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Boerderij_in_Duivendrecht_bij_avond,_Piet_Mondriaan,_circa_1916.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "gezicht-op-een-dorp-in-de-borinage",
+      "titel": "Gezicht op een dorp in de Borinage",
+      "alternatieveTitels": [
+        "Fond de Crisoeil, Pâturages (Borinage)",
+        "View of a Village in the Borinage"
+      ],
+      "kunstenaar": {
+        "naam": "Eugène Boch",
+        "q": "Q1373445",
+        "geboren": 1855,
+        "overleden": 1941
+      },
+      "datering": {
+        "tekst": "1888-1891",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "126,5 × 80,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 106.119",
+      "museumUrl": "https://www.krollermuller.nl/en/collection/eug-ne-boch-view-of-a-village-in-the-borinage-km-106-119",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "nakijken",
+        "reden": "De titel op het bordje is anders dan in de bron"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 725,
+        "hoogte": 1150,
+        "kleur": "#6e5b5a",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "februari-opkomende-zon-bazincourt",
+      "titel": "Februari, opkomende zon, Bazincourt",
+      "alternatieveTitels": [
+        "Février, soleil levant, Bazincourt",
+        "View of Bazincourt, February, Sunrise"
+      ],
+      "kunstenaar": {
+        "naam": "Camille Pissarro",
+        "q": "Q134741",
+        "geboren": 1830,
+        "overleden": 1903
+      },
+      "datering": {
+        "tekst": "1893",
+        "jaar": 1893
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "65,8 × 81,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 106.609",
+      "q": "Q22342855",
+      "museumUrl": "http://www.kmm.nl/object/KM%20106.609",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 330,
+        "hoogte": 268,
+        "kleur": "#a48f7c",
+        "bron": "Wikimedia Commons",
+        "maker": "Camille Pissarro",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_February-Sunrise-Bazincourt-976.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "cafe-chantant-in-de-nes-te-amsterdam",
+      "titel": "Café-chantant in de Nes te Amsterdam",
+      "alternatieveTitels": [
+        "Café-Chantant in the Nes in Amsterdam"
+      ],
+      "kunstenaar": {
+        "naam": "Isaac Israëls",
+        "q": "Q979534",
+        "geboren": 1865,
+        "overleden": 1934
+      },
+      "datering": {
+        "tekst": "circa 1893",
+        "jaar": 1893
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "90 × 105 cm",
+      "eigenaar": "Jan Michiel Pieter Glerum collectie",
+      "inventarisnummer": "KM 110.986",
+      "q": "Q24020731",
+      "museumUrl": "https://krollermuller.nl/en/isaac-israels-cafe-chantant-in-the-nes-in-amsterdam",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 960,
+        "hoogte": 823,
+        "kleur": "#6e5741",
+        "bron": "Wikimedia Commons",
+        "maker": "Isaac Israëls",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Isra%C3%ABls,_Isaac_-_Cafe_chantant_in_de_Nes_te_Amsterdam_-_Kr%C3%B6ller-M%C3%BCller-Museum.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "bouw-van-de-toren-van-babel",
+      "titel": "Bouw van de toren van Babel",
+      "alternatieveTitels": [
+        "Building of the Tower of Babel"
+      ],
+      "kunstenaar": {
+        "naam": "Hendrick van Cleve (III)"
+      },
+      "datering": {
+        "tekst": "eind 16e-begin 17e eeuw",
+        "jaar": 1600
+      },
+      "techniek": "olieverf op koper",
+      "afmetingen": "41,3 × 47,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 100.870",
+      "q": "Q5784794",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "nakijken",
+        "reden": "Het bordje noemt Hendrick van Cleve (III), de bron Hendrick van Cleve"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1280,
+        "hoogte": 1107,
+        "kleur": "#707f7d",
+        "bron": "Wikimedia Commons",
+        "maker": "anonymous",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Cleve-van_construction-tower-babel.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
+    },
+    {
+      "id": "de-wraak-van-de-nar-hop-frog",
+      "titel": "De wraak van de nar Hop-Frog",
+      "alternatieveTitels": [
+        "The Vengeance of Hop-Frog"
+      ],
+      "kunstenaar": {
+        "naam": "James Ensor",
+        "q": "Q158840",
+        "geboren": 1860,
+        "overleden": 1949
+      },
+      "datering": {
+        "tekst": "circa 1896",
+        "jaar": 1896
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "114 × 81,5 cm",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 105.847",
+      "q": "Q24022672",
+      "museumUrl": "https://krollermuller.nl/en/james-ensor-hop-frog-s-revenge",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje, bron en beeld komen overeen"
+      },
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 500,
+        "hoogte": 694,
+        "kleur": "#a29292",
+        "bron": "Wikimedia Commons",
+        "maker": "James Ensor",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:La_vengeance_de_Hop-Frog,_ca_1896,_oil_on_canvas,_Otterlo.jpg"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
     }
   ],
   "verwijderd": []
