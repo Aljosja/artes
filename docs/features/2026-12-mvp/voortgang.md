@@ -3,7 +3,7 @@
 Kort houden: maximaal ~15 regels per PR, overschrijven in plaats van aanvullen. De geschiedenis staat in git.
 
 ## Stand
-Gebouwd t/m F4 Persoonlijk en installeren, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
+Gebouwd t/m F5 Snel zoeken, als stapel PR's (B-040): elke PR staat op de vorige. Wacht op review en akkoord van de PO.
 
 ## PR's
 ### F1 Foto's verwerken
@@ -25,6 +25,11 @@ Gebouwd t/m F4 Persoonlijk en installeren, als stapel PR's (B-040): elke PR staa
 - Branch: `claude/f4-persoonlijk`. Review: `review-04.md`.
 - Eisen: E-401 t/m E-405. Scenario's: S-401 t/m S-410.
 - B-041 voorgelegd. Los te releasen: ja.
+
+### F5 Snel zoeken
+- Branch: `claude/f5-snel-zoeken`. Review: `review-05.md`.
+- Eisen: E-501 t/m E-505. Scenario's: S-501 t/m S-505.
+- B-042 voorgelegd. Los te releasen: ja, dit is de volledige MVP.
 
 ## Open punten
 - PO op de telefoon: opent de link met de bezoekdatum in dezelfde opslag als de geïnstalleerde app? Voelt het soepel (S-315)? Werken de museumlinks?
