@@ -1,14 +1,19 @@
 # Voortgang: Zelf corrigeren in de app
 
 ## Stand
-Klaar voor akkoord. Alle vragen zijn besloten (B-043 t/m B-060). De PO moet de delta-SRS nog akkoord geven. De app zelf is niet gewijzigd.
+De PO gaf akkoord op de delta-SRS. F6 is gebouwd en wacht op review en akkoord van de PO. Nog niet live.
 
-- Concept van de delta-SRS: https://claude.ai/artifact/FpmRBLmr6AuntUBCx2Vx7z (Claude Docs, B-026). Na akkoord komt hij hier als `delta-srs.md`.
-- Prototype (variant 1 gekozen, B-058): https://claude.ai/artifact/MpktXrHWeAeThHDW8udEHt.
-- Nieuwe nummers: E-601 t/m E-608, S-601 t/m S-625; E-606 en S-608 zijn vervallen.
-- Na akkoord: `delta-srs.md` in de repo zetten, daarna bouwen met build-feature.
+- Leidend: `delta-srs.md`. De versie in Claude Docs is het afstemdocument.
+- Prototype (variant 1, B-058): https://claude.ai/artifact/MpktXrHWeAeThHDW8udEHt.
 
 ## PR's
-Nog geen. Het wordt één PR: F6 Zelf corrigeren (B-060).
+### F6 Zelf corrigeren
+- Branch: `claude/nifty-ptolemy-aqprym`. Review: `review-01.md`.
+- Eisen: E-601 t/m E-605, E-607, E-608 en de gewijzigde eisen. Scenario's: S-601 t/m S-625 (S-608 vervallen).
+- Collectiedata: `correctieTelling` telt correcties in de chat, zodat de app ziet welke correctie de laatste is. Nu nog nergens gevuld.
+- Open voor de PO: B-061, B-062 en B-063. De veiligste keuze is gebouwd.
+- Los te releasen: ja.
 
-Miste: niets over waar een correctie uit de app moet staan; de SRS noemde alleen dat de keuze over botsingen nog open was. Ook ontbrak een regel voor het jaartal bij een gewijzigde datering.
+Na het mergen: feature-overdragen (domein-SRS, begrippenlijst, blijvende besluiten).
+
+Miste: een echte telefoon om de terugknop en het toetsenbord op te testen; een regel voor twee leveringen op dezelfde dag.

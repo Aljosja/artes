@@ -11,7 +11,7 @@ const TUSSEN = 20, DUBBELTIK = 260;
 const donker = matchMedia('(prefers-color-scheme: dark)');
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
 
-export function maakViewer({ info, bijSluiten }) {
+export function maakViewer({ info, corrigeren, bijSluiten }) {
   const viewer = $('viewer'), baan = $('baan');
   let lijst = [], nu = 0, z = RUST, dias = [], open = false, terugNaar = null, uitgesteld;
 
@@ -105,7 +105,7 @@ export function maakViewer({ info, bijSluiten }) {
   }
 
   /* volledig scherm */
-  const stand = (extra) => ({ werk: werk().id, vol: vol(), info: info.isOpen(), ...extra });
+  const stand = (extra) => ({ werk: werk().id, vol: vol(), info: info.isOpen(), corrigeren: corrigeren.isOpen(), ...extra });
   const adres = () => '#werk/' + encodeURIComponent(werk().id);
   function wisselVol(aan) {
     if (aan === vol()) return;
@@ -184,7 +184,7 @@ export function maakViewer({ info, bijSluiten }) {
     z = binnen(zoomOp(z, dias[1].kader, punt(e), Math.min(MAX, Math.max(1, z.s * Math.exp(-e.deltaY / 400)))), dias[1].kader, scherm()); zetWerk();
   }, { passive: false });
   addEventListener('keydown', (e) => {
-    if (!open || e.target.matches?.('textarea, input')) return;
+    if (!open || e.target.matches?.('textarea, input, select') || $('dialoog').open) return;
     if (e.key === 'Escape') history.back();
     else if (info.isOpen()) return;
     else if (e.key === 'ArrowRight') schuif(1); else if (e.key === 'ArrowLeft') schuif(-1);
@@ -195,6 +195,7 @@ export function maakViewer({ info, bijSluiten }) {
   function toonInfo() { if (info.isOpen()) return; info.open(werk()); viewer.inert = true; history.pushState(stand(), '', adres()); }
   $('bordje').onclick = $('naar-info').onclick = toonInfo;
   $('dicht').onclick = () => history.back();
+  function naarCorrigeren() { corrigeren.open(werk()); history.pushState(stand(), '', adres()); }
 
   function maat() { if (!open) return; if (info.isOpen()) { zaalSleutel = ''; return; } bouw(); }
   let gemeten = ''; new ResizeObserver(() => { const s = Object.values(scherm()).join(); if (s !== gemeten) { gemeten = s; maat(); } }).observe(viewer);
@@ -207,7 +208,7 @@ export function maakViewer({ info, bijSluiten }) {
   }
   function verberg() {
     if (!open) return;
-    open = false; clearTimeout(tikKlok); clearTimeout(uitgesteld); info.dicht();
+    open = false; clearTimeout(tikKlok); clearTimeout(uitgesteld); if (corrigeren.isOpen()) corrigeren.dicht(); info.dicht();
     viewer.classList.remove('open', 'vol', 'ingezoomd'); viewer.inert = true; document.documentElement.classList.remove('vast'); $('galerij').inert = false;
     bijSluiten(werk(), nu);
   }
@@ -215,15 +216,29 @@ export function maakViewer({ info, bijSluiten }) {
   return {
     isOpen: () => open,
     voorbereiden: zaal,
+    naarCorrigeren,
+    /** Toont de gecorrigeerde werken; de volgorde blijft gelijk tot de viewer sluit. */
+    ververs(werken) {
+      lijst = lijst.map((w) => werken.find((x) => x.id === w.id) ?? w);
+      if (!open) return;
+      bijschrift(); info.vul(werk()); zaalSleutel = ''; // de rest tekent opnieuw als info sluit
+    },
     /** Opent werk n uit de lijst, vanuit de galerij of een andere lijst. */
     open(werken, n) { toon(null, werken, n); history.pushState(stand(), '', adres()); },
     /** Zet het scherm gelijk met de geschiedenis: na de terugknop, vooruit of herladen. */
     volg(s, werken) {
+      if (corrigeren.isOpen()) {
+        if (s?.corrigeren) return;
+        // Terug met iets dat nog niet is opgeslagen: blijf staan en vraag het eerst.
+        if (corrigeren.vuil()) { history.forward(); return corrigeren.vraagWeg(); }
+        corrigeren.dicht();
+      }
       if (!s?.werk || !werken.some((w) => w.id === s.werk)) return verberg();
       if (!open) toon(s.werk, werken);
       if (!s.info && info.isOpen()) { info.dicht(); viewer.inert = false; $('naar-info').focus({ preventScroll: true }); if (!zaalSleutel) bouw(); }
       wisselVol(!!s.vol);
       if (s.info && !info.isOpen()) { info.open(werk()); viewer.inert = true; }
+      if (s.corrigeren) corrigeren.open(werk());
       history.replaceState(stand(), '', adres()); // na swipen hoort hier het huidige werk
     },
   };

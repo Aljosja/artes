@@ -28,7 +28,7 @@ function keurCollectie(tekst) {
   const c = JSON.parse(tekst), fout = [];
   for (const [id, b] of Object.entries(c.bezoeken ?? {})) {
     if (!/^[a-z][a-z-]*(?:-\d{1,3})$/.test(id)) fout.push(`bezoek-ID ${id} kan een datum bevatten`);
-    if (Object.keys(b).some((k) => k !== 'geziensIn') || DATUM.test(b.geziensIn ?? '')) fout.push(`bezoek ${id} bevat meer dan het museum`);
+    if (Object.keys(b).some((k) => k !== 'geziensIn' && k !== 'correctieTelling') || (b.correctieTelling !== undefined && !(Number.isInteger(b.correctieTelling) && b.correctieTelling < 1000)) || DATUM.test(b.geziensIn ?? '')) fout.push(`bezoek ${id} bevat meer dan het museum`);
   }
   if (/"(bezoekdatum|datum|notitie|favoriet)[a-z]*"\s*:/i.test(tekst)) fout.push('persoonlijke gegevens in de collectiedata');
   return fout;
