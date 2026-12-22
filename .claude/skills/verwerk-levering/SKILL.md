@@ -13,8 +13,9 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
 4. Zoek het werk op Wikidata, anders bij het museum. Kandidaten voor een afbeelding: `node verwerken/levering.mjs zoek <Q-nummer>`.
 5. Bekijk de kandidaat naast de foto. Alleen dezelfde versie krijgt `"komtOvereen": true`.
 6. Schrijf `.werk/levering.json` (staat in .gitignore) en draai `node verwerken/levering.mjs verwerk .werk/levering.json`.
-7. `npm test`, bekijk de nieuwe afbeeldingen, commit `data/`. De controle houdt foto's, metadata en bezoekdatums tegen; omzeil hem nooit.
-8. Geef het rapport en de link met de bezoekdatum in de chat. De datum komt nergens in de repo, ook niet in een commitbericht.
+7. Beelden (standbeeld, buste, reliëf): Wikidata zet `soort` meestal zelf, anders `"soort": "beeld"` in de waarneming. Eenmalig: `npm i --prefix .werk/knip @imgly/background-removal-node@1.4.5`. Knip ze uit met `node verwerken/levering.mjs uitknippen <werk-ID>`, een buste met `--buste`. Bekijk elke `data/img/<werk-ID>-los.webp`. Rommel onderaan: opnieuw met `--onder 0.93`. Lukt het niet netjes, of is het een reliëf: `--weg`, dan hangt het aan de wand. Een eigen opname van een beeld toont geen herkenbare bezoekers.
+8. `npm test`, bekijk de nieuwe afbeeldingen, commit `data/`. De controle houdt foto's, metadata en bezoekdatums tegen; omzeil hem nooit.
+9. Geef het rapport en de link met de bezoekdatum in de chat. De datum komt nergens in de repo, ook niet in een commitbericht.
 
 ```json
 { "geziensIn": "Naam museum", "datum": "JJJJ-MM-DD",
@@ -22,7 +23,7 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
     "fotos": ["1", "2"],
     "bordje": { "titel": "", "taal": "nl", "kunstenaar": "", "datering": { "tekst": "", "jaar": 0 }, "techniek": "", "eigenaar": "", "inventarisnummer": "" },
     "q": "Q...", "museum": { "bron": "website van het museum", "titelNl": "", "kunstenaar": { "naam": "", "overleden": 0 }, "museumUrl": "" },
-    "commons": "File:...", "komtOvereen": true,
+    "commons": "File:...", "komtOvereen": true, "soort": "alleen 'beeld', als Wikidata het niet weet",
     "eigen": { "foto": "/pad/buiten/de/repo.jpg", "hoeken": [[0,0],[0,0],[0,0],[0,0]] },
     "exifDatum": "JJJJ-MM-DD", "geziensIn": "alleen als deze foto afwijkt", "datum": "idem" }] }
 ```

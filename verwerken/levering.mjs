@@ -3,12 +3,14 @@
 //   node verwerken/levering.mjs verwerk .werk/levering.json
 //   node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}' [--lost-op]
 //   node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'
+//   node verwerken/levering.mjs uitknippen <werk-ID> [--buste] [--onder 0.93] [--weg]
 //   node verwerken/levering.mjs verwijder <werk-ID>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { haal, wikidata, commons, commonsVoor } from './bronnen.mjs';
 import { verwerk, corrigeer, corrigeerMuseum, verwijder, licentieToegestaan } from './samenvoegen.mjs';
 import { formaten, rechtzetten } from './afbeelding.mjs';
+import { zonderAchtergrond, maakUitsnede } from './uitknippen.mjs';
 import { rapport } from './rapport.mjs';
 import { maakLink } from '../app/js/bezoeklink.js';
 
@@ -44,11 +46,25 @@ async function verwerkLevering(bestand) {
   console.log(rapport(r) + (link ? `\n\nLink voor de bezoekdatum (alleen in de chat, nooit in de repo):\n${link}` : ''));
 }
 
+/** Zet een beeld op de sokkel. Bekijk het resultaat altijd; met --weg hangt het weer aan de wand. */
+async function knipUit(id, opties) {
+  const c = lees(), werk = c.werken.find((w) => w.id === id), pad = `${IMG}/${id}-los.webp`;
+  if (!werk?.afbeelding) throw new Error(`Geen werk met een afbeelding: ${id}`);
+  if (opties.includes('--weg')) { delete werk.afbeelding.uitsnede; rmSync(pad, { force: true }); schrijf(c); return console.log('Uitsnede weggehaald.'); }
+  if (werk.soort !== 'beeld') throw new Error(`Dit werk is geen beeld: ${id}`);
+  const onder = opties.includes('--onder') ? Number(opties[opties.indexOf('--onder') + 1]) : 1;
+  if (!(onder > 0 && onder <= 1)) throw new Error('--onder is een getal tussen 0 en 1');
+  const { bestand, uitsnede } = await maakUitsnede(await zonderAchtergrond(`${IMG}/${id}-groot.webp`), { onder, buste: opties.includes('--buste') });
+  writeFileSync(pad, bestand); werk.afbeelding.uitsnede = uitsnede; schrijf(c);
+  console.log(`Uitgeknipt: ${pad}. Bekijk hem voordat je hem vastlegt.`);
+}
+
 const [opdracht, a, b, c] = process.argv.slice(2);
 try { execFileSync('git', ['config', 'core.hooksPath', '.githooks']); } catch { /* geen git */ }
 if (opdracht === 'zoek') for (const k of await commonsVoor(a)) console.log(`${licentieToegestaan(k.licentie) ? 'mag ' : 'NIET'} ${k.licentie} ${k.breedte}x${k.hoogte} ${k.bestand}`);
 else if (opdracht === 'verwerk') await verwerkLevering(a);
 else if (opdracht === 'corrigeer') { schrijf(corrigeer(lees(), a, JSON.parse(b), c === '--lost-op')); console.log('Correctie vastgelegd.'); }
 else if (opdracht === 'corrigeer-museum') { schrijf(corrigeerMuseum(lees(), a, b)); console.log('Correctie vastgelegd, voor alle werken van dit bezoek.'); }
-else if (opdracht === 'verwijder') { schrijf(verwijder(lees(), a)); for (const f of ['groot', 'middel', 'thumb']) rmSync(`${IMG}/${a}-${f}.webp`, { force: true }); console.log('Werk verwijderd.'); }
-else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | corrigeer-museum | verwijder'); process.exit(1); }
+else if (opdracht === 'uitknippen') await knipUit(a, process.argv.slice(4));
+else if (opdracht === 'verwijder') { schrijf(verwijder(lees(), a)); for (const f of ['groot', 'middel', 'thumb', 'los']) rmSync(`${IMG}/${a}-${f}.webp`, { force: true }); console.log('Werk verwijderd.'); }
+else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | corrigeer-museum | uitknippen | verwijder'); process.exit(1); }

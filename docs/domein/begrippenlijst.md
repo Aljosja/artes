@@ -39,7 +39,12 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Back-up | Een JSON-bestand met de persoonlijke gegevens. | Collectiedata |
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
 | Viewer | Het scherm waarin de PO één werk bekijkt: op de ezel of op volledig scherm. | Info |
-| Ezel | De eerste weergave in de viewer: het werk op een geschilderde schildersezel in een zaal, met knoppen. | Volledig scherm |
+| Beeld | Een ruimtelijk werk, zoals een standbeeld, buste of reliëf. | Afbeelding |
+| Buste | Een beeld van alleen hoofd en borst. | Beeld van een heel figuur |
+| Uitsnede | De afbeelding van een beeld zonder achtergrond. | Eigen opname (die is bijgesneden, met achtergrond) |
+| Sokkel | De eerste weergave in de viewer voor een beeld met uitsnede. | Ezel; wand |
+| Wand | De eerste weergave in de viewer voor een beeld zonder uitsnede: de afbeelding hangt ingelijst in de zaal. | Ezel; sokkel |
+| Ezel | De eerste weergave in de viewer voor een schilderij of ander plat werk: het werk op een geschilderde schildersezel in een zaal, met knoppen. | Volledig scherm |
 | Volledig scherm | De weergave in de viewer met alleen het werk, zonder ezel, zaal en knoppen. | Viewer |
 | Info | De gegevens over een werk, te openen vanuit de viewer. | Bordje |
 | Alleen favorieten | Het filter dat in de galerij en bij het zoeken alleen favorieten toont. | Zoeken |

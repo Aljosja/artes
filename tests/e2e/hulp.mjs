@@ -18,6 +18,7 @@ export async function maakData(c, map = mkdtempSync(join(tmpdir(), 'museum-data-
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${b}" height="${h}"><rect width="100%" height="100%" fill="${w.afbeelding.kleur}"/><circle cx="50%" cy="35%" r="20%" fill="#f2c84b"/></svg>`;
     writeFileSync(join(map, 'img', `${w.id}-${f}.webp`), await sharp(Buffer.from(svg)).webp().toBuffer());
   })));
+  await Promise.all(c.werken.filter((w) => w.afbeelding?.uitsnede).map(async (w) => writeFileSync(join(map, 'img', `${w.id}-los.webp`), await sharp({ create: { width: 200, height: 400, channels: 4, background: '#e8e0d8' } }).webp().toBuffer())));
   return map;
 }
 export function bouw(data, doel = mkdtempSync(join(tmpdir(), 'museum-app-'))) { execFileSync('node', ['scripts/bouw.mjs', data, doel]); return doel; }

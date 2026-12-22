@@ -2,6 +2,7 @@
 import { $, el, meld } from './dom.js';
 import { bezoekenVan, datumTekst } from './bezoeken.js';
 import { lees as persoonlijk, wijzig } from './opslag.js';
+import { jaarTekst } from './tekst.js';
 import { vraagOver, claudeLink } from './vraag.js';
 
 const link = (href, tekst) => el('a', { href, target: '_blank', rel: 'noopener' }, tekst);
@@ -10,8 +11,9 @@ const licentieNaam = (l) => (/^(public domain|pdm?)/i.test(l) ? 'publiek domein'
 function bron(w) {
   const a = w.afbeelding;
   if (!a) return el('p', { className: 'bron' }, 'Van dit werk is er geen vrije afbeelding.');
-  if (a.soort === 'eigen') return el('p', { className: 'bron' }, 'Afbeelding: eigen opname.');
-  return el('p', { className: 'bron' }, `Afbeelding: ${a.maker}, `, a.licentieUrl ? link(a.licentieUrl, licentieNaam(a.licentie)) : licentieNaam(a.licentie), ', via ', link(a.link, a.bron), '.');
+  const los = a.uitsnede ? ' Op de sokkel is de achtergrond weggehaald.' : '';
+  if (a.soort === 'eigen') return el('p', { className: 'bron' }, `Afbeelding: eigen opname.${los}`);
+  return el('p', { className: 'bron' }, `Afbeelding: ${a.maker}, `, a.licentieUrl ? link(a.licentieUrl, licentieNaam(a.licentie)) : licentieNaam(a.licentie), ', via ', link(a.link, a.bron), `.${los}`);
 }
 
 export function maakInfo({ huidig, bijCorrigeren }) {
@@ -21,7 +23,7 @@ export function maakInfo({ huidig, bijCorrigeren }) {
     const bezoeken = bezoekenVan(w, huidig(), persoonlijk().datums).map((b) => [b.geziensIn, b.datum && datumTekst(b.datum)].filter(Boolean).join(', ')).filter(Boolean);
     const verder = [w.q && link(`https://www.wikidata.org/wiki/${w.q}`, 'Wikidata'), w.museumUrl && link(w.museumUrl, 'Museumpagina')].filter(Boolean);
     const rijen = [['Datering', w.datering?.tekst], ['Techniek', w.techniek], ['Afmetingen', w.afmetingen], ['Ook bekend als', w.alternatieveTitels?.join('; ')], ['Gezien in', bezoeken.length && bezoeken.map((b) => el('div', {}, b))], ['Eigenaar', w.eigenaar], ['Inventarisnr.', w.inventarisnummer], ['Meer weten', verder.length && verder]];
-    const vraag = vraagOver(w), leven = w.kunstenaar?.geboren && `${w.kunstenaar.geboren}${w.kunstenaar.overleden ? `–${w.kunstenaar.overleden}` : ''}`;
+    const vraag = vraagOver(w), leven = w.kunstenaar?.geboren && `${jaarTekst(w.kunstenaar.geboren)}${w.kunstenaar.overleden ? `–${jaarTekst(w.kunstenaar.overleden)}` : ''}`;
     inhoud.replaceChildren(...[
       w.status.waarde === 'nakijken' && el('p', { className: 'reden' }, el('strong', {}, 'Nakijken. '), `${w.status.reden}.`),
       el('h2', {}, w.titel ?? 'Onbekend werk'),

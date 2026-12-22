@@ -2,7 +2,7 @@
 import { woorden, zelfde } from '../app/js/tekst.js';
 
 const JAAR = () => new Date().getFullYear();
-const VELDEN = ['titel', 'kunstenaar', 'datering', 'techniek', 'afmetingen', 'eigenaar', 'inventarisnummer', 'q', 'museumUrl', 'bron'];
+const VELDEN = ['titel', 'kunstenaar', 'datering', 'techniek', 'afmetingen', 'eigenaar', 'inventarisnummer', 'q', 'museumUrl', 'soort', 'bron'];
 export const CORRIGEERBAAR = VELDEN.filter((v) => v !== 'bron');
 const DOOR_PO = 'Door de PO';
 
@@ -11,16 +11,18 @@ const kopie = (o) => structuredClone(o);
 const slug = (s) => woorden(s).join('-').replace(/[^a-z0-9-]/g, '').slice(0, 60).replace(/^-+|-+$/g, '');
 
 export function licentieToegestaan(l) {
-  return /^(public domain|publiek domein|pdm?\b|cc0|cc[ -]by([ -]\d(\.\d)?)?([ -][a-z]{2})?$)/i.test((l ?? '').trim());
+  return /^(public domain|publiek domein|pdm?\b|cc0|cc[ -]by([ -]\d(\.\d)?( (?!sa|nc|nd)[a-z]{2})?)?$)/i.test((l ?? '').trim());
 }
 
 const zelfdeKunstenaar = (a, b) => zelfde(a, b) || (!!woorden(a).length && woorden(a).at(-1) === woorden(b).at(-1));
 
-function bruikbareAfbeelding(a, kunstenaar) {
+function bruikbareAfbeelding(a, kunstenaar, jaar) {
   if (!a?.komtOvereen) return null;
   if (a.soort === 'vrij') return licentieToegestaan(a.licentie) && !/wikiart/i.test(`${a.link} ${a.bron}`) ? a : null;
   // Een eigen opname mag alleen als de kunstenaar meer dan 70 jaar geleden is overleden.
-  return kunstenaar?.overleden && JAAR() - kunstenaar.overleden > 70 ? a : null;
+  // Is dat niet bekend, dan moet het werk zelf van vóór 1800 zijn.
+  if (kunstenaar?.overleden) return JAAR() - kunstenaar.overleden > 70 ? a : null;
+  return Number.isFinite(jaar) && jaar < 1800 ? a : null;
 }
 
 function bepaalStatus({ bordje, gevonden, afbeelding }) {
@@ -39,7 +41,7 @@ function maakWerk(w) {
   const nederlands = b.titel && (b.taal ?? 'nl') === 'nl';
   const titel = nederlands ? b.titel : g.titelNl || b.titel || g.titels?.[0];
   const kunstenaar = g.kunstenaar && (!b.kunstenaar || zelfdeKunstenaar(b.kunstenaar, g.kunstenaar.naam)) ? schoon(g.kunstenaar) : b.kunstenaar ? { naam: b.kunstenaar } : null;
-  const afbeelding = bruikbareAfbeelding(w.afbeelding, kunstenaar);
+  const afbeelding = bruikbareAfbeelding(w.afbeelding, kunstenaar, b.datering?.tekst ? b.datering.jaar : g.datering?.jaar);
   if (w.afbeelding?.soort === 'vrij' && !afbeelding) meldingen.push(w.afbeelding.komtOvereen ? `De licentie van de afbeelding is niet toegestaan (${w.afbeelding.licentie || 'onbekend'})` : 'De gevonden afbeelding is van een andere versie');
   if (b.datering?.tekst && g.datering?.tekst && !zelfde(b.datering.tekst, g.datering.tekst)) meldingen.push(`Datering verschilt: het bordje zegt ${b.datering.tekst}, de bron ${g.datering.tekst}. Het bordje geldt`);
   for (const [v, naam] of [['eigenaar', 'Eigenaar'], ['inventarisnummer', 'Inventarisnummer']]) if (b[v] && g[v] && !zelfde(b[v], g[v])) meldingen.push(`${naam} verschilt: het bordje zegt ${b[v]}, de bron ${g[v]}. Het bordje geldt`);
@@ -48,7 +50,7 @@ function maakWerk(w) {
     meldingen,
     werk: schoon({
       titel, alternatieveTitels, kunstenaar, datering: b.datering ?? g.datering, techniek: b.techniek ?? g.techniek, afmetingen: b.afmetingen ?? g.afmetingen,
-      eigenaar: b.eigenaar ?? g.eigenaar, inventarisnummer: b.inventarisnummer ?? g.inventarisnummer, q: g.q, museumUrl: g.museumUrl, bron: g.bron ?? (w.bordje ? 'bordje' : null),
+      eigenaar: b.eigenaar ?? g.eigenaar, inventarisnummer: b.inventarisnummer ?? g.inventarisnummer, q: g.q, museumUrl: g.museumUrl, soort: w.soort ?? g.soort, bron: g.bron ?? (w.bordje ? 'bordje' : null),
       status: bepaalStatus({ bordje: w.bordje, gevonden: w.gevonden, afbeelding }), afbeelding: afbeelding && schoon({ ...afbeelding, komtOvereen: undefined }),
     }),
   };

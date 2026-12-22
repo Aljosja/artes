@@ -125,9 +125,18 @@ test('een bordje dat niet bij de bron past, geeft nakijken', () => {
   assert.equal(een(foto({ bordje: bordje({ titel: 'Iets heel anders' }), afbeelding: null })).werk.status.waarde, 'nakijken');
   assert.equal(een(foto({ bordje: bordje({ kunstenaar: 'Paul Gauguin' }) })).werk.status.waarde, 'nakijken');
 });
-test('verboden licentie wordt geweigerd', () => {
-  for (const licentie of ['CC BY-SA 4.0', 'CC BY-NC 2.0', 'Fair use', '']) assert.equal(een(foto({ afbeelding: vrij({ licentie }) })).werk.afbeelding, undefined, licentie);
-  for (const licentie of ['Public domain', 'CC0', 'CC BY 4.0', 'PDM']) assert.ok(een(foto({ afbeelding: vrij({ licentie }) })).werk.afbeelding, licentie);
+test('S-810 verboden licentie wordt geweigerd', () => {
+  for (const licentie of ['CC BY-SA 4.0', 'CC BY-SA', 'CC BY-NC', 'cc-by-nd', 'CC BY-NC 2.0', 'Fair use', '']) assert.equal(een(foto({ afbeelding: vrij({ licentie }) })).werk.afbeelding, undefined, licentie);
+  for (const licentie of ['Public domain', 'CC0', 'CC BY', 'CC BY 4.0', 'CC BY 3.0 nl', 'PDM']) assert.ok(een(foto({ afbeelding: vrij({ licentie }) })).werk.afbeelding, licentie);
   assert.equal(een(foto({ afbeelding: vrij({ link: 'https://www.wikiart.org/x' }) })).werk.afbeelding, undefined);
   assert.equal(vanGogh.overleden, 1890);
+});
+const oud = (o = {}) => foto({ bordje: null, gevonden: bronVan({ titelNl: 'Oud beeld', kunstenaar: undefined, soort: 'beeld', datering: { tekst: '1e eeuw', jaar: 1 }, ...o }), afbeelding: { soort: 'eigen', komtOvereen: true, foto: 'x', hoeken: [] } });
+test('S-807 eigen opname van oud werk zonder bekende kunstenaar', () => {
+  assert.equal(een(oud()).werk.afbeelding.soort, 'eigen'); assert.equal(een(oud()).werk.soort, 'beeld');
+  assert.ok(een(oud({ datering: { tekst: '40 v.Chr.', jaar: -40 } })).werk.afbeelding); assert.ok(een(oud({ kunstenaar: { naam: 'Leochares' } })).werk.afbeelding);
+});
+test('S-808 geen eigen opname als het werk niet zeker oud is', () => {
+  for (const datering of [{ tekst: '1850', jaar: 1850 }, { tekst: '1800', jaar: 1800 }, { tekst: 'onbekend' }, undefined]) assert.equal(een(oud({ datering })).werk.afbeelding, undefined, datering?.tekst);
+  assert.equal(een(oud({ datering: undefined, kunstenaar: { naam: 'X', overleden: 1999 } })).werk.afbeelding, undefined);
 });

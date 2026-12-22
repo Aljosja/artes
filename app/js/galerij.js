@@ -1,6 +1,7 @@
 import { $, el } from './dom.js';
 import { groepen } from './groepen.js';
 import { aantalKolommen, leesStand } from './raster.js';
+import { korteDatering } from './tekst.js';
 import { zoek } from './zoeken.js';
 import { datumTekst, bezoekenVan } from './bezoeken.js';
 
@@ -21,7 +22,7 @@ function tegel(werk, n, favoriet) {
       werk.status.waarde === 'nakijken' && el('span', { className: 'nakijken' }, 'Nakijken'),
       a ? el('img', { src: a.thumb, alt: '', decoding: 'async' }) : geenBeeld(werk)),
     a && el('b', {}, werk.titel ?? 'Onbekend werk'),
-    el('small', {}, String(werk.datering?.jaar ?? 'Jaar onbekend'), favoriet && hartje()));
+    el('small', {}, korteDatering(werk.datering) ?? 'Jaar onbekend', favoriet && hartje()));
   t.hoogte = 1 / verhouding(werk);
   return t;
 }
