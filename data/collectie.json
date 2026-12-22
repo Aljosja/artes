@@ -446,12 +446,22 @@
       "museumUrl": "http://www.kmm.nl/object/KM%20103.463",
       "bron": "Wikidata",
       "status": {
-        "waarde": "nakijken",
-        "reden": "Er was niets om mee te vergelijken: geen bordje en geen vrije afbeelding"
+        "waarde": "bevestigd",
+        "reden": "Het beeld komt overeen met de afbeelding uit de bron"
       },
       "bezoeken": [
         "kroller-muller-museum-2"
-      ]
+      ],
+      "afbeelding": {
+        "soort": "vrij",
+        "breedte": 1920,
+        "hoogte": 1480,
+        "kleur": "#70664d",
+        "bron": "Wikimedia Commons",
+        "maker": "Vincent van Gogh",
+        "licentie": "Public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Autumn_landscape.jpg"
+      }
     },
     {
       "id": "olijfgaard",
