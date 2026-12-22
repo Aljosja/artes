@@ -15,6 +15,7 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
 6. Schrijf `.werk/levering.json` (staat in .gitignore) en draai `node verwerken/levering.mjs verwerk .werk/levering.json`.
 7. `npm test`, bekijk de nieuwe afbeeldingen, commit `data/`. De controle houdt foto's, metadata en bezoekdatums tegen; omzeil hem nooit.
 8. Geef het rapport en de link met de bezoekdatum in de chat. De datum komt nergens in de repo, ook niet in een commitbericht.
+9. Zet bevestigde werken zelf online (B-043): PR per bezoek, wacht op de test op GitHub en merge. Houd werken met de status nakijken eruit en leg ze voor aan de PO.
 
 ```json
 { "geziensIn": "Naam museum", "datum": "JJJJ-MM-DD",
