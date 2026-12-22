@@ -35,7 +35,7 @@ Zes foto's, elk 1666 x 2212 pixels. Alle zes tonen een schilderij in lijst, van 
 - **Kunstenaar:** Vincent van Gogh. De bordjes bij foto 1, 2, 3 en 5 noemen hem in de tekst. Bij foto 4 en 6 is hij op beeld herkend [?].
 - **Techniek:** olieverf op doek op de bordjes van foto 1 t/m 4 (bij 4 slecht leesbaar [?]), olieverf op doek op karton bij foto 5.
 - **Inventarisnummers:** staan op de bordjes, maar zijn in deze foto's niet leesbaar.
-- **Bezoek:** Kröller-Müller Museum, [bezoekdatum], volgens de PO. Het museum staat op geen enkele foto.
+- **Bezoek:** Kröller-Müller Museum, volgens de PO. De bezoekdatum staat bewust niet in de repo. Het museum staat op geen enkele foto.
 - **Eigenaar:** waarschijnlijk ook het Kröller-Müller Museum [?]. Drie van de werken staan in een zoekresultaat van de museumsite, met KM 111.041 (foto 1), KM 108.488 (foto 2) en KM 106.109 (foto 3). Nog niet op Wikidata gecontroleerd.
 - **EXIF:** er zit nog een lege EXIF-kop in, zonder datum, toestel of GPS. Ook de bestandsnaam bevat geen datum. Claude kan wanneer en waar dus **niet** uit deze foto's halen; de PO ziet de datum wel op de telefoon (B-001). Er zit wel XMP in (technische HDR-gegevens), dus alleen EXIF verwijderen is niet genoeg.
 - **Resolutie:** het schilderij op foto 5 is maar ongeveer 390 pixels breed. Als eigen opname zou dat geen goed resultaat geven.
@@ -204,7 +204,7 @@ Geen.
 | S-104 | E-105 | Foto 5, met drie werken op het bordje | Claude het werk verwerkt | Krijgt het werk de gegevens van Knotwilgen bij zonsondergang, en staan Herfstlandschap en Olijfgaard alleen in het rapport |
 | S-105 | E-105 | Foto 4, met een tweede schilderij half in beeld | Claude het werk verwerkt | Ontstaat alleen Dennenbomen bij zonsondergang, en staat Populierenlaan bij zonsondergang in het rapport |
 | S-106 | E-104, E-110 | Foto 6, zonder bordje | Claude het werk op beeld herkent, het in een bron vindt en de afbeelding overeenkomt | Is de status bevestigd, met als reden dat er geen bordje was maar het beeld overeenkomt |
-| S-107 | E-111 | De zes foto's, zonder datum of GPS | De PO zegt "Kröller-Müller Museum, [bezoekdatum]" | Hebben alle zes werken dat bezoek |
+| S-107 | E-111 | De zes foto's, zonder datum of GPS | De PO één museum en één datum noemt | Hebben alle zes werken dat bezoek |
 | S-108 | E-103 | Een foto van een werk en een aparte foto van het bordje (geen foto) | Claude de levering verwerkt | Ontstaat één werk met de gegevens van het bordje |
 | S-109 | E-112 | Een werk met een bordje dat een andere eigenaar noemt (geen foto) | Claude het werk verwerkt | Zijn eigenaar en gezien in verschillend ingevuld |
 | S-110 | E-106, E-110 | Een werk dat niet op Wikidata staat, maar wel op de site van het museum (geen foto) | Claude het werk verwerkt | Komen de gegevens van het museum, is het Q-nummer leeg en kan de status bevestigd zijn |

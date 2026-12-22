@@ -10,7 +10,7 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Fotogroep | Alle foto's uit één levering die bij hetzelfde werk horen, inclusief een aparte foto van het bordje. | Levering |
 | Levering | De foto's die de PO in één keer laat verwerken. | Fotogroep; bezoek |
 | Collectie | Alle werken in Mijn Museum samen. | De collectie van een museum (zie eigenaar) |
-| Collectiedata | De gegevens over werken en bezoeken die Claude maakt en de app toont. | Persoonlijke gegevens |
+| Collectiedata | De gegevens over werken die Claude maakt en de app toont, inclusief gezien in. Staat in de openbare repo en bevat nooit een bezoekdatum. | Persoonlijke gegevens |
 | Kunstenaar | De maker van een werk. | Eigenaar |
 | Titel | De naam van het werk zoals de app die toont. | Alternatieve titel |
 | Alternatieve titel | Een andere naam voor hetzelfde werk, uit een andere taal of bron. Wordt bewaard en is te vinden met zoeken. | Titel |
@@ -32,7 +32,7 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Bevestigd | Zeker is welk werk het is: titel, kunstenaar en beeld kloppen met een betrouwbare bron, of een correctie van de PO nam de twijfel weg. Een klein verschil in bijvoorbeeld de datering mag. | Alle gegevens zijn gecontroleerd |
 | Nakijken | Er is twijfel over het werk of een van de gegevens; de PO moet kijken. | Fout |
 | Rapport | Het overzicht na een levering: wat is bevestigd, wat is nakijken, en waarom. | Collectiedata |
-| Persoonlijke gegevens | Favorieten en notities. Staan alleen op het toestel van de PO. | Collectiedata |
+| Persoonlijke gegevens | Favorieten, notities en bezoekdatums. Staan alleen op het toestel van de PO. | Collectiedata |
 | Favoriet | Een werk dat de PO een hartje gaf. | |
 | Notitie | Vrije tekst van de PO bij een werk. | Vraag aan Claude |
 | Correctie | Een gegeven dat de PO in de chat verbetert. Claude legt het vast in de collectiedata, en latere leveringen veranderen het niet. Zelf corrigeren in de app komt na de MVP. | Notitie |

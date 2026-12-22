@@ -4,8 +4,8 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 
 | B-nummer | Besluit of vraag | Opties | Status | Gevolg (eisen, scenario's) |
 | --- | --- | --- | --- | --- |
-| B-001 | Hoe weten we waar en wanneer de PO een werk zag? | De PO noemt museum en datum bij elke levering. Claude leest de EXIF als aanvulling, als die er nog is. Deze levering: Kröller-Müller Museum, [bezoekdatum]. | Besloten (PO, ronde 1) | E-111, S-107, S-117, S-118 |
-| B-002 | Open vraagstuk 1: hoe komt collectiedata in de app? | Claude commit collectiedata en afbeeldingen, de app wordt opnieuw gepubliceerd. Museum en bezoekdatum zijn daarmee openbaar. Persoonlijke gegevens blijven op het toestel. | Besloten (PO, ronde 1) | E-101, E-205, E-206, E-403 |
+| B-001 | Hoe weten we waar en wanneer de PO een werk zag? | De PO noemt museum en datum bij elke levering. Claude leest de EXIF als aanvulling, als die er nog is. Deze levering: Kröller-Müller Museum; de datum staat bewust niet in de repo (B-002). | Besloten (PO, ronde 1) | E-111, S-107, S-117, S-118 |
+| B-002 | Open vraagstuk 1: hoe komt collectiedata in de app? | Claude commit collectiedata en afbeeldingen, de app wordt opnieuw gepubliceerd. Kunstwerk, afbeelding en museum mogen openbaar zijn. Bezoekdatum, favorieten en notities niet: die staan alleen op het toestel. | Besloten (PO, ronde 1; aangescherpt in ronde 5) | E-101, E-205, E-206, E-403 |
 | B-003 | Open vraagstuk 2: hoe opent Vraag aan Claude de app? | `https://claude.ai/new?q=...` plus "Kopieer vraag". De PO heeft dezelfde link in Ereunate getest: werkt. | Besloten (PO, ronde 1; getest in ronde 2) | E-309, S-309, S-310 |
 | B-004 | Wat doen we met een werk zonder vrije afbeelding? | Kunst onder auteursrecht: geen afbeelding, wel gegevens en een link naar het museum. Rechtenvrij werk: eigen opname. Onbekende kunstenaar: behandelen als onder auteursrecht. Wijkt af van de wensenlijst, omdat de repo openbaar is. | Besloten (PO, ronde 1) | E-113, E-119, E-208, S-111, S-112, S-119 |
 | B-005 | Wat zit er in de MVP? | Het voorstel uit ronde 1 plus snel zoeken. De grens van vier avonden vervalt. | Besloten (PO, ronde 1) | Alle eisen; E-501 t/m E-505 nieuw |
@@ -14,7 +14,7 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-008 | Welke titel toont de app als bordje en Wikidata verschillen? | De Nederlandse titel van het bordje; andere titels worden bewaard als alternatieve titel. | Besloten (PO, ronde 2) | E-120, E-502, S-120 |
 | B-009 | Import van een back-up als er al gegevens op het toestel staan? | Samenvoegen; bij twee verschillende notities blijven beide staan. | Besloten (PO, ronde 2) | E-404, S-404, S-408 |
 | B-010 | Welke installeerknop nemen we over? | Zoals in orbis: een knop die je kunt wegklikken. | Besloten (PO, ronde 2) | E-405, S-406, S-407, S-409 |
-| B-011 | De omgeving van Claude blokkeert de bronnen die F1 nodig heeft. | **A (voorkeur):** een eigen omgeving voor deze repo waarin alleen de benodigde bronnen zijn toegestaan. **B:** de bronnen toestaan in de standaardomgeving; geldt dan voor alle projecten van de PO. | Voorleggen aan PO (vlak voor F1) | E-106, E-107, E-116 |
+| B-011 | De omgeving van Claude blokkeerde de bronnen die F1 nodig heeft. | De PO heeft de standaardomgeving volledige netwerktoegang gegeven. Getest: Wikidata, Commons en de museum-API's werken. De site van het Kröller-Müller houdt automatische bezoekers tegen. | Besloten (PO, ronde 5) | E-106, E-107, E-116 |
 | B-012 | Welke contactinfo staat in de User-Agent? | Het adres van de openbare repo. | Besloten (PO, ronde 2) | E-116 |
 | B-013 | Wanneer is een werk zonder vrije afbeelding bevestigd? | Als het bordje en de bron overeenkomen op titel en kunstenaar. | Besloten (PO, ronde 2) | E-110, S-111 |
 | B-014 | Waar staat het rapport? | In de chat; de reden per werk staat ook in de collectiedata. | Besloten (PO, ronde 2) | E-117, S-101 |
@@ -34,6 +34,8 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-028 | Wat doet Vraag aan Claude bij een werk zonder titel? | De knop ontbreekt bij dat werk, net als Kopieer vraag. | Besloten (PO, ronde 4) | E-309, S-314 |
 | B-029 | Hoe leggen we vast dat de app soepel moet aanvoelen? | Als Should; de PO beoordeelt het in een test op de eigen telefoon. Maatstaf: beleving en animaties van Woordweb (etymos) en Wereldkaart (orbis). | Besloten (PO, ronde 4) | E-313, S-315 |
 | B-030 | Kan de PO een werk laten verwijderen? | Ja, via de chat; werk en afbeeldingen gaan uit de app, favoriet en notitie blijven onzichtbaar bewaard op het toestel. In de git-geschiedenis blijven de gegevens staan. | Besloten (PO, ronde 4) | E-122, S-127 |
+| B-031 | Hoe komt de bezoekdatum op het toestel, als hij niet in de repo mag? | **A (voorkeur):** Claude geeft na een levering een link in de chat; de PO tikt erop en de app bewaart de datum bij de nieuwe werken. **B:** de app vraagt bij nieuwe werken één keer wanneer de PO ze zag. **C:** geen bezoekdatum in de MVP. | Voorleggen aan PO (ronde 5) | E-111, E-201, E-206, E-305, E-403. C: galerij groeperen per museum |
+| B-032 | Welke gegevens van een werk mogen in de repo, naast titel, kunstenaar, museum, jaartal en afbeelding? | **A (voorkeur):** ook de overige museumgegevens: techniek, afmetingen, inventarisnummer, eigenaar, levensjaren en links. **B:** niets extra, behalve wat de app nodig heeft: werk-ID, status met reden, en bron en licentie van de afbeelding. | Voorleggen aan PO (ronde 5) | E-106, E-305, E-307, E-502 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
