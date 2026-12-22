@@ -1,6 +1,6 @@
 ---
 name: feature-overdragen
-description: Feature afronden: de delta naar de domein-SRS, besluiten en begrippenlijst bijwerken.
+description: "Feature afronden: de delta naar de domein-SRS, besluiten en begrippenlijst bijwerken."
 ---
 
 # Feature overdragen
