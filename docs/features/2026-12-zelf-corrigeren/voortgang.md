@@ -11,7 +11,7 @@ De PO gaf akkoord op de delta-SRS. F6 is gebouwd en wacht op review en akkoord v
 - Branch: `claude/nifty-ptolemy-aqprym`. Review: `review-01.md`.
 - Eisen: E-601 t/m E-605, E-607, E-608 en de gewijzigde eisen. Scenario's: S-601 t/m S-625 (S-608 vervallen).
 - Collectiedata: `correctieTelling` telt correcties in de chat, zodat de app ziet welke correctie de laatste is. Nu nog nergens gevuld.
-- Open voor de PO: B-061, B-062 en B-063. De veiligste keuze is gebouwd.
+- PR: https://github.com/Aljosja/artes/pull/7. B-061 t/m B-063 zijn besloten zoals gebouwd.
 - Los te releasen: ja.
 
 Na het mergen: feature-overdragen (domein-SRS, begrippenlijst, blijvende besluiten).

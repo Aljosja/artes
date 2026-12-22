@@ -1,6 +1,6 @@
 # Delta-SRS: Zelf corrigeren in de app
 
-De PO past een fout gegeven bij een werk zelf aan in de app, zonder de chat. Alle vragen zijn besloten (B-043 t/m B-060); de PO gaf akkoord in december 2026.
+De PO past een fout gegeven bij een werk zelf aan in de app, zonder de chat. Alle vragen zijn besloten (B-043 t/m B-063); de PO gaf akkoord in december 2026.
 
 Notatie: E = eis, S = scenario, B = besluit, PO = de eigenaar van de app.
 
@@ -29,8 +29,8 @@ Het scherm volgt variant 1 uit het prototype (B-058). E-606 en S-608 (markeren e
 | E-602 | Een correctie uit de app staat alleen op het toestel, gekoppeld aan het werk-ID of het bezoek, en verlaat het toestel alleen in een back-up of in een vraag die de PO zelf verstuurt. | Must |
 | E-603 | De app toont het gecorrigeerde gegeven overal: in de galerij, de viewer, info en bij het zoeken. Dit werkt ook offline. | Must |
 | E-604 | Een levering verandert een correctie niet, ook niet als het gegeven is leeggemaakt. Corrigeert de PO daarna hetzelfde gegeven in de chat, dan geldt de correctie uit de chat. Dat geldt ook voor een bezoekdatum uit een link. | Must |
-| E-605 | Staat een werk in de collectiedata op nakijken, dan vraagt de app na elke opgeslagen correctie bij dat werk of de twijfel weg is. Bij ja wordt het werk bevestigd met als reden “door de PO”. Bij nee staat het op nakijken met de oude reden, ook als het eerder in de app was bevestigd. | Must |
-| E-607 | De PO kan in de app gezien in en de bezoekdatum van een bezoek aanvullen, corrigeren en leegmaken, ook als ze uit de collectiedata of een link komen. Dit geldt voor alle werken van dat bezoek, en de app zegt dat erbij. Een bezoekdatum is een dag, een maand of een jaar. Een datum die niet bestaat, wordt niet opgeslagen. | Must |
+| E-605 | Staat een werk in de collectiedata op nakijken, dan vraagt de app na elke opgeslagen correctie bij dat werk of de twijfel weg is. Bij ja wordt het werk bevestigd met als reden “door de PO”. Bij nee staat het op nakijken met de oude reden, ook als het eerder in de app was bevestigd. Sluit de PO de vraag zonder te kiezen, dan verandert de status niet (B-063). | Must |
+| E-607 | De PO kan in de app gezien in en de bezoekdatum van een bezoek aanvullen, corrigeren en leegmaken, ook als ze uit de collectiedata of een link komen. Dit geldt voor alle werken van dat bezoek, en de app zegt dat erbij. Een andere levering met hetzelfde museum en dezelfde datum is een ander bezoek (B-062). Een bezoekdatum is een dag, een maand of een jaar. Een datum die niet bestaat, wordt niet opgeslagen. | Must |
 | E-608 | Een correctie wordt pas bewaard met Opslaan. Alleen gegevens die zijn veranderd, worden een correctie. Gaat de PO weg zonder op te slaan, dan vraagt de app of de wijzigingen weg mogen. Lukt opslaan niet, dan meldt de app dat. | Must |
 
 ### Gewijzigd
@@ -43,7 +43,7 @@ Het scherm volgt variant 1 uit het prototype (B-058). E-606 en S-608 (markeren e
 | E-309 | Vraag aan Claude gebruikt de gecorrigeerde titel, kunstenaar en datering. Het jaartal is het eerste jaartal in de gecorrigeerde datering. |
 | E-403 | Correcties uit de app, ook van gezien in, komen bij de persoonlijke gegevens. |
 | E-404 | De back-up bevat ook de correcties. Een back-up van vóór deze feature blijft bruikbaar. Verschillen twee correcties voor hetzelfde gegeven, dan blijft die op het toestel staan, ook als het gegeven daar is leeggemaakt. |
-| E-502 | Zoeken gebruikt het gecorrigeerde gegeven. De oude titel wordt een alternatieve titel en blijft vindbaar, net als bij een correctie in de chat. |
+| E-502 | Zoeken gebruikt het gecorrigeerde gegeven. De titel uit de collectiedata wordt een alternatieve titel en blijft vindbaar; een eerdere titel uit de app niet (B-061). |
 | Grenzen | Ook correcties uit de app verlaten het toestel nooit zonder actie van de PO. |
 
 ### Begrippen die mee veranderen
