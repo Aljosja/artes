@@ -11,6 +11,7 @@ Prototype: https://claude.ai/artifact/Pq8eixm4rXzQKQPbq1Utod. De prototypecode w
 - **E-301:** geldt voor schilderijen en ander plat werk. Voor beelden geldt E-801.
 - **E-303, E-701 en E-702:** gelden ook voor een beeld op een sokkel of aan de wand; lees daar “ezel” als “sokkel” of “wand”.
 - **E-107:** ongewijzigd, maar de controle liet CC BY-SA en CC BY-NC zonder versienummer door. Dat is hersteld (S-810).
+- **E-110:** wordt aangevuld door E-808.
 - **E-113:** wordt verruimd door E-804.
 - **E-108:** de bronvermelding zegt ook of de achtergrond is weggehaald (E-803).
 
@@ -25,6 +26,7 @@ Prototype: https://claude.ai/artifact/Pq8eixm4rXzQKQPbq1Utod. De prototypecode w
 | E-805 | Claude legt vast of een werk een beeld is, uit Wikidata of door zelf te kijken, en knipt een beeld uit. Claude bekijkt elke uitsnede; lukt het niet netjes, dan komt er geen. | Must |
 | E-806 | Dateringen vóór het begin van de jaartelling en dateringen op een eeuw staan leesbaar in de app, zoals “40 v.Chr.” en “2e eeuw”. | Must |
 | E-807 | Een eigen opname van een beeld is bijgesneden en toont geen herkenbare bezoekers. | Must |
+| E-808 | Oud werk (vóór 1800) met een eigen opname, waarvan bordje en bron geen kunstenaar noemen, is bevestigd als ze overeenkomen op titel of inventarisnummer. | Must |
 
 ## Scenario’s
 
@@ -42,3 +44,4 @@ Prototype: https://claude.ai/artifact/Pq8eixm4rXzQKQPbq1Utod. De prototypecode w
 | S-810 (E-107) | Een vrije afbeelding met CC BY-SA of CC BY-NC zonder versienummer | Claude die beoordeelt | Wordt die geweigerd |
 | S-811 (E-806) | Een beeld uit 40 v.Chr. en een uit de 2e eeuw | De PO de galerij, info en Vraag aan Claude bekijkt | Staan de dateringen er leesbaar, zonder minteken |
 | S-812 (E-803) | Een beeld met uitsnede | De PO info opent | Staat bij de bron dat de achtergrond is weggehaald |
+| S-813 (E-808) | Een eigen opname van een beeld uit de 1e eeuw, zonder kunstenaar op bordje en in de bron | Claude het verwerkt en titel of inventarisnummer overeenkomt | Is de status bevestigd; komt geen van beide overeen, dan nakijken |

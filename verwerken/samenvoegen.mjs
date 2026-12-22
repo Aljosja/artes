@@ -30,10 +30,15 @@ function bepaalStatus({ bordje, gevonden, afbeelding }) {
   if (!gevonden) return nakijken(bordje ? 'Het werk van het bordje is in geen enkele bron gevonden' : 'Het werk is niet herkend en er is geen bordje');
   if (bordje?.kunstenaar && gevonden.kunstenaar && !zelfdeKunstenaar(bordje.kunstenaar, gevonden.kunstenaar.naam)) return nakijken(`Het bordje noemt ${bordje.kunstenaar}, de bron ${gevonden.kunstenaar.naam}`);
   if (afbeelding?.soort === 'vrij') return bevestigd(bordje ? 'Bordje, bron en beeld komen overeen' : 'Het beeld komt overeen met de afbeelding uit de bron');
+  // Oud werk zonder kunstenaar: een eigen opname is er dan alleen als het van vóór 1800 is.
+  const gelijkeTitel = !!bordje?.titel && [gevonden.titelNl, ...(gevonden.titels ?? [])].some((t) => t && zelfde(t, bordje.titel));
+  if (bordje && afbeelding?.soort === 'eigen' && !bordje.kunstenaar && !gevonden.kunstenaar) {
+    if (gelijkeTitel) return bevestigd('Bordje en bron komen overeen op titel');
+    if (bordje.inventarisnummer && gevonden.inventarisnummer && zelfde(bordje.inventarisnummer, gevonden.inventarisnummer)) return bevestigd('Bordje en bron komen overeen op inventarisnummer');
+  }
   if (!bordje?.titel) return nakijken('Er was niets om mee te vergelijken: geen bordje en geen vrije afbeelding');
   if (!bordje.kunstenaar || !gevonden.kunstenaar) return nakijken('De kunstenaar is niet bekend');
-  const titels = [gevonden.titelNl, ...(gevonden.titels ?? [])];
-  return titels.some((t) => zelfde(t, bordje.titel)) ? bevestigd('Bordje en bron komen overeen op titel en kunstenaar') : nakijken('De titel op het bordje is anders dan in de bron');
+  return gelijkeTitel ? bevestigd('Bordje en bron komen overeen op titel en kunstenaar') : nakijken('De titel op het bordje is anders dan in de bron');
 }
 
 function maakWerk(w) {

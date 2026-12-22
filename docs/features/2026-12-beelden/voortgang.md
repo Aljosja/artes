@@ -1,11 +1,11 @@
 # Voortgang: Beelden
 
 ## Stand
-Gebouwd, wacht op akkoord van de PO. Open vragen: B-082 en B-083. Na de merge: overdragen naar `docs/domein/srs.md`.
+Gebouwd en akkoord van de PO. Geen open vragen. Na de merge: overdragen naar `docs/domein/srs.md`.
 
 ## PR's
 - Branch: `claude/beelden`. Review: `review-01.md`.
-- Eisen: E-801 t/m E-807. Scenario's: S-801 t/m S-812, allemaal met test.
+- Eisen: E-801 t/m E-808. Scenario's: S-801 t/m S-813, allemaal met test.
 - Vier beelden in de collectie: twee gezien in het Rijksmuseum, twee in de Galleria dell'Accademia. Alle vier staan op de sokkel.
 
 ## Bekend
