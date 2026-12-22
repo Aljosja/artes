@@ -1,6 +1,7 @@
 # Delta-SRS: MVP Mijn Museum
 
-Status: in afstemming (ronde 1 verwerkt, ronde 2 ligt bij de PO)
+Status: in afstemming. **Leidend is nu de versie in Claude Docs: https://claude.ai/artifact/3zD1b6SaxnKjCZQbJ4VZ25**
+Dit bestand is de stand van na ronde 1. Na akkoord van de PO komt de definitieve tekst hier in markdown.
 
 [?] = twijfel, nog niet vastgesteld. (B-xxx) = hangt af van dat besluit in besluiten.md.
 

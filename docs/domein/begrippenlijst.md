@@ -12,7 +12,8 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Collectie | Alle werken in Mijn Museum samen. | De collectie van een museum (zie eigenaar) |
 | Collectiedata | De gegevens over werken en bezoeken die Claude maakt en de app toont. | Persoonlijke gegevens |
 | Kunstenaar | De maker van een werk. | Eigenaar |
-| Titel | De naam van het werk zoals de app die toont. | Alternatieve titel (andere taal of bron) |
+| Titel | De naam van het werk zoals de app die toont. | Alternatieve titel |
+| Alternatieve titel | Een andere naam voor hetzelfde werk, uit een andere taal of bron. Wordt bewaard en is te vinden met zoeken. | Titel |
 | Datering | Wanneer het werk is gemaakt, als tekst ("circa 12-15 mei 1890") plus een jaartal om op te sorteren. | Bezoekdatum |
 | Eigenaar | De instelling of persoon van wie het werk is. | Gezien in |
 | Gezien in | Het museum waar de PO het werk zag. | Eigenaar |
