@@ -23,11 +23,16 @@ let viewer;
 try {
   const collectie = await (await fetch('data/collectie.json')).json();
   let lijst = [];
-  const filter = $('filter');
+  const filter = $('filter'), veld = $('zoek');
+  veld.value = sessionStorage.getItem('mijn-museum-zoek') ?? '';
   let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
-  const ververs = () => { filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), alleenFavorieten); };
+  const ververs = () => { filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
   // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
   const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
+  const zetZoek = (tekst) => { if (veld.value !== tekst) veld.value = tekst; sessionStorage.setItem('mijn-museum-zoek', tekst); ververs(); };
+  veld.oninput = () => zetZoek(veld.value);
+  veld.onkeydown = (e) => { if (e.key === 'Enter') veld.blur(); }; // toetsenbord weg, resultaten vrij
+  $('wis').onclick = () => { zetZoek(''); veld.focus(); };
   filter.onclick = () => zetFilter(!alleenFavorieten);
   const tegel = (n) => document.querySelector(`.tegel[data-n="${n}"]`);
   viewer = maakViewer({
@@ -47,7 +52,8 @@ try {
   function volgAdres() {
     if (verwerkBezoeklink()) return ververs();
     const id = naam();
-    if (alleenFavorieten) zetFilter(false); // een link moet elk werk kunnen tonen
+    if (alleenFavorieten) zetFilter(false);
+    if (veld.value) zetZoek(''); // een link moet elk werk kunnen tonen
     const n = lijst.findIndex((w) => w.id === id);
     history.replaceState(null, '', location.pathname);
     viewer.volg(null, lijst);

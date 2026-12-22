@@ -1,6 +1,7 @@
 import { $, el } from './dom.js';
 import { groepen } from './groepen.js';
-import { datumTekst } from './bezoeken.js';
+import { zoek } from './zoeken.js';
+import { datumTekst, bezoekenVan } from './bezoeken.js';
 
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
 const aantalKolommen = () => (innerWidth >= 1000 ? 4 : innerWidth >= 700 ? 3 : 2);
@@ -35,9 +36,15 @@ function hang(werken, van, favorieten) {
 const uitleg = (kop, tekst) => el('div', { className: 'uitleg' }, el('strong', {}, kop), tekst);
 
 /** Tekent de galerij en geeft de werken terug in de volgorde waarin ze hangen. */
-export function teken(collectie, persoonlijk, alleenFavorieten) {
+export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdracht = '' } = {}) {
   const { favorieten, datums } = persoonlijk, lijst = [];
   const g = groepen(alleenFavorieten ? { ...collectie, werken: collectie.werken.filter((w) => favorieten.includes(w.id)) } : collectie, datums);
+  if (opdracht.trim()) {
+    // Eén keer per werk, het beste resultaat eerst; anders in de volgorde van de galerij.
+    const werken = zoek([...new Set(g.flatMap((b) => b.werken))], opdracht, { notities: persoonlijk.notities, geziensIn: (w) => bezoekenVan(w, collectie, datums).map((b) => b.geziensIn) });
+    $('lijst').replaceChildren(werken.length ? el('section', { className: 'bezoek' }, el('h2', { className: 'gevonden', role: 'status' }, `${werken.length} gevonden`), hang(werken, 0, favorieten)) : uitleg('Niets gevonden', `Geen ${alleenFavorieten ? 'favoriet' : 'werk'} past bij “${opdracht.trim()}”.`));
+    return werken;
+  }
   $('lijst').replaceChildren(...(g.length ? g.map((b) => el('section', { className: 'bezoek' },
     el('h2', {}, b.datum ? b.geziensIn ?? 'Museum onbekend' : 'Datum onbekend'),
     el('p', {}, b.datum ? dagnaam(b.datum) + datumTekst(b.datum) : 'Van deze werken is niet bekend wanneer je ze zag'),

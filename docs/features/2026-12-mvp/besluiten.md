@@ -45,6 +45,7 @@ Statussen: Besloten (werkgroep of PO), Voorleggen aan PO, Vervangen door B-xxx.
 | B-039 | Wat doen de terugknop en omlaag vegen op volledig scherm? | Eerst terug naar de ezel, de tweede keer naar de galerij. Swipen naar een ander werk blijft op volledig scherm. | Besloten (PO) | E-302, E-304, S-317 |
 | B-040 | Hoe bouwen we de vijf flows? | Als stapel PR's, autonoom achter elkaar: één PR per flow, elk op de vorige. De bovenste PR is de volledige versie. Wachten op review tussen de PR's vervalt voor deze feature. Mergen doet Claude niet; dat blijft na akkoord van de PO. | Besloten (PO) | Werkwijze |
 | B-041 | Een back-up heeft een andere datum voor een bezoek dat al een datum heeft op het toestel. Welke geldt? | A: die op het toestel blijft staan (nu gebouwd, er gaat niets verloren op het toestel). B: die uit de back-up geldt. C: de app vraagt het. | Voorleggen aan PO | E-404, S-404; bij C ook een nieuw scherm en scenario |
+| B-042 | Zoeken terwijl het filter alleen favorieten aanstaat: waarin zoekt de app? | A: alleen in de favorieten (nu gebouwd, het hartje is dan zichtbaar aan). B: altijd in alle werken. | Voorleggen aan PO | E-401, E-501, E-502, S-401 |
 
 ## Toelichting bij B-003
 | Link | iOS en Android | Computer | Zonder app |
