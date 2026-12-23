@@ -1,5 +1,5 @@
 import { $, el, meld } from './dom.js';
-import { teken, herschik, bijKolommen } from './galerij.js';
+import { teken, herschik, bijKolommen, wissel, wisselAlles, maakZichtbaar } from './galerij.js';
 import { lees, wijzig, bijWijziging } from './opslag.js';
 import { leesLink } from './bezoeklink.js';
 import { maakViewer } from './viewer.js';
@@ -58,6 +58,8 @@ try {
   });
   ververs();
   document.querySelector('footer').hidden = false;
+  $('alles').onclick = () => { lijst = wisselAlles(); };
+  $('lijst').addEventListener('click', (e) => { const k = e.target.closest('.bezoek-kop')?.parentNode; if (k?.groep) lijst = wissel(k); });
   $('lijst').addEventListener('click', (e) => { const t = e.target.closest('.tegel'); if (t) viewer.open(lijst, Number(t.dataset.n), t.querySelector('.kader')); });
   startRaster($('galerij'), $('lijst'), herschik);
 
@@ -69,6 +71,7 @@ try {
     const id = naam();
     if (alleenFavorieten) zetFilter(false);
     if (veld.value) zetZoek(''); // een link moet elk werk kunnen tonen
+    lijst = maakZichtbaar(id);
     const n = lijst.findIndex((w) => w.id === id);
     history.replaceState(null, '', location.pathname);
     viewer.volg(null, lijst);
@@ -76,7 +79,7 @@ try {
   }
   if (history.state?.werk && lijst.some((w) => w.id === history.state.werk)) viewer.volg(history.state, lijst);
   else if (location.hash) volgAdres();
-  addEventListener('popstate', (e) => { if (e.state || !location.hash) viewer.volg(e.state, lijst); });
+  addEventListener('popstate', (e) => { if (e.state?.werk && !lijst.some((w) => w.id === e.state.werk) && !viewer.isOpen()) lijst = maakZichtbaar(e.state.werk); if (e.state || !location.hash) viewer.volg(e.state, lijst); });
   addEventListener('hashchange', () => { if (!history.state && location.hash) volgAdres(); });
 
   $('exporteer').onclick = () => {

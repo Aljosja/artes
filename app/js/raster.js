@@ -11,7 +11,7 @@ const bewaarStand = (s) => { try { localStorage.setItem(SLEUTEL, String(s)); } c
 
 /** Laat tegels vanaf hun oude plek naar hun nieuwe plek veren. */
 function verhuis(wissel, anker, midden) {
-  const tegels = [...document.querySelectorAll('.tegel')], oud = new Map(tegels.map((t) => [t, t.getBoundingClientRect()]));
+  const tegels = [...document.querySelectorAll('.tegel[data-n]')], oud = new Map(tegels.map((t) => [t, t.getBoundingClientRect()]));
   const k = anker?.querySelector('.kader').getBoundingClientRect(), v = k && Math.min(1, Math.max(0, (midden.y - k.y) / k.height));
   tegels.forEach((t) => { t.style.transform = ''; });
   wissel();

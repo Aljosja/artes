@@ -21,20 +21,31 @@ h1{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0
 .zoekveld input::placeholder{color:var(--zacht);opacity:1}
 .zoekveld button{position:absolute;right:2px;top:2px;color:var(--zacht)}
 .hart[aria-pressed=true]{color:var(--hart)}.hart[aria-pressed=true] svg{fill:currentColor}
-.kop .hart{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--lijn)}
+.kop h1{flex:1}
+#alles path+path,#alles.uit path{display:none}#alles.uit path+path{display:inline}
+.kop :is(.hart,#alles){flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--lijn)}
 .kop .hart[aria-pressed=true]{border-color:currentColor}
 #installeren{display:flex;align-items:center;gap:8px;margin:16px 16px 0;padding:8px 4px 8px 14px;border:1px solid var(--lijn);border-radius:12px;font-size:15px;line-height:1.35}
 #installeren p{flex:1;margin:0}#installeren .knop{flex:none}
 footer{margin:20px 16px 0;padding-top:20px;border-top:1px solid var(--lijn);max-width:620px;font-size:15px}
 footer h2{font-size:17px;font-weight:600;margin:0}footer p{color:var(--zacht);margin:2px 0 0}
 .tegel .hartje{width:13px;height:13px;margin:0 0 -1px 6px;display:inline-block;fill:var(--hart);stroke:none}
-.bezoek{padding:18px 16px 26px}
+.bezoek{padding:0 16px}
+.bezoek-kop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:12px 16px;background:var(--grond)}
+.bezoek-kop>div{flex:1}.bezoek-kop>svg{flex:none;margin:0;color:var(--zacht);transition:transform .25s}
+.bezoek-kop h2 button{padding:10px 0 34px;margin:-10px 0 -34px;text-align:left;overflow-wrap:anywhere}.bezoek-kop h2 button::after{content:"";position:absolute;inset:0}
+.bezoek-kop:has(button:focus-visible){outline:3px solid var(--knop);outline-offset:-3px}.bezoek-kop button:focus-visible{outline:none}
+.dicht .bezoek-kop>svg{transform:rotate(-90deg)}
+.aantal{flex:none;color:var(--zacht);font-size:15px}
+.inhoud{margin:0 -16px;padding:4px 16px 28px}
+.inhoud.beweegt{overflow:hidden;padding-block:0}.beweegt>.kolommen{padding:4px 0 28px}
+.dicht+.bezoek .bezoek-kop{border-top:1px solid var(--lijn)}
 .bezoek h2{font-size:19px;font-weight:600;line-height:1.25;margin:0}
 .gevonden{color:var(--zacht);margin-bottom:14px!important}
-.bezoek>p{color:var(--zacht);margin:2px 0 16px;font-size:15px}
+.bezoek-kop p{color:var(--zacht);margin:2px 0 0;font-size:15px}.gevonden{padding-top:18px}
 .kolommen{display:flex;gap:18px;align-items:flex-start}
 .kolommen>div{flex:1;display:grid;gap:24px}
-.tegel{display:block;position:relative;width:100%;text-align:left;transform-origin:0 0}
+.tegel{scroll-margin-top:84px;display:block;position:relative;width:100%;text-align:left;transform-origin:0 0}
 #lijst{overflow-anchor:none}
 .smal,.smal>div{gap:8px}
 .smal .tegel b,.smal .tegel small{display:none}
@@ -75,6 +86,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .open:not(.vol) .uitgeknipt .foto{opacity:0}
 .dia:not(:nth-child(2)) .foto{transition:none}
 .vol .los{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.bezoek-kop>svg{transition:none}}
 @media(prefers-color-scheme:dark){.los{filter:brightness(.8) saturate(.85)}}
 .doek .geen-beeld{font-size:22px;padding:24px}
 .doek img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

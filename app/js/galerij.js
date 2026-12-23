@@ -4,6 +4,7 @@ import { aantalKolommen, leesStand } from './raster.js';
 import { korteDatering } from './tekst.js';
 import { zoek } from './zoeken.js';
 import { datumTekst, bezoekenVan } from './bezoeken.js';
+import { isIngeklapt, onthoud, klap } from './inklappen.js';
 
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
 const kolomTal = () => aantalKolommen(innerWidth, leesStand());
@@ -23,7 +24,7 @@ function tegel(werk, n, favoriet) {
       a ? el('img', { src: a.thumb, alt: '', decoding: 'async' }) : geenBeeld(werk)),
     a && el('b', {}, werk.titel ?? 'Onbekend werk'),
     el('small', {}, korteDatering(werk.datering) ?? 'Jaar onbekend', favoriet && hartje()));
-  t.hoogte = 1 / verhouding(werk);
+  t.hoogte = 1 / verhouding(werk); t.werk = werk; t.volgorde = n;
   return t;
 }
 
@@ -41,25 +42,61 @@ function verdeel(tegels, houder = el('div', { className: 'kolommen' })) {
 const hang = (werken, van, favorieten) => verdeel(werken.map((w, i) => tegel(w, van + i, favorieten.includes(w.id))));
 
 /** Hangt de bestaande tegels opnieuw, na een ander aantal kolommen. */
-export const herschik = () => document.querySelectorAll('.kolommen').forEach((h) => verdeel([...h.querySelectorAll('.tegel')].sort((a, b) => a.dataset.n - b.dataset.n), h));
+export const herschik = () => document.querySelectorAll('.kolommen').forEach((h) => verdeel([...h.querySelectorAll('.tegel')].sort((a, b) => a.volgorde - b.volgorde), h));
 
 const uitleg = (kop, tekst) => el('div', { className: 'uitleg' }, el('strong', {}, kop), tekst);
 
+const secties = () => [...document.querySelectorAll('.bezoek')].filter((s) => s.groep);
+/** Nummert de werken die te zien zijn; door die lijst swipet de viewer. */
+function nummer() {
+  const lijst = [];
+  for (const t of [...document.querySelectorAll('.tegel')].sort((a, b) => a.volgorde - b.volgorde)) {
+    if (t.closest('.dicht')) delete t.dataset.n; else t.dataset.n = lijst.push(t.werk) - 1;
+  }
+  const knop = $('alles'), open = secties().some((s) => !s.classList.contains('dicht'));
+  knop.hidden = secties().length < 2; knop.classList.toggle('uit', !open); knop.setAttribute('aria-label', open ? 'Alles inklappen' : 'Alles uitklappen');
+  return lijst;
+}
+/** Klapt één bezoek in of uit en geeft de nieuwe lijst. */
+export function wissel(sectie, dicht = !sectie.classList.contains('dicht')) { onthoud([sectie.groep], dicht); klap(sectie, dicht); return nummer(); }
+export function wisselAlles() {
+  const alle = secties(), dicht = alle.some((s) => !s.classList.contains('dicht'));
+  onthoud(alle.map((s) => s.groep), dicht);
+  for (const s of alle) if (s.classList.contains('dicht') !== dicht) klap(s, dicht, s.getBoundingClientRect().top < innerHeight);
+  return nummer();
+}
+/** Klapt het bezoek uit waarin een werk verborgen zit. */
+export function maakZichtbaar(id) {
+  const s = secties().find((x) => x.groep.werken.some((w) => w.id === id));
+  if (s?.classList.contains('dicht')) { onthoud([s.groep], false); klap(s, false, false); }
+  return nummer();
+}
+
+function sectie(b, van, favorieten, inTeKlappen) {
+  const naam = b.datum ? b.geziensIn ?? 'Museum onbekend' : 'Datum onbekend', pijl = () => { const v = $('alles').querySelector('svg').cloneNode(true); v.lastElementChild.remove(); v.firstElementChild.setAttribute('d', 'M6 9.5l6 6 6-6'); return v; };
+  const s = el('section', { className: 'bezoek' },
+    el('div', { className: 'bezoek-kop' }, el('div', {}, el('h2', {}, inTeKlappen ? el('button', { type: 'button' }, naam) : naam),
+      el('p', {}, b.datum ? dagnaam(b.datum) + datumTekst(b.datum) : 'Van deze werken is niet bekend wanneer je ze zag')),
+    el('span', { className: 'aantal' }, `${b.werken.length} ${b.werken.length === 1 ? 'werk' : 'werken'}`), inTeKlappen && pijl()),
+    el('div', { className: 'inhoud' }, hang(b.werken, van, favorieten)));
+  if (inTeKlappen) { s.groep = b; klap(s, isIngeklapt(b), false); }
+  return s;
+}
+
 /** Tekent de galerij en geeft de werken terug in de volgorde waarin ze hangen. */
 export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdracht = '' } = {}) {
-  const { favorieten, datums } = persoonlijk, lijst = [];
+  const { favorieten, datums } = persoonlijk;
   const g = groepen(alleenFavorieten ? { ...collectie, werken: collectie.werken.filter((w) => favorieten.includes(w.id)) } : collectie, datums);
   if (opdracht.trim()) {
     // Eén keer per werk, het beste resultaat eerst; anders in de volgorde van de galerij.
     const werken = zoek([...new Set(g.flatMap((b) => b.werken))], opdracht, { notities: persoonlijk.notities, geziensIn: (w) => bezoekenVan(w, collectie, datums).map((b) => b.geziensIn) });
     $('lijst').replaceChildren(werken.length ? el('section', { className: 'bezoek' }, el('h2', { className: 'gevonden', role: 'status' }, `${werken.length} gevonden`), hang(werken, 0, favorieten)) : uitleg('Niets gevonden', `Geen ${alleenFavorieten ? 'favoriet' : 'werk'} past bij “${opdracht.trim()}”.`));
+    nummer();
     return werken;
   }
-  $('lijst').replaceChildren(...(g.length ? g.map((b) => el('section', { className: 'bezoek' },
-    el('h2', {}, b.datum ? b.geziensIn ?? 'Museum onbekend' : 'Datum onbekend'),
-    el('p', {}, b.datum ? dagnaam(b.datum) + datumTekst(b.datum) : 'Van deze werken is niet bekend wanneer je ze zag'),
-    hang(b.werken, lijst.push(...b.werken) - b.werken.length, favorieten))) : [alleenFavorieten ? uitleg('Nog geen favorieten', 'Tik bij een werk op het hartje, dan staat het hier.') : uitleg('Nog geen werken', 'Geef Claude je museumfoto’s in de chat. Na het verwerken hangen ze hier.')]));
-  return lijst;
+  let van = 0;
+  $('lijst').replaceChildren(...(g.length ? g.map((b) => sectie(b, (van += b.werken.length) - b.werken.length, favorieten, !alleenFavorieten)) : [alleenFavorieten ? uitleg('Nog geen favorieten', 'Tik bij een werk op het hartje, dan staat het hier.') : uitleg('Nog geen werken', 'Geef Claude je museumfoto’s in de chat. Na het verwerken hangen ze hier.')]));
+  return nummer();
 }
 
 /** Tekent opnieuw als het aantal kolommen verandert, bijvoorbeeld bij kantelen. */
