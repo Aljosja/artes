@@ -35,4 +35,5 @@ Meer makers: `kunstenaar` is de eerste, de rest staat in `museum.medekunstenaars
 Correctie: `node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}'`, met `--lost-op` alleen als die de reden voor nakijken wegneemt.
 Museum van een bezoek corrigeren (geldt voor alle werken van dat bezoek): `node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'`. Een andere bezoekdatum gaat via een nieuwe link in de chat.
 Corrigeer altijd met deze opdrachten en niet met de hand in `collectie.json`: alleen dan gaat de correctie voor op een eerdere correctie in de app.
+Afbeelding te klein of niet gelukt door een storing: `node verwerken/levering.mjs afbeelding <werk-ID>`, met erachter een ander `File:...` als dat beter is.
 Verwijderen: `node verwerken/levering.mjs verwijder <werk-ID>`.

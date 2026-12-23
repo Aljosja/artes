@@ -61,8 +61,8 @@ test('S-113 een commit met een foto wordt echt tegengehouden', async () => {
   const r = spawnSync('git', ['commit', '-qm', 'fout'], { cwd: d, encoding: 'utf8' });
   assert.notEqual(r.status, 0); assert.match(r.stderr + r.stdout, /foto\.jpg/);
 });
-test('E-116 Commons: altijd een vaste breedte, geen origineel', async () => {
-  for (const [b, h, breedte] of [[5000, 3000, 3840], [2538, 1998, 1920], [3000, 4000, 1920], [1500, 1500, 1280], [900, 700, null]]) {
+test('E-116 Commons: een vaste breedte, of het origineel als dat al past', async () => {
+  for (const [b, h, breedte] of [[5000, 3000, 3840], [2538, 1998, 1920], [3000, 4000, 1920], [1500, 1500, null], [2400, 1800, null], [900, 700, null]]) {
     const a = await commons('File:X.jpg', async (u) => { const w = new URL(u).searchParams.get('iiurlwidth'); return { json: async () => ({ query: { pages: { 1: { title: 'File:X.jpg', imageinfo: [{ width: b, height: h, url: 'origineel', ...(w && { thumburl: w }) }] } } } }) }; });
     assert.equal(a.url, breedte ? String(breedte) : 'origineel', `${b}x${h}`);
   }
