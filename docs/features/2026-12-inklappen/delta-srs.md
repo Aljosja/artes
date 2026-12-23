@@ -1,5 +1,7 @@
 # Delta-SRS: Bezoeken inklappen
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 Gebouwd op verzoek van de PO in de chat, zonder aparte afstemronde.
 
 De galerij wordt lang: ongeveer 13 schermen bij 67 werken. Met ingeklapte bezoeken blijft het overzicht op één scherm. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Nummers beginnen bij 901 en B-084.

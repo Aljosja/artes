@@ -1,5 +1,7 @@
 # Delta-SRS: Meer makers per werk
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 Gebouwd op verzoek van de PO in de chat, zonder aparte afstemronde.
 
 Een werk kan door meer kunstenaars samen zijn gemaakt, zoals de Laocoöngroep. De app toonde er één, en welke dat was hing van het toeval af. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Nummers beginnen bij 921 en B-086.

@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-084.
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-087.
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -48,5 +48,8 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-081 | Een eigen opname van werk van vóór 1800 mag, ook als niet bekend is wanneer de kunstenaar overleed. Verruimt B-004. | Anders kreeg antiek zonder bekende maker geen afbeelding. | [Beelden](../features/2026-12-beelden/besluiten.md) |
 | B-082 | Zulk werk zonder kunstenaar is bevestigd als bordje en bron overeenkomen op titel of inventarisnummer. Verruimt B-013. | Anders blijft veel antiek op nakijken staan. | [Beelden](../features/2026-12-beelden/besluiten.md) |
 | B-083 | Geen herkenbare bezoekers op eigen opnames van beelden. | De repo is openbaar. | [Beelden](../features/2026-12-beelden/besluiten.md) |
+| B-084 | Van een ingeklapt bezoek blijft één regel over: museum, datum en aantal werken. | Al je bezoeken passen zo op één scherm. | [Inklappen](../features/2026-12-inklappen/besluiten.md) |
+| B-085 | Swipen gaat alleen door werken die in de galerij te zien zijn, dus niet door ingeklapte bezoeken. Vult B-025 aan. | Keuze PO. | [Inklappen](../features/2026-12-inklappen/besluiten.md) |
+| B-086 | De app toont alle makers van een werk. | Keuze PO. | [Makers](../features/2026-12-makers/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
