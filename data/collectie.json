@@ -2761,6 +2761,129 @@
       "bezoeken": [
         "rijksmuseum-2"
       ]
+    },
+    {
+      "id": "de-mijn-crachet-picquery-in-frameries-borinage",
+      "titel": "De mijn Crachet-Picquery in Frameries, Borinage",
+      "alternatieveTitels": [
+        "The Mine Crachet-Picquery in Frameries, Borinage"
+      ],
+      "kunstenaar": {
+        "naam": "Eugène Boch",
+        "q": "Q1373445",
+        "geboren": 1855,
+        "overleden": 1941
+      },
+      "datering": {
+        "tekst": "1888-1890",
+        "jaar": 1888
+      },
+      "techniek": "olieverf op doek",
+      "afmetingen": "56 × 78 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0209V1962",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0209V1962",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Door de PO"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 568,
+        "hoogte": 407,
+        "kleur": "#79828a",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ],
+      "correcties": [
+        "titel"
+      ],
+      "correctieTelling": {
+        "titel": 1
+      }
+    },
+    {
+      "id": "montmartre-in-de-regen",
+      "titel": "Montmartre in de regen",
+      "alternatieveTitels": [
+        "Montmartre in the Rain"
+      ],
+      "kunstenaar": {
+        "naam": "Pierre Bonnard",
+        "q": "Q26408",
+        "geboren": 1867,
+        "overleden": 1947
+      },
+      "datering": {
+        "tekst": "1897",
+        "jaar": 1897
+      },
+      "techniek": "olieverf op papier op paneel",
+      "afmetingen": "69,9 × 95 cm",
+      "eigenaar": "Van Gogh Museum",
+      "inventarisnummer": "s0515S2008",
+      "museumUrl": "https://www.vangoghmuseum.nl/nl/collectie/s0515S2008",
+      "bron": "website van het museum",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Door de PO"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 1020,
+        "hoogte": 745,
+        "kleur": "#443936",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "van-gogh-museum-1"
+      ],
+      "correcties": [
+        "titel"
+      ],
+      "correctieTelling": {
+        "titel": 1
+      }
+    },
+    {
+      "id": "spotschildering-op-de-paus",
+      "titel": "Spotschildering op de paus",
+      "alternatieveTitels": [
+        "Dubbelkop van Paus-Duivel"
+      ],
+      "datering": {
+        "tekst": "17e eeuw",
+        "jaar": 1601
+      },
+      "techniek": "olieverf op paneel",
+      "afmetingen": "22 × 15,2 cm",
+      "eigenaar": "Museum Catharijneconvent",
+      "inventarisnummer": "BMH s56",
+      "museumUrl": "https://rkd.nl/nl/explore/images/59951",
+      "bron": "RKD",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Door de PO"
+      },
+      "afbeelding": {
+        "soort": "eigen",
+        "breedte": 810,
+        "hoogte": 1198,
+        "kleur": "#453c34",
+        "bron": "Eigen opname"
+      },
+      "bezoeken": [
+        "rijksmuseum-2"
+      ],
+      "correcties": [
+        "titel"
+      ],
+      "correctieTelling": {
+        "titel": 1
+      }
     }
   ],
   "verwijderd": []
