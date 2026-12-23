@@ -1,5 +1,5 @@
 // Snel zoeken: elk woord uit de zoekopdracht moet ergens in het werk staan, met hoogstens één tikfout per woord.
-import { plat, woorden } from './tekst.js';
+import { plat, woorden, makersTekst } from './tekst.js';
 
 /** Is het verschil hoogstens één letter te veel, te weinig, anders of verwisseld? */
 export function bijna(a, b) {
@@ -25,7 +25,7 @@ export function zoek(werken, opdracht, { notities = {}, geziensIn = () => [] } =
   return werken.map((werk) => {
     const maak = (v) => ({ tekst: plat(v.filter(Boolean).join(' \n ')), lijst: woorden(v.filter(Boolean).join(' ')) });
     const titel = maak([werk.titel, ...(werk.alternatieveTitels ?? [])]);
-    const rest = maak([werk.kunstenaar?.naam, ...geziensIn(werk), werk.eigenaar, werk.techniek, notities[werk.id]]);
+    const rest = maak([makersTekst(werk), ...geziensIn(werk), werk.eigenaar, werk.techniek, notities[werk.id]]);
     let fout = 0, plek = 0;
     for (const w of q) {
       const t = afstand(w, titel.tekst, titel.lijst), r = afstand(w, rest.tekst, rest.lijst);

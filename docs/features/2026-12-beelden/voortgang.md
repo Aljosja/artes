@@ -9,7 +9,6 @@ Klaar: op `main`, akkoord van de PO, overgedragen naar `docs/domein/srs.md`. Gee
 - Vier beelden in de collectie: twee gezien in het Rijksmuseum, twee in de Galleria dell'Accademia. Alle vier staan op de sokkel.
 
 ## Bekend
-- Een werk heeft één kunstenaar in de app. Bij de Laocoöngroep noemt Wikidata er drie; de app toont er één.
 - Het model om uit te knippen is groot en staat niet in `package.json`. De skill verwerk-levering en de foutmelding zeggen hoe het erbij komt.
 - De Sabijnse maagdenroof (model) is bevestigd door de PO. De bronnen noemen 1579-1580 of 1582; de app zegt ca. 1580.
 - Naar vrije foto's van de Perseus en het model is op Wikimedia Commons nog niet goed gezocht, want Commons weigerde de zoekopdrachten (429). Nu staan er eigen opnames.

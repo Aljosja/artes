@@ -40,7 +40,7 @@ export async function wikidata(qs, ophalen = haal) {
   if (!qs.length) return {};
   const vraag = `SELECT * WHERE { VALUES ?i {${qs.map((q) => 'wd:' + q).join(' ')}}
     OPTIONAL{?i rdfs:label ?nl. FILTER(lang(?nl)="nl")} OPTIONAL{?i rdfs:label ?en. FILTER(lang(?en)="en")}
-    OPTIONAL{?i wdt:P170 ?k. OPTIONAL{?k rdfs:label ?kn. FILTER(lang(?kn)="nl")} OPTIONAL{?k rdfs:label ?ke. FILTER(lang(?ke)="en")} OPTIONAL{?k p:P569 [a wikibase:BestRank; psv:P569 [wikibase:timeValue ?geb; wikibase:timePrecision ?gebp]]} OPTIONAL{?k p:P570 [a wikibase:BestRank; psv:P570 [wikibase:timeValue ?dood; wikibase:timePrecision ?doodp]]}}
+    OPTIONAL{?i p:P170 ?ks. ?ks a wikibase:BestRank; ps:P170 ?k. OPTIONAL{?ks pq:P1545 ?volg} BIND(EXISTS{?ks pq:P1480|pq:P1773|pq:P1774|pq:P1775|pq:P1776|pq:P1777|pq:P1778|pq:P1779|pq:P1780|pq:P5102 ?x} AS ?twijfel) OPTIONAL{?k rdfs:label ?kn. FILTER(lang(?kn)="nl")} OPTIONAL{?k rdfs:label ?ke. FILTER(lang(?ke)="en")} OPTIONAL{?k p:P569 [a wikibase:BestRank; psv:P569 [wikibase:timeValue ?geb; wikibase:timePrecision ?gebp]]} OPTIONAL{?k p:P570 [a wikibase:BestRank; psv:P570 [wikibase:timeValue ?dood; wikibase:timePrecision ?doodp]]}}
     OPTIONAL{?i p:P571/psv:P571 [wikibase:timeValue ?dt; wikibase:timePrecision ?dp]}
     OPTIONAL{?i wdt:P195 ?c. ?c rdfs:label ?cn. FILTER(lang(?cn)="nl")}
     OPTIONAL{?i wdt:P217 ?inv} OPTIONAL{?i p:P2048 [a wikibase:BestRank; psn:P2048/wikibase:quantityAmount ?h]} OPTIONAL{?i p:P2049 [a wikibase:BestRank; psn:P2049/wikibase:quantityAmount ?b]}
@@ -50,8 +50,9 @@ export async function wikidata(qs, ophalen = haal) {
   const r = await ophalen('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(vraag));
   const uit = {};
   for (const rij of (await r.json()).results.bindings) {
-    const v = (n) => rij[n]?.value, q = v('i').split('/').pop(), w = (uit[q] ??= { bron: 'Wikidata', q, titelNl: v('nl') ?? null, titels: v('en') ? [v('en')] : [], materialen: new Set(), urls: new Set() });
-    if (v('kn') ?? v('ke')) w.kunstenaar ??= { naam: v('kn') ?? v('ke'), q: v('k').split('/').pop(), geboren: opJaar(v('geb'), v('gebp')), overleden: opJaar(v('dood'), v('doodp')) };
+    const v = (n) => rij[n]?.value, q = v('i').split('/').pop(), w = (uit[q] ??= { bron: 'Wikidata', q, titelNl: v('nl') ?? null, titels: v('en') ? [v('en')] : [], materialen: new Set(), urls: new Set(), makers: new Map() });
+    const wie = v('k')?.split('/').pop();
+    if ((v('kn') ?? v('ke')) && !w.makers.has(wie)) w.makers.set(wie, { volg: Number(v('volg')) || 1e6, twijfel: v('twijfel') === 'true', k: { naam: v('kn') ?? v('ke'), q: wie, geboren: opJaar(v('geb'), v('gebp')), overleden: opJaar(v('dood'), v('doodp')) } });
     w.datering ??= datering(v('dt'), v('dp')); w.eigenaar ??= v('cn'); w.inventarisnummer ??= v('inv');
     if (v('h')) w.afmetingen ??= v('b') ? `${cm(v('h'))} × ${cm(v('b'))} cm` : `hoogte ${cm(v('h'))} cm`;
     if (v('beeld') === 'true') w.soort = 'beeld';
@@ -61,7 +62,11 @@ export async function wikidata(qs, ophalen = haal) {
     const m = [...w.materialen], drager = m.filter((x) => !/verf|inkt|krijt|potlood/.test(x)), verf = m.filter((x) => /verf|inkt|krijt|potlood/.test(x));
     w.techniek = verf.length && drager.length ? `${verf.join(' en ')} op ${drager.join(' op ').replace('schildersdoek', 'doek')}` : m.join(', ') || null;
     w.museumUrl = [...w.urls].find((u) => !/vggallery|vangoghworldwide|wikiart|google/.test(u) && /^https?:/.test(u)) ?? null;
-    delete w.materialen; delete w.urls;
+    // “Toegeschreven aan” of “werkplaats van” telt alleen als er geen zekere maker is. Wikidata geeft geen volgorde, dus die kiezen we zelf.
+    const wie = [...w.makers.values()].sort((a, b) => a.twijfel - b.twijfel || a.volg - b.volg || a.k.naam.localeCompare(b.k.naam)), zeker = wie.filter((m) => !m.twijfel);
+    if (wie.length) w.kunstenaar = wie[0].k;
+    if (zeker.length > 1) w.medekunstenaars = zeker.slice(1).map((m) => m.k);
+    delete w.materialen; delete w.urls; delete w.makers;
   }
   return uit;
 }

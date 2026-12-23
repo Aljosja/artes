@@ -7,3 +7,8 @@ export const zelfde = (a, b) => woorden(a).join(' ') === woorden(b).join(' ');
 export const jaarTekst = (j) => (j < 0 ? `${-j} v.Chr.` : j < 1000 ? `${j} n.Chr.` : String(j));
 /** De korte datering: het jaartal, of bij heel oud werk de tekst, want daar is een los jaartal schijnprecisie. */
 export const korteDatering = (d) => (d?.jaar >= 1000 ? String(d.jaar) : d?.jaar ? d.tekst || jaarTekst(d.jaar) : null);
+
+/** Alle makers van een werk; de meeste werken hebben er één. */
+export const makers = (werk) => [werk?.kunstenaar, ...(werk?.medekunstenaars ?? [])].filter((k) => k?.naam);
+const opsomming = (n) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} en ${n.at(-1)}` : n[0] ?? '');
+export const makersTekst = (werk) => opsomming(makers(werk).map((k) => k.naam));

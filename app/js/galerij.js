@@ -1,7 +1,7 @@
 import { $, el } from './dom.js';
 import { groepen } from './groepen.js';
 import { aantalKolommen, leesStand } from './raster.js';
-import { korteDatering } from './tekst.js';
+import { korteDatering, makersTekst } from './tekst.js';
 import { zoek } from './zoeken.js';
 import { datumTekst, bezoekenVan } from './bezoeken.js';
 import { isIngeklapt, onthoud, klap } from './inklappen.js';
@@ -11,14 +11,14 @@ const kolomTal = () => aantalKolommen(innerWidth, leesStand());
 const dagnaam = (d) => (d.length === 10 ? new Date(d + 'T12:00').toLocaleDateString('nl', { weekday: 'long' }) + ' ' : '');
 
 export function geenBeeld(werk) {
-  return el('span', { className: 'geen-beeld' }, werk.titel ?? 'Onbekend werk', werk.kunstenaar && el('i', {}, werk.kunstenaar.naam));
+  return el('span', { className: 'geen-beeld' }, werk.titel ?? 'Onbekend werk', werk.kunstenaar && el('i', {}, makersTekst(werk)));
 }
 
 const hartje = () => { const s = $('hart').querySelector('svg').cloneNode(true); s.setAttribute('class', 'hartje'); return s; };
 
 function tegel(werk, n, favoriet) {
   const a = werk.afbeelding;
-  const t = el('button', { className: 'tegel', type: 'button', 'data-n': n, 'aria-label': [werk.titel ?? 'Onbekend werk', werk.kunstenaar?.naam, favoriet && 'favoriet'].filter(Boolean).join(', ') },
+  const t = el('button', { className: 'tegel', type: 'button', 'data-n': n, 'aria-label': [werk.titel ?? 'Onbekend werk', makersTekst(werk), favoriet && 'favoriet'].filter(Boolean).join(', ') },
     el('span', { className: 'kader', style: { aspectRatio: String(verhouding(werk)), backgroundColor: a?.kleur ?? '' } },
       werk.status.waarde === 'nakijken' && el('span', { className: 'nakijken' }, 'Nakijken'),
       a ? el('img', { src: a.thumb, alt: '', decoding: 'async' }) : geenBeeld(werk)),

@@ -30,7 +30,7 @@ Leidend: delta-SRS E-101 t/m E-122 en de begrippenlijst. Foto's blijven buiten d
     "exifDatum": "JJJJ-MM-DD", "geziensIn": "alleen als deze foto afwijkt", "datum": "idem" }] }
 ```
 
-Laat weg wat niet bekend is; `bordje` is `null` als er geen bordje is. Gebruik `commons`, `vrij` (rechtstreeks van een museum) of `eigen`, nooit meer dan één. Hoeken: linksboven, rechtsboven, rechtsonder, linksonder van het werk zonder lijst.
+Meer makers: `kunstenaar` is de eerste, de rest staat in `museum.medekunstenaars` als lijst; uit Wikidata gaat dat vanzelf. Laat weg wat niet bekend is; `bordje` is `null` als er geen bordje is. Gebruik `commons`, `vrij` (rechtstreeks van een museum) of `eigen`, nooit meer dan één. Hoeken: linksboven, rechtsboven, rechtsonder, linksonder van het werk zonder lijst.
 
 Correctie: `node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}'`, met `--lost-op` alleen als die de reden voor nakijken wegneemt.
 Museum van een bezoek corrigeren (geldt voor alle werken van dat bezoek): `node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'`. Een andere bezoekdatum gaat via een nieuwe link in de chat.

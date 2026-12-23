@@ -40,3 +40,10 @@ test('S-811 S-812 leesbare datering, en info noemt de weggehaalde achtergrond', 
   const p = await telefoon(s.url); assert.equal((await p.textContent('.tegel[data-n="0"] small')).trim(), '40 v.Chr.'); await tikTegel(p, 0); await p.tap('#naar-info'); await wacht(p);
   assert.match(await p.textContent('#info'), /achtergrond weggehaald/); await terug(p); await wacht(p); await veeg.links(p); await veeg.links(p); await p.tap('#naar-info'); await wacht(p); assert.doesNotMatch(await p.textContent('#info'), /achtergrond weggehaald/); await p.klaar();
 });
+test('S-921 alle makers in de viewer, bij info en in het formulier', async () => {
+  const c = collectie(); Object.assign(c.werken[0], { kunstenaar: { naam: 'Agesander' }, medekunstenaars: [{ naam: 'Athanadoros', geboren: 1900, overleden: 1940 }, { naam: 'Polydoros' }] }); c.werken[6].medekunstenaars = [{ naam: 'Nog Iemand' }];
+  const t = await server(bouw(await maakData(c))), p = await telefoon(t.url); assert.match(await p.textContent('.geen-beeld'), /Levende Kunstenaar en Nog Iemand/);
+  await tikTegel(p, 1); assert.match(await p.textContent('#bordje'), /Agesander, Athanadoros en Polydoros, mei 1888/);
+  await p.tap('#naar-info'); await p.waitForTimeout(400); assert.equal(await p.textContent('#info .maker'), 'Agesander, Athanadoros (1900–1940) en Polydoros');
+  await p.tap('#corrigeer'); await p.waitForTimeout(400); assert.ok((await p.$$eval('#formulier input', (i) => i.map((x) => x.value))).includes('Agesander, Athanadoros en Polydoros')); await p.klaar();
+});
