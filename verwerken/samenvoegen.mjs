@@ -1,8 +1,8 @@
 // Voegt waarnemingen uit een levering samen met de collectiedata. Zonder netwerk en zonder bestanden.
-import { woorden, zelfde } from '../app/js/tekst.js';
+import { woorden, zelfde, makers, makersTekst } from '../app/js/tekst.js';
 
 const JAAR = () => new Date().getFullYear();
-const VELDEN = ['titel', 'kunstenaar', 'datering', 'techniek', 'afmetingen', 'eigenaar', 'inventarisnummer', 'q', 'museumUrl', 'soort', 'bron'];
+const VELDEN = ['titel', 'kunstenaar', 'medekunstenaars', 'datering', 'techniek', 'afmetingen', 'eigenaar', 'inventarisnummer', 'q', 'museumUrl', 'soort', 'bron'];
 export const CORRIGEERBAAR = VELDEN.filter((v) => v !== 'bron');
 const DOOR_PO = 'Door de PO';
 
@@ -16,19 +16,23 @@ export function licentieToegestaan(l) {
 
 const zelfdeKunstenaar = (a, b) => zelfde(a, b) || (!!woorden(a).length && woorden(a).at(-1) === woorden(b).at(-1));
 
-function bruikbareAfbeelding(a, kunstenaar, jaar) {
+/** Noemt het bordje minstens één van de makers uit de bron? */
+const noemtMaker = (tekst, bron) => makers(bron).some((k) => [tekst, ...tekst.split(/,|&|\/|\s(?:en|and|und|et|e)\s/)].some((n) => zelfdeKunstenaar(n, k.naam)));
+
+function bruikbareAfbeelding(a, wie, jaar) {
   if (!a?.komtOvereen) return null;
   if (a.soort === 'vrij') return licentieToegestaan(a.licentie) && !/wikiart/i.test(`${a.link} ${a.bron}`) ? a : null;
-  // Een eigen opname mag alleen als de kunstenaar meer dan 70 jaar geleden is overleden.
-  // Is dat niet bekend, dan moet het werk zelf van vóór 1800 zijn.
-  if (kunstenaar?.overleden) return JAAR() - kunstenaar.overleden > 70 ? a : null;
+  // Een eigen opname mag alleen als alle makers meer dan 70 jaar geleden zijn overleden.
+  // Is dat van iemand niet bekend, dan moet het werk zelf van vóór 1800 zijn.
+  if (wie.some((k) => k.overleden && JAAR() - k.overleden <= 70)) return null;
+  if (wie.length && wie.every((k) => k.overleden)) return a;
   return Number.isFinite(jaar) && jaar < 1800 ? a : null;
 }
 
 function bepaalStatus({ bordje, gevonden, afbeelding }) {
   const nakijken = (reden) => ({ waarde: 'nakijken', reden }), bevestigd = (reden) => ({ waarde: 'bevestigd', reden });
   if (!gevonden) return nakijken(bordje ? 'Het werk van het bordje is in geen enkele bron gevonden' : 'Het werk is niet herkend en er is geen bordje');
-  if (bordje?.kunstenaar && gevonden.kunstenaar && !zelfdeKunstenaar(bordje.kunstenaar, gevonden.kunstenaar.naam)) return nakijken(`Het bordje noemt ${bordje.kunstenaar}, de bron ${gevonden.kunstenaar.naam}`);
+  if (bordje?.kunstenaar && gevonden.kunstenaar && !noemtMaker(bordje.kunstenaar, gevonden)) return nakijken(`Het bordje noemt ${bordje.kunstenaar}, de bron ${makersTekst(gevonden)}`);
   if (afbeelding?.soort === 'vrij') return bevestigd(bordje ? 'Bordje, bron en beeld komen overeen' : 'Het beeld komt overeen met de afbeelding uit de bron');
   // Oud werk zonder kunstenaar: een eigen opname is er dan alleen als het van vóór 1800 is.
   const gelijkeTitel = !!bordje?.titel && [gevonden.titelNl, ...(gevonden.titels ?? [])].some((t) => t && zelfde(t, bordje.titel));
@@ -45,8 +49,9 @@ function maakWerk(w) {
   const b = w.bordje ?? {}, g = w.gevonden ?? {}, meldingen = [];
   const nederlands = b.titel && (b.taal ?? 'nl') === 'nl';
   const titel = nederlands ? b.titel : g.titelNl || b.titel || g.titels?.[0];
-  const kunstenaar = g.kunstenaar && (!b.kunstenaar || zelfdeKunstenaar(b.kunstenaar, g.kunstenaar.naam)) ? schoon(g.kunstenaar) : b.kunstenaar ? { naam: b.kunstenaar } : null;
-  const afbeelding = bruikbareAfbeelding(w.afbeelding, kunstenaar, b.datering?.tekst ? b.datering.jaar : g.datering?.jaar);
+  const uitBron = g.kunstenaar && (!b.kunstenaar || noemtMaker(b.kunstenaar, g));
+  const kunstenaar = uitBron ? schoon(g.kunstenaar) : b.kunstenaar ? { naam: b.kunstenaar } : null, medekunstenaars = uitBron ? g.medekunstenaars?.map(schoon) : null;
+  const afbeelding = bruikbareAfbeelding(w.afbeelding, makers({ kunstenaar, medekunstenaars }), b.datering?.tekst ? b.datering.jaar : g.datering?.jaar);
   if (w.afbeelding?.soort === 'vrij' && !afbeelding) meldingen.push(w.afbeelding.komtOvereen ? `De licentie van de afbeelding is niet toegestaan (${w.afbeelding.licentie || 'onbekend'})` : 'De gevonden afbeelding is van een andere versie');
   if (b.datering?.tekst && g.datering?.tekst && !zelfde(b.datering.tekst, g.datering.tekst)) meldingen.push(`Datering verschilt: het bordje zegt ${b.datering.tekst}, de bron ${g.datering.tekst}. Het bordje geldt`);
   for (const [v, naam] of [['eigenaar', 'Eigenaar'], ['inventarisnummer', 'Inventarisnummer']]) if (b[v] && g[v] && !zelfde(b[v], g[v])) meldingen.push(`${naam} verschilt: het bordje zegt ${b[v]}, de bron ${g[v]}. Het bordje geldt`);
@@ -54,7 +59,7 @@ function maakWerk(w) {
   return {
     meldingen,
     werk: schoon({
-      titel, alternatieveTitels, kunstenaar, datering: b.datering ?? g.datering, techniek: b.techniek ?? g.techniek, afmetingen: b.afmetingen ?? g.afmetingen,
+      titel, alternatieveTitels, kunstenaar, medekunstenaars, datering: b.datering ?? g.datering, techniek: b.techniek ?? g.techniek, afmetingen: b.afmetingen ?? g.afmetingen,
       eigenaar: b.eigenaar ?? g.eigenaar, inventarisnummer: b.inventarisnummer ?? g.inventarisnummer, q: g.q, museumUrl: g.museumUrl, soort: w.soort ?? g.soort, bron: g.bron ?? (w.bordje ? 'bordje' : null),
       status: bepaalStatus({ bordje: w.bordje, gevonden: w.gevonden, afbeelding }), afbeelding: afbeelding && schoon({ ...afbeelding, komtOvereen: undefined }),
     }),
@@ -101,6 +106,7 @@ export function verwerk(oud, levering) {
       collectie.werken.push(werk); nieuwWerk = true;
     } else {
       // Een bekend werk houdt zijn gegevens; alleen wat nog ontbrak komt erbij.
+      if (nieuw.medekunstenaars && !(werk.kunstenaar == null || (nieuw.kunstenaar.q && werk.kunstenaar.q === nieuw.kunstenaar.q))) delete nieuw.medekunstenaars; // die horen bij de andere maker
       for (const v of [...VELDEN, 'alternatieveTitels', 'afbeelding']) if (werk[v] == null && nieuw[v] != null && !werk.correcties?.includes(v)) werk[v] = nieuw[v];
       if (werk.status.waarde === 'nakijken' && nieuw.status.waarde === 'bevestigd') werk.status = nieuw.status;
     }
@@ -119,6 +125,7 @@ export function corrigeer(oud, id, velden, lostOp = false) {
   for (const [v, waarde] of Object.entries(velden)) {
     if (!CORRIGEERBAAR.includes(v)) throw new Error(`Dit gegeven is niet te corrigeren: ${v}`);
     if (v === 'titel' && werk.titel && !zelfde(werk.titel, waarde)) werk.alternatieveTitels = [...new Set([werk.titel, ...(werk.alternatieveTitels ?? [])])];
+    if (v === 'kunstenaar' && !velden.medekunstenaars) delete werk.medekunstenaars; // een correctie gaat over alle makers samen
     werk[v] = waarde;
     werk.correcties = [...new Set([...(werk.correcties ?? []), v])];
     // Hieraan ziet de app dat deze correctie nieuwer is dan die op het toestel.

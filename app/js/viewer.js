@@ -7,6 +7,7 @@ import { lees, wijzig } from './opslag.js';
 import { RUST, MAX, zoomOp, binnen, rek } from './zoom.js';
 import { maakVeer } from './veer.js';
 import { vraagOver, claudeLink } from './vraag.js';
+import { makersTekst } from './tekst.js';
 
 const TUSSEN = 20, DUBBELTIK = 260;
 const donker = matchMedia('(prefers-color-scheme: dark)');
@@ -130,7 +131,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   }
   function bijschrift() {
     const w = werk(), vraag = vraagOver(w);
-    $('bordje').replaceChildren(el('b', {}, w.titel ?? 'Onbekend werk'), el('span', {}, [w.kunstenaar?.naam, w.datering?.tekst].filter(Boolean).join(', ') || 'Nakijken'));
+    $('bordje').replaceChildren(el('b', {}, w.titel ?? 'Onbekend werk'), el('span', {}, [makersTekst(w), w.datering?.tekst].filter(Boolean).join(', ') || 'Nakijken'));
     $('vraag').hidden = !vraag; if (vraag) $('vraag').href = claudeLink(vraag);
     toonHart();
   }

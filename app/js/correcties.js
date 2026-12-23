@@ -2,11 +2,12 @@
 // Vorm: { werken: { werk-ID: { gegeven: { nu, telling }, bevestigd } }, bezoeken: { bezoek-ID: { nu, telling } } }.
 // De telling is hoe vaak Claude het gegeven toen in de chat had gecorrigeerd. Staat er nu een hogere in de
 // collectiedata, dan is de chat de laatste correctie en geldt die. Een levering verandert de telling niet.
+import { makersTekst } from './tekst.js';
 export const VELDEN = [['titel', 'Titel'], ['kunstenaar', 'Kunstenaar'], ['datering', 'Datering'], ['techniek', 'Techniek'], ['afmetingen', 'Afmetingen'], ['eigenaar', 'Eigenaar'], ['inventarisnummer', 'Inventarisnr.']];
 const NAMEN = VELDEN.map(([v]) => v);
 
 /** Een gegeven zoals het in het formulier staat: altijd tekst, leeg als het ontbreekt. */
-export const waarde = (werk, veld) => (veld === 'kunstenaar' ? werk.kunstenaar?.naam : veld === 'datering' ? werk.datering?.tekst : werk[veld]) ?? '';
+export const waarde = (werk, veld) => (veld === 'kunstenaar' ? makersTekst(werk) : veld === 'datering' ? werk.datering?.tekst : werk[veld]) ?? '';
 export const jaarUit = (tekst) => { const m = /(?<!\d)\d{4}(?!\d)/.exec(tekst); return m ? Number(m[0]) : undefined; };
 
 const telling = (werk, veld) => werk.correctieTelling?.[veld] ?? 0;
@@ -17,6 +18,7 @@ function pasWerkToe(werk, c) {
   const uit = { ...werk };
   for (const v of NAMEN) if (geldt(c[v], telling(werk, v))) {
     const { nu } = c[v];
+    if (v === 'kunstenaar') delete uit.medekunstenaars;
     uit[v] = !nu ? undefined : v === 'kunstenaar' ? { naam: nu } : v === 'datering' ? { tekst: nu, jaar: jaarUit(nu) } : nu;
   }
   if (uit.titel !== werk.titel) uit.alternatieveTitels = [...new Set([werk.titel, ...(werk.alternatieveTitels ?? [])])].filter((t) => t && t !== uit.titel);

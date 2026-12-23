@@ -2,7 +2,7 @@
 import { $, el, meld } from './dom.js';
 import { bezoekenVan, datumTekst } from './bezoeken.js';
 import { lees as persoonlijk, wijzig } from './opslag.js';
-import { jaarTekst } from './tekst.js';
+import { jaarTekst, makers } from './tekst.js';
 import { vraagOver, claudeLink } from './vraag.js';
 
 const link = (href, tekst) => el('a', { href, target: '_blank', rel: 'noopener' }, tekst);
@@ -23,11 +23,11 @@ export function maakInfo({ huidig, bijCorrigeren }) {
     const bezoeken = bezoekenVan(w, huidig(), persoonlijk().datums).map((b) => [b.geziensIn, b.datum && datumTekst(b.datum)].filter(Boolean).join(', ')).filter(Boolean);
     const verder = [w.q && link(`https://www.wikidata.org/wiki/${w.q}`, 'Wikidata'), w.museumUrl && link(w.museumUrl, 'Museumpagina')].filter(Boolean);
     const rijen = [['Datering', w.datering?.tekst], ['Techniek', w.techniek], ['Afmetingen', w.afmetingen], ['Ook bekend als', w.alternatieveTitels?.join('; ')], ['Gezien in', bezoeken.length && bezoeken.map((b) => el('div', {}, b))], ['Eigenaar', w.eigenaar], ['Inventarisnr.', w.inventarisnummer], ['Meer weten', verder.length && verder]];
-    const vraag = vraagOver(w), leven = w.kunstenaar?.geboren && `${jaarTekst(w.kunstenaar.geboren)}${w.kunstenaar.overleden ? `–${jaarTekst(w.kunstenaar.overleden)}` : ''}`;
+    const vraag = vraagOver(w), wie = makers(w);
     inhoud.replaceChildren(...[
       w.status.waarde === 'nakijken' && el('p', { className: 'reden' }, el('strong', {}, 'Nakijken. '), `${w.status.reden}.`),
       el('h2', {}, w.titel ?? 'Onbekend werk'),
-      w.kunstenaar && el('p', { className: 'maker' }, w.kunstenaar.naam, leven && el('span', {}, ` (${leven})`)),
+      wie.length && el('p', { className: 'maker' }, ...wie.flatMap((k, i) => [i ? (i === wie.length - 1 ? ' en ' : ', ') : '', k.naam, k.geboren && el('span', {}, ` (${jaarTekst(k.geboren)}${k.overleden ? `–${jaarTekst(k.overleden)}` : ''})`)])),
       vraag && el('div', { className: 'acties' }, el('a', { className: 'knop vol-knop', href: claudeLink(vraag), target: '_blank', rel: 'noopener' }, 'Vraag aan Claude'),
         el('button', { className: 'knop', id: 'kopieer', type: 'button', onclick: () => navigator.clipboard.writeText(vraag).then(() => meld('Vraag gekopieerd'), () => meld('Kopiëren is niet gelukt')) }, 'Kopieer vraag')),
       el('label', { className: 'notitie' }, 'Notitie', el('textarea', { id: 'notitie', value: persoonlijk().notities[w.id] ?? '', oninput: (e) => bewaarNotitie(w.id, e.target.value) })),
