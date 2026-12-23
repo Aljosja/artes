@@ -4,6 +4,7 @@
 //   node verwerken/levering.mjs corrigeer <werk-ID> '{"titel":"..."}' [--lost-op]
 //   node verwerken/levering.mjs corrigeer-museum <bezoek-ID> 'Naam museum'
 //   node verwerken/levering.mjs uitknippen <werk-ID> [--buste] [--onder 0.93] [--erbij '0.3,0.92 0.7,0.92 0.7,0.98'] [--weg]
+//   node verwerken/levering.mjs afbeelding <werk-ID> [File:...]   vrije afbeelding opnieuw ophalen, zo groot mogelijk
 //   node verwerken/levering.mjs verwijder <werk-ID>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -47,6 +48,20 @@ async function verwerkLevering(bestand) {
   console.log(rapport(r) + (link ? `\n\nLink voor de bezoekdatum (alleen in de chat, nooit in de repo):\n${link}` : ''));
 }
 
+/** Haalt de vrije afbeelding opnieuw op, bijvoorbeeld na een storing. Nooit kleiner dan wat er al is. */
+async function ververs(id, bestand) {
+  const c = lees(), werk = c.werken.find((w) => w.id === id), oud = werk?.afbeelding;
+  if (!oud || oud.soort !== 'vrij') throw new Error(`Geen werk met een vrije afbeelding: ${id}`);
+  if (oud.uitsnede) throw new Error('Dit beeld is uitgeknipt; haal eerst de uitsnede weg met uitknippen --weg');
+  const a = await commons(bestand ?? decodeURIComponent(/\/wiki\/(File:.+)$/.exec(oud.link)?.[1] ?? '').replaceAll('_', ' '));
+  if (!licentieToegestaan(a.licentie)) throw new Error(`Licentie niet toegestaan: ${a.licentie}`);
+  const f = await formaten(Buffer.from(await (await haal(a.url)).arrayBuffer()));
+  if (f.breedte <= oud.breedte) return console.log(`Niet groter: ${oud.breedte} blijft staan (gevonden: ${f.breedte}).`);
+  for (const [naam, b] of Object.entries(f.bestanden)) writeFileSync(`${IMG}/${id}-${naam}.webp`, b);
+  werk.afbeelding = { soort: 'vrij', breedte: f.breedte, hoogte: f.hoogte, kleur: f.kleur, bron: a.bron, maker: bestand ? a.maker : oud.maker, licentie: a.licentie, ...(a.licentieUrl && { licentieUrl: a.licentieUrl }), link: a.link };
+  schrijf(c); console.log(`${id}: van ${oud.breedte}x${oud.hoogte} naar ${f.breedte}x${f.hoogte}.`);
+}
+
 /** Zet een beeld op de sokkel. Bekijk het resultaat altijd; met --weg hangt het weer aan de wand. */
 async function knipUit(id, opties) {
   const c = lees(), werk = c.werken.find((w) => w.id === id), pad = `${IMG}/${id}-los.webp`;
@@ -70,5 +85,6 @@ else if (opdracht === 'verwerk') await verwerkLevering(a);
 else if (opdracht === 'corrigeer') { schrijf(corrigeer(lees(), a, JSON.parse(b), c === '--lost-op')); console.log('Correctie vastgelegd.'); }
 else if (opdracht === 'corrigeer-museum') { schrijf(corrigeerMuseum(lees(), a, b)); console.log('Correctie vastgelegd, voor alle werken van dit bezoek.'); }
 else if (opdracht === 'uitknippen') await knipUit(a, process.argv.slice(4));
+else if (opdracht === 'afbeelding') await ververs(a, b);
 else if (opdracht === 'verwijder') { schrijf(verwijder(lees(), a)); for (const f of ['groot', 'middel', 'thumb', 'los']) rmSync(`${IMG}/${a}-${f}.webp`, { force: true }); console.log('Werk verwijderd.'); }
-else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | corrigeer-museum | uitknippen | verwijder'); process.exit(1); }
+else { console.error('Gebruik: levering.mjs zoek | verwerk | corrigeer | corrigeer-museum | uitknippen | afbeelding | verwijder'); process.exit(1); }
