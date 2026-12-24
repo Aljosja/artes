@@ -9,6 +9,7 @@ import { pasToe } from './correcties.js';
 import { maakCorrigeren } from './corrigeren.js';
 import { startInstalleren } from './installeren.js';
 import { startRaster } from './raster.js';
+import { startSchuif } from './tijdlijn.js';
 import { startBijwerken } from './bijwerken.js';
 import { laadModellen, metModellen, bewaarModel, verwijderModel } from './modellen.js';
 
@@ -32,8 +33,9 @@ try {
   const filter = $('filter'), veld = $('zoek');
   veld.value = sessionStorage.getItem('mijn-museum-zoek') ?? '';
   let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
+  const schuif = startSchuif();
   const indeling = maakIndelingen(() => ververs());
-  const ververs = () => { collectie = eigen(); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value, indeling: indeling() }); $('wis').hidden = !veld.value; };
+  const ververs = () => { collectie = eigen(); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value, indeling: indeling() }); schuif($('lijst').classList.contains('tijdlijn')); $('wis').hidden = !veld.value; };
   // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
   const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
   const zetZoek = (tekst) => { if (veld.value !== tekst) veld.value = tekst; sessionStorage.setItem('mijn-museum-zoek', tekst); ververs(); };

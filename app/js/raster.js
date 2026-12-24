@@ -30,7 +30,7 @@ export function startRaster(galerij, lijst, herschik) {
 
   function verander(richting, m) {
     const nu = aantalKolommen(innerWidth, leesStand()), nieuw = aantalKolommen(innerWidth, nu - basis(innerWidth) + richting);
-    if (nieuw === nu) return false;
+    if (nieuw === nu || !document.querySelector('.kolommen')) return false; // in de tijdlijn zijn geen kolommen
     const anker = document.elementFromPoint(m.x, m.y)?.closest('.tegel');
     verhuisVeer.stop();
     onderweg = verhuis(() => { geefVeer.zet({ s: 1 }); bewaarStand(nieuw - basis(innerWidth)); herschik(); }, anker, m);

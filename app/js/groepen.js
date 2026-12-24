@@ -1,8 +1,8 @@
-// Verdeelt de collectie over groepen: per bezoek, kunstenaar, museum of eeuw.
+// Verdeelt de collectie over groepen: per bezoek, kunstenaar, museum of eeuw. De tijdlijn heeft de eeuwen als groepen.
 import { bezoekenVan, datumTekst } from './bezoeken.js';
 import { plat, makers, jaarTekst, levensjaren } from './tekst.js';
 
-export const INDELINGEN = [['bezoek', 'Bezoek'], ['kunstenaar', 'Kunstenaar'], ['museum', 'Museum'], ['eeuw', 'Eeuw']];
+export const INDELINGEN = [['bezoek', 'Bezoek'], ['kunstenaar', 'Kunstenaar'], ['museum', 'Museum'], ['eeuw', 'Eeuw'], ['tijdlijn', 'Tijdlijn']];
 
 /** Per bezoek, nieuwste eerst. Zonder datum onderaan. */
 export function groepen(collectie, datums) {
@@ -24,11 +24,12 @@ const eeuwGrens = (e) => (e > 0 ? `${e * 100 - 99}â€“${e * 100}` : `${-e * 100}â
 const opJaar = (a, b) => (a.datering?.jaar || Infinity) - (b.datering?.jaar || Infinity) || 0;
 const meesteEerst = (a, b) => b.werken.length - a.werken.length || a.naam.localeCompare(b.naam, 'nl');
 
+const EEUW = { onbekend: 'Jaar onbekend', bij: (w) => { const e = eeuwVan(w.datering?.jaar); return e ? [{ naam: `${Math.abs(e)}e eeuw${e < 0 ? ' v.Chr.' : ''}`, sub: eeuwGrens(e), e, kort: `${Math.abs(e)}e${e < 0 ? ' v.Chr.' : ''}` }] : []; }, groepen: (a, b) => a.e - b.e, werken: opJaar };
 /** Per indeling: onder welke koppen een werk hoort, en de volgorde van de groepen en de werken. */
 const SOORTEN = {
   kunstenaar: { onbekend: 'Kunstenaar onbekend', bij: (w) => makers(w).map((k) => ({ naam: k.naam, sub: levensjaren(k) })), groepen: meesteEerst, werken: opJaar },
   museum: { onbekend: 'Museum onbekend', bij: (w, musea) => musea(w).map((naam) => ({ naam })), groepen: meesteEerst },
-  eeuw: { onbekend: 'Jaar onbekend', bij: (w) => { const e = eeuwVan(w.datering?.jaar); return e ? [{ naam: `${Math.abs(e)}e eeuw${e < 0 ? ' v.Chr.' : ''}`, sub: eeuwGrens(e), e }] : []; }, groepen: (a, b) => a.e - b.e, werken: opJaar },
+  eeuw: EEUW, tijdlijn: EEUW,
 };
 
 /** De groepen voor de galerij. sleutels: waaraan de app onthoudt of een groep is ingeklapt. */
@@ -41,9 +42,9 @@ export function groepeer(collectie, datums, indeling = 'bezoek') {
   for (const werk of new Set(bezoeken.flatMap((b) => b.werken))) {
     const bij = soort.bij(werk, musea);
     if (!bij.length) onbekend.werken.push(werk);
-    for (const { naam, sub, e } of bij) {
+    for (const { naam, sub, e, kort } of bij) {
       const sleutel = plat(naam);
-      if (!uit.has(sleutel)) uit.set(sleutel, { naam, sub: '', e, werken: [], sleutels: [`${indeling}:${sleutel}`] });
+      if (!uit.has(sleutel)) uit.set(sleutel, { naam, sub: '', e, kort, werken: [], sleutels: [`${indeling}:${sleutel}`] });
       const g = uit.get(sleutel);
       g.sub ||= sub ?? '';
       if (!g.werken.includes(werk)) g.werken.push(werk);

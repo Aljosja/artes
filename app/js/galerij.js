@@ -4,6 +4,7 @@ import { aantalKolommen, leesStand } from './raster.js';
 import { korteDatering, makersTekst } from './tekst.js';
 import { zoek } from './zoeken.js';
 import { bezoekenVan } from './bezoeken.js';
+import { langsLijn } from './tijdlijn.js';
 import { isIngeklapt, onthoud, klap } from './inklappen.js';
 
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
@@ -83,13 +84,14 @@ export function maakZichtbaar(id) {
   return nummer();
 }
 
-function sectie(b, van, favorieten, inTeKlappen) {
+function sectie(b, van, favorieten, inTeKlappen, lijn) {
   const pijl = () => { const v = $('alles').querySelector('svg').cloneNode(true); v.lastElementChild.remove(); v.firstElementChild.setAttribute('d', 'M6 9.5l6 6 6-6'); return v; };
   const s = el('section', { className: 'bezoek' },
     el('div', { className: 'bezoek-kop' }, el('div', {}, el('h2', {}, inTeKlappen ? el('button', { type: 'button' }, b.naam) : b.naam),
       el('p', {}, b.sub)),
     el('span', { className: 'aantal' }, `${b.werken.length} ${b.werken.length === 1 ? 'werk' : 'werken'}`), inTeKlappen && pijl()),
-    el('div', { className: 'inhoud' }, hang(b.werken, van, favorieten)));
+    el('div', { className: 'inhoud' }, lijn ? langsLijn(b.werken, (w, i) => tegel(w, van + i, favorieten.includes(w.id))) : hang(b.werken, van, favorieten)));
+  s.kort = b.kort;
   if (inTeKlappen) { s.groep = b; klap(s, isIngeklapt(b), false); }
   return s;
 }
@@ -98,6 +100,7 @@ function sectie(b, van, favorieten, inTeKlappen) {
 export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdracht = '', indeling = 'bezoek' } = {}) {
   const { favorieten, datums } = persoonlijk;
   const g = groepeer(alleenFavorieten ? { ...collectie, werken: collectie.werken.filter((w) => favorieten.includes(w.id)) } : collectie, datums, indeling);
+  $('lijst').classList.toggle('tijdlijn', indeling === 'tijdlijn' && !opdracht.trim() && !!g.length);
   $('groeperen').hidden = !!opdracht.trim() || !g.length;
   if (opdracht.trim()) {
     // Eén keer per werk, het beste resultaat eerst; anders in de volgorde van de galerij.
@@ -107,7 +110,7 @@ export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdrac
     return werken;
   }
   let van = 0;
-  $('lijst').replaceChildren(...(g.length ? g.map((b) => sectie(b, (van += b.werken.length) - b.werken.length, favorieten, !alleenFavorieten)) : [alleenFavorieten ? uitleg('Nog geen favorieten', 'Tik bij een werk op het hartje, dan staat het hier.') : uitleg('Nog geen werken', 'Geef Claude je museumfoto’s in de chat. Na het verwerken hangen ze hier.')]));
+  $('lijst').replaceChildren(...(g.length ? g.map((b) => sectie(b, (van += b.werken.length) - b.werken.length, favorieten, !alleenFavorieten, indeling === 'tijdlijn')) : [alleenFavorieten ? uitleg('Nog geen favorieten', 'Tik bij een werk op het hartje, dan staat het hier.') : uitleg('Nog geen werken', 'Geef Claude je museumfoto’s in de chat. Na het verwerken hangen ze hier.')]));
   return nummer();
 }
 
