@@ -1,20 +1,19 @@
-// Bezoeken in- en uitklappen. Welke zijn ingeklapt, staat alleen op dit toestel.
+// Groepen in de galerij in- en uitklappen. Welke zijn ingeklapt, staat alleen op dit toestel.
 import { maakVeer } from './veer.js';
 
-const SLEUTEL = 'mijn-museum-ingeklapt', ZONDER_DATUM = 'zonder-datum';
+const SLEUTEL = 'mijn-museum-ingeklapt';
 const lees = () => { try { return new Set(JSON.parse(localStorage.getItem(SLEUTEL)) ?? []); } catch { return new Set(); } };
 const bewaar = (s) => { try { localStorage.setItem(SLEUTEL, JSON.stringify([...s])); } catch { /* dan alleen nu */ } };
-const sleutels = (groep) => (groep.datum ? groep.ids : [ZONDER_DATUM]);
 
 /** Komt er een bezoek bij in de groep, dan klapt die weer uit: er is iets nieuws te zien. */
-export const isIngeklapt = (groep) => { const s = lees(); return sleutels(groep).every((k) => s.has(k)); };
+export const isIngeklapt = (groep) => { const s = lees(); return groep.sleutels.every((k) => s.has(k)); };
 export function onthoud(groepen, dicht) {
   const s = lees();
-  for (const k of groepen.flatMap(sleutels)) s[dicht ? 'add' : 'delete'](k);
+  for (const k of groepen.flatMap((g) => g.sleutels)) s[dicht ? 'add' : 'delete'](k);
   bewaar(s);
 }
 
-/** Zet een bezoek open of dicht. Alleen wat op het scherm te zien is beweegt mee, dus een lang bezoek klapt net zo snel. */
+/** Zet een groep open of dicht. Alleen wat op het scherm te zien is beweegt mee, dus een lang bezoek klapt net zo snel. */
 export function klap(sectie, dicht, bewegen = true) {
   const inhoud = sectie.querySelector('.inhoud'), kop = sectie.querySelector('.bezoek-kop'), hing = sectie.veer?.bezig();
   sectie.veer?.stop();
