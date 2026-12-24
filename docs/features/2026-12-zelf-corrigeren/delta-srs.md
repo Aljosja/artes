@@ -1,5 +1,7 @@
 # Delta-SRS: Zelf corrigeren in de app
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 De PO past een fout gegeven bij een werk zelf aan in de app, zonder de chat. Alle vragen zijn besloten (B-043 t/m B-063); de PO gaf akkoord in december 2026.
 
 Notatie: E = eis, S = scenario, B = besluit, PO = de eigenaar van de app.

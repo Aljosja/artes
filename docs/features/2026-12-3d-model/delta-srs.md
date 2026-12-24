@@ -1,5 +1,7 @@
 # Delta-SRS: 3D-model op het toestel
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 Gebouwd op verzoek van de PO in de chat. De PO koos weergave, plek van inladen en back-up; zie [besluiten.md](besluiten.md).
 
 Een beeld onder auteursrecht heeft in de app geen afbeelding (B-004). De PO kan er een eigen 3D-model bij zetten dat alleen op het toestel staat. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Nummers beginnen bij 941 en B-088.

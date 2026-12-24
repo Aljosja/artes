@@ -9,7 +9,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 ## Grenzen
 
 - **Openbaar:** de repo en de app zijn voor iedereen te zien, ook de geschiedenis.
-- **Nooit:** foto’s van de PO in git, EXIF of GPS in gepubliceerde bestanden, afbeeldingen van WikiArt, of notities, favorieten en bezoekdatums die het toestel verlaten zonder actie van de PO.
+- **Nooit:** foto’s van de PO in git, EXIF of GPS in gepubliceerde bestanden, afbeeldingen van WikiArt, of notities, favorieten, bezoekdatums en correcties uit de app die het toestel verlaten zonder actie van de PO. Een 3D-model verlaat het toestel nooit.
 - **Musea:** houdt een site automatische bezoekers tegen, zoals die van het Kröller-Müller Museum, dan wordt dat niet omzeild.
 
 ## Waar staan de gegevens
@@ -17,7 +17,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | Gegevens | Waar | Wie past ze aan |
 | --- | --- | --- |
 | Collectiedata: werken, afbeeldingen en per bezoek alleen het museum | In de openbare repo; de app haalt ze op en bewaart ze voor offline | Claude, na een verzoek van de PO in de chat |
-| Persoonlijke gegevens: favorieten en notities per werk-ID, bezoekdatums per bezoek | Alleen op het toestel | De PO in de app; de bezoekdatum via een link uit de chat |
+| Persoonlijke gegevens: favorieten, notities, correcties en 3D-modellen per werk-ID, bezoekdatums en correcties per bezoek | Alleen op het toestel | De PO in de app; de bezoekdatum ook via een link uit de chat |
 
 ## Foto’s verwerken
 
@@ -51,7 +51,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-119 | Een eigen opname toont alleen het werk, rechtgezet en bijgesneden, en is in info herkenbaar als eigen opname. | Must |
 | E-120 | De app toont de Nederlandse titel van het bordje. Is die er niet, dan de Nederlandse titel uit Wikidata of van het museum, en anders de titel in de taal van het bordje. Titels uit andere bronnen worden bewaard als alternatieve titel. | Must |
 | E-121 | Geeft de PO in de chat een correctie, dan past Claude dat gegeven aan en legt in de collectiedata vast dat het van de PO komt. Latere leveringen veranderen dat gegeven niet. Lost de correctie de reden voor nakijken op, dan wordt het werk bevestigd met als reden “door de PO”. Anders blijft de status zoals hij was. | Must |
-| E-122 | De PO kan in de chat vragen een werk te verwijderen. Claude haalt het werk en de afbeeldingen uit de app. Favoriet, notitie en bezoekdatum blijven onzichtbaar bewaard op het toestel. Komt het werk later terug, dan krijgt het hetzelfde werk-ID. | Must |
+| E-122 | De PO kan in de chat vragen een werk te verwijderen. Claude haalt het werk en de afbeeldingen uit de app. Favoriet, notitie, bezoekdatum en correcties blijven onzichtbaar bewaard op het toestel. Komt het werk later terug, dan krijgt het hetzelfde werk-ID. | Must |
 
 ### Scenario’s
 
@@ -98,7 +98,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-201 | De galerij toont alle werken in een raster met thumbnails (aantal kolommen: E-704), gegroepeerd per bezoek, nieuwste eerst. Een werk met meer bezoeken staat onder elk bezoek. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
+| E-201 | De galerij toont alle werken in een raster met thumbnails (aantal kolommen: E-704), gegroepeerd per bezoek, nieuwste eerst. Een werk met meer bezoeken staat onder elk bezoek. Heeft de PO gezien in of de bezoekdatum gecorrigeerd, dan geldt dat. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
 | E-202 | Afbeeldingen laden zonder dat het raster verspringt. | Must |
 | E-203 | Werken met status nakijken zijn herkenbaar in de galerij. | Must |
 | E-204 | De app, collectiedata en thumbnails werken offline. | Must |
@@ -152,14 +152,14 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
 | E-301 | Tikken op een werk opent de viewer. Een schilderij of ander plat werk staat op een schildersezel in een geschilderde zaal. Eerst verschijnt de thumbnail, dan de grote afbeelding. | Must |
-| E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Swipen gaat alleen door de werken die in de galerij te zien zijn: bij alleen favorieten of een zoekresultaat door die lijst, en niet door ingeklapte bezoeken. | Must |
-| E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. Kwam de PO door te zoomen op volledig scherm, dan brengt helemaal uitzoomen het werk terug op de ezel. Na één tik blijft het op volledig scherm. | Must |
+| E-302 | Swipen gaat naar het volgende of vorige werk, in de volgorde van de galerij. Swipen gaat alleen door de werken die in de galerij te zien zijn: bij alleen favorieten of een zoekresultaat door die lijst, en niet door ingeklapte bezoeken. Staat een 3D-model op volledig scherm, dan draait vegen het model. | Must |
+| E-303 | Eén tik op het schilderij toont het op volledig scherm, zonder ezel, zaal en knoppen. Knijpen en dubbeltikken zoomt in de grote afbeelding; ook dan verdwijnen ezel en zaal. Kwam de PO door te zoomen op volledig scherm, dan brengt helemaal uitzoomen het werk terug op de ezel. Na één tik blijft het op volledig scherm. Bij een beeld met 3D-model staat daar het draaibare model (E-943). | Must |
 | E-304 | Omlaag vegen of de terugknop sluit de viewer en keert terug naar dezelfde plek in de galerij of de lijst waaruit het werk geopend is. Op volledig scherm gaat de eerste keer terug naar de ezel. | Must |
-| E-305 | Info toont kunstenaar, titel, datering, techniek, afmetingen, eigenaar, alle bezoeken (gezien in en bezoekdatum), inventarisnummer, links naar Wikidata en de museumpagina, en de bronvermelding. Lege gegevens worden weggelaten. | Must |
+| E-305 | Info toont kunstenaar, titel, datering, techniek, afmetingen, eigenaar, alle bezoeken (gezien in en bezoekdatum), inventarisnummer, links naar Wikidata en de museumpagina, en de bronvermelding. Lege gegevens worden weggelaten. Gecorrigeerde gegevens staan er zonder markering, en bij een gecorrigeerde kunstenaar vervallen de levensjaren. Vanuit info kan de PO corrigeren (E-601). | Must |
 | E-306 | Bij status nakijken toont info de reden. | Must |
 | E-307 | Bij een bruikleen toont info zowel gezien in als eigenaar. | Must |
 | E-308 | Elk werk heeft een eigen URL. Een onbekende URL opent de galerij. | Must |
-| E-309 | Vraag aan Claude opent `https://claude.ai/new?q=` met een vraag waarin titel, kunstenaar en jaartal staan. Ernaast staat “Kopieer vraag”. Bij een werk zonder titel ontbreken beide knoppen. | Should |
+| E-309 | Vraag aan Claude opent `https://claude.ai/new?q=` met een vraag waarin titel, kunstenaar en jaartal staan. Ernaast staat “Kopieer vraag”. Bij een werk zonder titel ontbreken beide knoppen. De vraag gebruikt de gecorrigeerde gegevens; het jaartal is dan het eerste jaartal in de gecorrigeerde datering. | Should |
 | E-310 | Vraag aan Claude stuurt nooit notities, favorieten, gezien in of bezoekdatum mee. | Must |
 | E-311 | Bekeken grote afbeeldingen blijven offline beschikbaar. | Should |
 | E-312 | Raakvlakken zijn minimaal 44 pixels. Als het toestel om minder beweging vraagt, zijn er geen bewegende overgangen. | Must |
@@ -168,8 +168,8 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-702 | Bij omlaag vegen op de ezel volgt het schilderij de vinger en wordt de galerij zichtbaar. Laat de PO te vroeg los, dan veert het terug op de ezel. | Must |
 | E-703 | Swipen, zoomen en verschuiven houden na het loslaten hun snelheid en veren naar hun plek. De PO kan een beweging halverwege oppakken. | Should |
 | E-801 | Een beeld staat in de viewer uitgeknipt op een geschilderde sokkel. Een buste krijgt een hogere sokkel. | Must |
-| E-802 | Is er van een beeld geen uitsnede, of laadt die niet, dan hangt de hele afbeelding ingelijst aan de wand. Een beeld zonder afbeelding hangt er als vlak met titel en kunstenaar. | Must |
-| E-803 | Op volledig scherm en in de galerij toont de app de hele afbeelding van een beeld, met achtergrond. Info meldt dat voor de sokkel de achtergrond is weggehaald. | Must |
+| E-802 | Is er van een beeld geen uitsnede, of laadt die niet, dan hangt de hele afbeelding ingelijst aan de wand. Een beeld zonder afbeelding hangt er als vlak met titel en kunstenaar. Een beeld met 3D-model staat altijd op de sokkel (E-942). | Must |
+| E-803 | Op volledig scherm en in de galerij toont de app de hele afbeelding van een beeld, met achtergrond. Info meldt dat voor de sokkel de achtergrond is weggehaald. Uitzondering: een beeld met 3D-model (E-942, E-943). | Must |
 | E-921 | Heeft een werk meer makers, dan staan ze allemaal in de viewer, bij info, bij een werk zonder afbeelding en in Vraag aan Claude, in een vaste volgorde. Info toont per maker de levensjaren die bekend zijn. | Must |
 | E-923 | Corrigeren van de kunstenaar gaat over alle makers samen, als één tekst. | Must |
 | E-806 | Dateringen vóór het begin van de jaartelling en dateringen op een eeuw staan leesbaar in de app, zoals “40 v.Chr.” en “2e eeuw”. | Must |
@@ -227,8 +227,8 @@ Waar hieronder of hierboven “ezel” staat, geldt dat bij een beeld ook voor d
 | --- | --- | --- |
 | E-401 | De PO maakt een werk favoriet met een hartje en kan filteren op alleen favorieten. | Must |
 | E-402 | De PO schrijft een notitie per werk. Die wordt automatisch opgeslagen. | Must |
-| E-403 | Favorieten, notities en bezoekdatums staan alleen op het toestel, gekoppeld aan het werk-ID. Nieuwe collectiedata verandert ze niet. | Must |
-| E-404 | De PO kan een back-up van favorieten, notities en bezoekdatums exporteren en importeren als JSON. Import voegt samen. Verschillen twee notities bij hetzelfde werk, dan blijven beide staan. Staat de ene tekst al in de andere, dan komt hij er niet nog een keer bij. Hebben back-up en toestel een andere datum voor hetzelfde bezoek, dan blijft de datum op het toestel staan. Een ongeldig bestand verandert niets. | Must |
+| E-403 | Favorieten, notities, bezoekdatums en correcties uit de app, ook van gezien in, staan alleen op het toestel, gekoppeld aan het werk-ID of het bezoek. Nieuwe collectiedata verandert ze niet. | Must |
+| E-404 | De PO kan een back-up van favorieten, notities, bezoekdatums en correcties exporteren en importeren als JSON. Import voegt samen. Verschillen twee notities bij hetzelfde werk, dan blijven beide staan. Staat de ene tekst al in de andere, dan komt hij er niet nog een keer bij. Hebben back-up en toestel een andere datum voor hetzelfde bezoek, dan blijft de datum op het toestel staan. Dat geldt ook voor twee correcties van hetzelfde gegeven, ook als het op het toestel is leeggemaakt. Oudere back-ups zonder correcties blijven bruikbaar. 3D-modellen gaan niet mee. Een ongeldig bestand verandert niets. | Must |
 | E-405 | De app toont op Android een installeerknop als de browser dat toestaat. De PO kan hem wegklikken en dat wordt onthouden. Draait de app al geïnstalleerd, dan verschijnt er niets. | Should |
 
 ### Scenario’s
@@ -247,6 +247,79 @@ Waar hieronder of hierboven “ezel” staat, geldt dat bij een beeld ook voor d
 | S-410 (E-404) | Een back-up die al eerder is geïmporteerd | De PO hem nog een keer importeert | Staat er geen notitie dubbel |
 | S-411 (E-404) | Een bezoek met een datum op het toestel, en een back-up met een andere datum voor dat bezoek | De PO de back-up importeert | Blijft de datum op het toestel staan |
 
+## Zelf corrigeren
+
+Een gegeven verbeteren, aanvullen of leegmaken in de app. Corrigeren in de chat blijft ook mogelijk (E-121). Een afbeelding vervangen, of een werk toevoegen of verwijderen, gaat via de chat.
+
+### Eisen
+
+| ID | Eis | Prioriteit |
+| --- | --- | --- |
+| E-601 | De PO opent vanuit info één formulier om een werk te corrigeren. Te corrigeren zijn titel, kunstenaar, datering, techniek, afmetingen, eigenaar en inventarisnummer. Een leeg gegeven is in te vullen, en een ingevuld gegeven is leeg te maken. | Must |
+| E-602 | Een correctie uit de app staat alleen op het toestel, gekoppeld aan het werk-ID of het bezoek, en verlaat het toestel alleen in een back-up of in een vraag die de PO zelf verstuurt. | Must |
+| E-603 | De app toont het gecorrigeerde gegeven overal: in de galerij, de viewer, info en bij het zoeken. Dit werkt ook offline. | Must |
+| E-604 | Een levering verandert een correctie niet, ook niet als het gegeven is leeggemaakt. Corrigeert de PO daarna hetzelfde gegeven in de chat, dan geldt de correctie uit de chat. Dat geldt ook voor een bezoekdatum uit een link. | Must |
+| E-605 | Staat een werk in de collectiedata op nakijken, dan vraagt de app na elke opgeslagen correctie bij dat werk of de twijfel weg is. Bij ja wordt het werk bevestigd met als reden “door de PO”. Bij nee staat het op nakijken met de oude reden, ook als het eerder in de app was bevestigd. Sluit de PO de vraag zonder te kiezen, dan verandert de status niet (B-063). | Must |
+| E-607 | De PO kan in de app gezien in en de bezoekdatum van een bezoek aanvullen, corrigeren en leegmaken, ook als ze uit de collectiedata of een link komen. Dit geldt voor alle werken van dat bezoek, en de app zegt dat erbij. Een andere levering met hetzelfde museum en dezelfde datum is een ander bezoek (B-062). Een bezoekdatum is een dag, een maand of een jaar. Een datum die niet bestaat, wordt niet opgeslagen. | Must |
+| E-608 | Een correctie wordt pas bewaard met Opslaan. Alleen gegevens die zijn veranderd, worden een correctie. Gaat de PO weg zonder op te slaan, dan vraagt de app of de wijzigingen weg mogen. Lukt opslaan niet, dan meldt de app dat. | Must |
+
+### Scenario’s
+
+| ID | Gegeven | Als | Dan |
+| --- | --- | --- | --- |
+| S-601 (E-601, E-603, E-305) | Knotwilgen bij zonsondergang, zonder internet | De PO vanuit info de techniek corrigeert | Staat de nieuwe techniek in info, ook na opnieuw openen |
+| S-602 (E-601) | Een werk zonder afmetingen | De PO de afmetingen invult | Staan ze in info |
+| S-603 (E-602, E-403) | Een correctie in de app | De PO de app gebruikt met internet | Gaat de correctie niet vanzelf ergens heen en blijft de collectiedata gelijk |
+| S-604 (E-603, E-502) | Een werk met een gecorrigeerde titel | De PO op de nieuwe en daarna op de oude titel zoekt | Verschijnt het werk beide keren, met de nieuwe titel |
+| S-605 (E-604) | Een in de app ingevuld gegeven dat in de collectiedata leeg was | Een latere levering dat gegeven aanvult | Blijft de correctie van de PO staan |
+| S-606 (E-604) | Een datering, gecorrigeerd in de app | De PO later in de chat een andere datering geeft | Toont de app de datering uit de chat |
+| S-607 (E-605) | Een werk op nakijken omdat de kunstenaar onbekend is | De PO het jaartal corrigeert en “nee” kiest, en later de kunstenaar invult en “ja” kiest | Blijft het werk eerst op nakijken en is het daarna bevestigd |
+| S-609 (E-404) | Een back-up met correcties en een leeg toestel | De PO de back-up importeert | Zijn de correcties terug |
+| S-610 (E-404) | Een back-up van vóór deze feature | De PO hem importeert | Werkt dat zoals voorheen en blijven correcties op het toestel staan |
+| S-611 (E-607, E-201) | Drie werken uit één levering, zonder museum en bezoekdatum | De PO beide bij één werk aanvult | Staan alle drie onder dat museum en die datum |
+| S-612 (E-607, E-604) | Een bezoekdatum die de PO in de app aanvulde | De PO daarna op een link uit de chat tikt met een andere datum voor dat bezoek | Geldt de datum uit de link |
+| S-613 (E-607) | De zes werken van één bezoek, met een museum uit de collectiedata en een datum uit de link | De PO bij één werk het museum en de datum corrigeert | Staan alle zes onder het nieuwe museum en de nieuwe datum |
+| S-614 (E-404) | Een correctie op het toestel en een andere in de back-up, voor hetzelfde gegeven | De PO de back-up importeert | Blijft de correctie op het toestel staan |
+| S-615 (E-309, E-310) | Een werk met een gecorrigeerde titel en een aangevuld museum | De PO op Vraag aan Claude tikt | Staat de nieuwe titel in de vraag en het museum niet |
+| S-616 (E-305) | Een werk van Vincent van Gogh (1853–1890) | De PO een andere kunstenaar invult | Toont info de nieuwe naam zonder levensjaren |
+| S-617 (E-601, E-305) | Een werk met een foute techniek | De PO de techniek leegmaakt | Staat er geen techniek meer in info, ook niet na een levering die haar noemt |
+| S-618 (E-608) | Een aangepaste titel die nog niet is opgeslagen | De PO op de terugknop drukt | Vraagt de app of de wijziging weg mag. Bij ja blijft de oude titel staan, bij nee gaat de PO verder |
+| S-619 (E-605) | Een werk dat de PO per ongeluk heeft bevestigd | De PO nog iets corrigeert en “nee” kiest | Staat het werk weer op nakijken met de oude reden |
+| S-620 (E-122) | Een werk met een gecorrigeerde titel | De PO het in de chat laat verwijderen en later opnieuw aanlevert | Komt het terug met de gecorrigeerde titel |
+| S-621 (E-607) | Een bezoek zonder bezoekdatum | De PO eerst 31 februari invult en daarna alleen een maand en jaar | Komt er eerst een melding en wordt er niets opgeslagen. Daarna staat de maand bij het bezoek |
+| S-622 (E-603, E-504) | Een werk, geopend vanuit een zoekresultaat op kunstenaar | De PO de kunstenaar corrigeert en de viewer sluit | Staat de zoekopdracht er nog, en het werk alleen als het er nog bij past |
+| S-623 (E-608) | Een toestel dat het opslaan weigert | De PO op Opslaan tikt | Komt er een melding en blijft staan wat de PO heeft ingevuld |
+| S-624 (E-309) | Een datering, gecorrigeerd naar “1888-1890” | De PO op Vraag aan Claude tikt | Staat 1888 in de vraag |
+| S-625 (E-608, E-605) | Een werk op nakijken | De PO op Opslaan tikt zonder iets te veranderen | Komt er geen correctie en geen vraag over de twijfel |
+
+## 3D-model op het toestel
+
+Voor een beeld kan de PO een eigen 3D-model kiezen, bijvoorbeeld als er door auteursrecht geen afbeelding is (B-088).
+
+### Eisen
+
+| ID | Eis | Prioriteit |
+| --- | --- | --- |
+| E-941 | Bij info van een beeld kan de PO een 3D-model kiezen, vervangen en verwijderen. Het is een GLB-bestand. Bij elk ander werk staat dit er niet. | Must |
+| E-942 | Een beeld met een 3D-model staat in de viewer op de sokkel en in de galerij als plaatje van het model, van voren gezien. Had het beeld al een afbeelding, dan komt die terug na het verwijderen. | Must |
+| E-943 | Eén tik, knijpen of dubbeltikken op het beeld toont het 3D-model op volledig scherm. Met één vinger draait het, met twee vingers zoomt en schuift het, en dubbeltikken zet het terug. De terugknop brengt het terug op de sokkel. | Must |
+| E-944 | Het 3D-model staat alleen op het toestel: niet in de repo, niet in de back-up en nooit verstuurd. Info zegt dat, en ook dat de PO het bestand zelf moet bewaren. | Must |
+| E-945 | Een bestand dat geen bruikbaar 3D-model is, verandert niets en geeft een duidelijke melding. Lukt opslaan of tonen niet, dan zegt de app dat ook. | Must |
+| E-946 | Het 3D-model werkt zonder internet. | Must |
+
+### Scenario’s
+
+| ID | Gegeven | Als | Dan |
+| --- | --- | --- | --- |
+| S-941 (E-941, E-942) | Een beeld zonder afbeelding | De PO bij info een 3D-model kiest en info sluit | Staat het beeld op de sokkel, en als plaatje in de galerij |
+| S-942 (E-941) | Een schilderij | De PO info opent | Staat er niets over een 3D-model |
+| S-943 (E-943) | Een beeld met 3D-model op de sokkel | De PO erop tikt, veegt en daarna op de terugknop drukt | Draait het model op volledig scherm, blijft hetzelfde werk open, en staat het beeld daarna weer op de sokkel |
+| S-944 (E-944) | Een beeld met 3D-model | De PO een back-up maakt en info bekijkt | Staat het model niet in de back-up, en zegt info dat het alleen op dit toestel staat |
+| S-945 (E-945) | Een bestand dat geen 3D-model is | De PO het kiest | Komt er een melding en verandert er niets |
+| S-946 (E-946) | Een beeld met 3D-model | De PO de app opnieuw opent zonder internet | Staat het beeld er nog en is het te draaien |
+| S-947 (E-941, E-942) | Een beeld met een eigen afbeelding en een 3D-model | De PO het model verwijdert | Is de afbeelding met bronvermelding terug |
+| S-948 (E-302, E-943) | Een schilderij naast een beeld met 3D-model | De PO op de sokkel swipet | Komt het schilderij op de ezel |
+
 ## Snel zoeken
 
 ### Eisen
@@ -254,7 +327,7 @@ Waar hieronder of hierboven “ezel” staat, geldt dat bij een beeld ook voor d
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
 | E-501 | Zoeken toont direct resultaten tijdens het typen, ook offline. Staat het filter alleen favorieten aan, dan zoekt de app alleen in de favorieten. | Must |
-| E-502 | Zoeken kijkt in titel, alternatieve titels, kunstenaar, gezien in, eigenaar, techniek en notities. | Must |
+| E-502 | Zoeken kijkt in titel, alternatieve titels, kunstenaar, gezien in, eigenaar, techniek en notities, zoals de PO ze heeft gecorrigeerd. De titel uit de collectiedata blijft vindbaar als alternatieve titel; een eerdere titel uit de app niet. | Must |
 | E-503 | Zoeken negeert hoofdletters en accenten, en verdraagt één tikfout in woorden van vier letters of meer. Exacte resultaten staan bovenaan. | Must |
 | E-504 | Een resultaat opent de viewer. Sluiten keert terug naar dezelfde zoekopdracht. | Must |
 | E-505 | Zonder resultaat staat er een korte melding. Een leeg zoekveld toont de galerij. | Must |
@@ -302,9 +375,8 @@ Bewust niet gebouwd:
 
 | Onderdeel | Waarom later |
 | --- | --- |
-| Zelf corrigeren in de app | Vraagt eerst een keuze over botsingen met nieuwe collectiedata |
-| Groeperen op kunstenaar, museum of eeuw | Alle werken zijn nu van één kunstenaar, uit één museum en één eeuw |
-| Kunstenaarspagina’s met portret | Zelfde reden |
+| Groeperen op kunstenaar, museum of eeuw | Bij de MVP was er één kunstenaar en één museum. Die reden is vervallen: de collectie telt nu 35 kunstenaars, vier musea en meer eeuwen |
+| Kunstenaarspagina’s met portret | Zelfde reden, ook vervallen |
 | Tijdlijn | Heeft pas zin met meer spreiding in jaren en bezoeken |
 | Deep zoom (IIIF) | Een afbeelding van 2400 pixels is een goed begin |
 | AVIF | Alleen kleinere bestanden, geen zichtbaar verschil |

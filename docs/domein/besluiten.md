@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-087.
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-093 (B-087 is niet gebruikt).
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -42,6 +42,18 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-039 | Terug gaat van volledig scherm eerst naar de ezel, dan naar de galerij; swipen blijft op volledig scherm. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
 | B-041 | Bij het importeren van een back-up blijft een datum die al op het toestel staat. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
 | B-042 | Met het filter alleen favorieten aan zoekt de app alleen in de favorieten. | Keuze PO. | [MVP](../features/2026-12-mvp/besluiten.md) |
+| B-043 | Een correctie uit de app blijft op het toestel en gaat mee in de back-up. | De app kan niets in de openbare repo zetten. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-045 | Corrigeert de PO hetzelfde gegeven in de app en later in de chat, dan geldt de chat. | De laatste correctie wint. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-046 | Na een correctie bij een werk op nakijken vraagt de app of de twijfel weg is. Dat herhaalt zij bij elke volgende correctie, zodat een bevestiging terug te draaien is (B-055). Sluiten zonder keuze verandert niets (B-063). | Sluit aan op B-027. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-047 | Een correctie is niet gemarkeerd; terug kan alleen door opnieuw te typen. | Keuze PO. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-048 | Een correctie van museum of bezoekdatum geldt voor alle werken van dat bezoek, ook als ze uit de collectiedata of een link kwamen (B-049). Een andere levering met hetzelfde museum en dezelfde datum is een ander bezoek (B-062). | Zo zijn twee bezoeken die door een tikfout gelijk werden weer te scheiden. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-050 | Bij het importeren van een back-up blijft een correctie die al op het toestel staat. | Net als bij bezoekdatums (B-041). | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-051 | Vraag aan Claude gebruikt de gecorrigeerde gegevens, met het eerste jaartal uit de datering (B-059). Museum en bezoekdatum gaan nooit mee. | De vraag past dan bij wat op het scherm staat. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-052 | Bij een gecorrigeerde kunstenaar verdwijnen de levensjaren. | Ze horen bij iemand anders. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-053 | Een gegeven mag leeggemaakt worden. | Keuze PO. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-054 | Corrigeren gaat in één formulier (B-058) met een knop Opslaan; bij weggaan vraagt de app of de wijzigingen weg mogen. | Keuze PO. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-056 | Correcties blijven bewaard als een werk wordt verwijderd en komen met het werk terug. | Net als favoriet en notitie (B-030). | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
+| B-061 | Alleen de titel uit de collectiedata wordt een alternatieve titel, niet een eerdere titel uit de app. | Een eigen tikfout blijft zo niet in info staan. | [Zelf corrigeren](../features/2026-12-zelf-corrigeren/besluiten.md) |
 | B-071 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Keuze PO. | [Beweging](../features/2026-12-beweging/besluiten.md) |
 | B-072 | Uitzoomen brengt het werk terug op de ezel, als de PO door te zoomen op volledig scherm kwam. Vult B-036 en B-039 aan. | Keuze PO, na de test op de telefoon. | [Beweging](../features/2026-12-beweging/besluiten.md) |
 | B-080 | Een beeld staat uitgeknipt op een sokkel; zonder goede uitsnede hangt de foto ingelijst aan de wand. | Een beeld hoort niet op een schildersezel. | [Beelden](../features/2026-12-beelden/besluiten.md) |
@@ -51,5 +63,13 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-084 | Van een ingeklapt bezoek blijft één regel over: museum, datum en aantal werken. | Al je bezoeken passen zo op één scherm. | [Inklappen](../features/2026-12-inklappen/besluiten.md) |
 | B-085 | Swipen gaat alleen door werken die in de galerij te zien zijn, dus niet door ingeklapte bezoeken. Vult B-025 aan. | Keuze PO. | [Inklappen](../features/2026-12-inklappen/besluiten.md) |
 | B-086 | De app toont alle makers van een werk. | Keuze PO. | [Makers](../features/2026-12-makers/besluiten.md) |
+| B-088 | Een 3D-model van een beeld onder auteursrecht staat alleen op het toestel van de PO. | B-004 blijft gelden. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
+| B-089 | Het 3D-model staat op de sokkel; draaien en zoomen kan op volledig scherm. | Draaien op de sokkel botst met swipen. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
+| B-090 | De PO kiest het 3D-model bij info van het beeld. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
+| B-091 | Het 3D-model gaat niet mee in de back-up; de PO bewaart het bestand zelf. | De back-up zou anders tientallen MB worden. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
+
+Nog open: B-092, wat de galerij toont bij een beeld met 3D-model; zie [3D-model](../features/2026-12-3d-model/besluiten.md). Nu gebouwd: een plaatje van het model.
+
+Let op: B-043 is twee keer gebruikt. In de [MVP](../features/2026-12-mvp/besluiten.md) betekent B-043 dat Claude een levering met alleen bevestigde werken zelf online mag zetten. Dat geldt nog steeds.
