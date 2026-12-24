@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-093 (B-087 is niet gebruikt).
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-096 (B-087 is niet gebruikt).
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -68,6 +68,9 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-090 | De PO kiest het 3D-model bij info van het beeld. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-091 | Het 3D-model gaat niet mee in de back-up; de PO bewaart het bestand zelf. | De back-up zou anders tientallen MB worden. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-092 | De galerij toont bij een beeld met 3D-model een plaatje van het model. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
+| B-093 | De galerij kan groeperen op bezoek, kunstenaar, museum of eeuw. | Er is nu genoeg spreiding in de collectie. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
+| B-094 | Kunstenaars en musea met de meeste werken staan bovenaan. | Keuze PO. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
+| B-095 | Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Van Gogh zou anders na bijna elke levering weer uitklappen. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
 

@@ -1,5 +1,7 @@
 # Delta-SRS: Groeperen op kunstenaar, museum of eeuw
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 Gebouwd op verzoek van de PO in de chat. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Keuzes: [besluiten.md](besluiten.md). Nummers beginnen bij 951 en B-093.
 
 ## Huidige situatie

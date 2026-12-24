@@ -98,7 +98,7 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 
 | ID | Eis | Prioriteit |
 | --- | --- | --- |
-| E-201 | De galerij toont alle werken in een raster met thumbnails (aantal kolommen: E-704), gegroepeerd per bezoek, nieuwste eerst. Een werk met meer bezoeken staat onder elk bezoek. Heeft de PO gezien in of de bezoekdatum gecorrigeerd, dan geldt dat. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
+| E-201 | De galerij toont alle werken in een raster met thumbnails (aantal kolommen: E-704), standaard gegroepeerd per bezoek, nieuwste eerst; andere indelingen: E-951. Een werk met meer bezoeken staat onder elk bezoek. Heeft de PO gezien in of de bezoekdatum gecorrigeerd, dan geldt dat. Werken zonder bezoekdatum staan onderaan onder “Datum onbekend”. | Must |
 | E-202 | Afbeeldingen laden zonder dat het raster verspringt. | Must |
 | E-203 | Werken met status nakijken zijn herkenbaar in de galerij. | Must |
 | E-204 | De app, collectiedata en thumbnails werken offline. | Must |
@@ -110,11 +110,17 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-210 | Na een levering geeft Claude in de chat een link met de bezoekdatum. Tikt de PO erop, dan bewaart de app de datum bij die werken, alleen op het toestel. De datum wordt nooit naar een server gestuurd en verdwijnt na het opslaan uit de adresbalk. | Must |
 | E-704 | Knijpen in de galerij verandert het aantal kolommen, op een telefoon van één tot vier. Het werk onder de vingers blijft daar. Bij smalle kolommen vallen titel en jaartal weg. | Must |
 | E-705 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Should |
-| E-901 | Tikken op de kop van een bezoek klapt het in of uit, met een vloeiende beweging. Ingeklapt blijft één regel over: museum, datum en aantal werken. Ook “Datum onbekend” is in te klappen. | Must |
+| E-901 | Tikken op de kop van een bezoek klapt het in of uit, met een vloeiende beweging. Ingeklapt blijft één regel over: museum, datum en aantal werken. Ook “Datum onbekend” is in te klappen. E-901 t/m E-905 gelden ook voor de groepen in andere indelingen. | Must |
 | E-902 | De kop van een bezoek blijft tijdens het scrollen bovenaan staan. Halverwege inklappen brengt de PO bij die kop, met het volgende bezoek eronder. | Must |
 | E-903 | Eén knop bovenaan klapt alle bezoeken in of uit. | Must |
-| E-904 | De app onthoudt welke bezoeken zijn ingeklapt, alleen op het toestel. Een nieuw bezoek begint uitgeklapt. | Must |
+| E-904 | De app onthoudt welke bezoeken zijn ingeklapt, alleen op het toestel. Een nieuw bezoek begint uitgeklapt. Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Must |
 | E-905 | Zoeken en het filter alleen favorieten tonen alle resultaten, ook uit ingeklapte bezoeken. Een link naar een werk in een ingeklapt bezoek klapt dat bezoek uit. | Must |
+| E-951 | De PO kiest boven de galerij met één tik hoe de werken gegroepeerd zijn: bezoek, kunstenaar, museum of eeuw. De app onthoudt de keuze, alleen op het toestel. De eerste keer is dat bezoek. | Must |
+| E-952 | Bij kunstenaar staat een werk met meer makers onder elke maker. De kop toont de levensjaren die bekend zijn. De kunstenaar met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Binnen een kunstenaar staat het oudste werk eerst. | Must |
+| E-953 | Bij museum telt gezien in, niet de eigenaar. Het museum met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Een werk staat één keer onder een museum, ook na meer bezoeken, en onder elk museum waar de PO het zag. Binnen een museum staat het laatste bezoek eerst. | Must |
+| E-954 | Bij eeuw telt het jaartal van de datering. De oudste eeuw en het oudste werk staan eerst. Een eeuw loopt van bijvoorbeeld 1801 tot en met 1900, en dat staat in de kop. | Must |
+| E-955 | Werken zonder kunstenaar, museum of jaartal staan onderaan in een eigen groep, met “onbekend” in de naam. | Must |
+| E-956 | Groepen volgen de correcties van de PO. Inklappen, swipen en alleen favorieten werken in elke indeling. De app onthoudt per indeling wat is ingeklapt. Bij zoeken is er geen indeling te kiezen. | Must |
 
 ### Scenario’s
 
@@ -144,6 +150,15 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-905 (E-905) | Alle bezoeken ingeklapt | De PO zoekt of alleen favorieten toont | Staan alle resultaten er, en is daarna alles weer ingeklapt |
 | S-906 (E-905) | Een ingeklapt bezoek | De PO in de viewer swipet, of een link opent naar een werk uit dat bezoek | Slaat swipen dat bezoek over, en klapt de link het uit |
 | S-907 (E-904) | Een ingeklapt bezoek dat er een levering bij krijgt, en ingeklapte werken zonder datum | De nieuwe collectiedata verschijnt, of de PO de link met de bezoekdatum opent | Zijn de bezoeken met iets nieuws uitgeklapt |
+| S-951 (E-951) | De galerij per bezoek | De PO op Kunstenaar tikt en de app later opnieuw opent | Staan de werken beide keren per kunstenaar |
+| S-952 (E-952, E-955) | Zes werken van Van Gogh, één van een ander, en twee zonder kunstenaar | De PO op kunstenaar groepeert | Staat Van Gogh met zijn levensjaren bovenaan, het oudste werk eerst, en “Kunstenaar onbekend” onderaan |
+| S-953 (E-952) | Een werk met twee makers | De PO op kunstenaar groepeert | Staat het onder allebei |
+| S-954 (E-953) | Een werk dat de PO twee keer in hetzelfde museum zag, met een andere eigenaar | De PO op museum groepeert | Staat het één keer onder dat museum, en niet onder de eigenaar |
+| S-955 (E-954) | Werken uit 40 v.Chr., 1600, 1601 en 1888, en een zonder jaartal | De PO op eeuw groepeert | Staan ze onder de 1e eeuw v.Chr., de 16e, de 17e en de 19e eeuw, en onderaan “Jaar onbekend” |
+| S-956 (E-956) | Van Gogh ingeklapt bij kunstenaar | De PO naar museum en weer terug gaat | Is bij museum alles uitgeklapt en Van Gogh daarna nog ingeklapt |
+| S-957 (E-956) | De galerij per kunstenaar | De PO een werk opent, swipet en sluit | Komt het volgende werk uit die volgorde, en is de galerij terug op die plek |
+| S-958 (E-956) | De galerij per eeuw, met een favoriet | De PO alleen favorieten toont, en daarna zoekt | Staat de favoriet onder zijn eeuw, en is bij zoeken de keuze van de indeling weg |
+| S-959 (E-956) | De galerij per kunstenaar | De PO de kunstenaar van een werk corrigeert | Staat het werk onder de nieuwe naam |
 
 ## Werk bekijken
 
@@ -375,8 +390,7 @@ Bewust niet gebouwd:
 
 | Onderdeel | Waarom later |
 | --- | --- |
-| Groeperen op kunstenaar, museum of eeuw | Bij de MVP was er één kunstenaar en één museum. Die reden is vervallen: de collectie telt nu 35 kunstenaars, vier musea en meer eeuwen |
-| Kunstenaarspagina’s met portret | Zelfde reden, ook vervallen |
+| Kunstenaarspagina’s met portret | Bij de MVP was er één kunstenaar; die reden is vervallen |
 | Tijdlijn | Heeft pas zin met meer spreiding in jaren en bezoeken |
 | Deep zoom (IIIF) | Een afbeelding van 2400 pixels is een goed begin |
 | AVIF | Alleen kleinere bestanden, geen zichtbaar verschil |
