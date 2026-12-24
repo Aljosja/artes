@@ -68,6 +68,12 @@ const lijn = (x, y, X, Y, n = 8) => Array.from({ length: n + 1 }, (_, i) => [{ x
 export const veeg = { links: (p) => vinger(p, lijn(300, 330, 80, 335)), rechts: (p) => vinger(p, lijn(80, 330, 300, 335)), omlaag: (p) => vinger(p, lijn(200, 250, 205, 520)) };
 export const knijpUit = (p) => vinger(p, Array.from({ length: 9 }, (_, i) => [{ x: 180 - i * 10, y: 330, id: 1 }, { x: 210 + i * 10, y: 330, id: 2 }]));
 export const tik = async (p, x = 195, y = 330, na = 700) => { await p.touchscreen.tap(x, y); await p.waitForTimeout(na); };
+/** Twee tikken vlak na elkaar, met vaste tijdstippen zoals bij vinger. */
+export async function dubbeltik(p, x, y, na = 700) {
+  const cdp = (p.cdp ??= await p.context().newCDPSession(p)), t = Date.now() / 1000;
+  for (const [type, na0] of [['touchStart', 0], ['touchEnd', 0.03], ['touchStart', 0.12], ['touchEnd', 0.15]]) await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchStart' ? [{ x, y, id: 1 }] : [], timestamp: t + na0 });
+  await p.waitForTimeout(na);
+}
 export const tikTegel = async (p, n) => { await p.tap(`.tegel[data-n="${n}"]`); await p.waitForTimeout(400); };
 export const terug = async (p) => { await p.goBack(); await p.waitForTimeout(400); };
 /** Wat er nu te zien is. */

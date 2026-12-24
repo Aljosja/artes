@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectie, maakData, bouw, server, telefoon, sluitBrowser, veeg, tik, tikTegel, terug, beeld, swKlaar } from './hulp.mjs';
+import { collectie, maakData, bouw, server, telefoon, sluitBrowser, veeg, tik, dubbeltik, tikTegel, terug, beeld, swKlaar } from './hulp.mjs';
 
 /** Een los blok als GLB, 1 breed, 2 hoog en 0,5 diep. */
 function blok() {
@@ -51,9 +51,9 @@ test('S-943 tikken, draaien en terug naar de sokkel', async () => {
   const p = await telefoon(s.url); await kies(p, 0); await terug(p); await wacht(p); const a = await stand(p);
   await tik(p, 195, a.los.y + a.los.h / 2); await draait(p); assert.equal((await beeld(p)).scherm, 'vol'); assert.equal((await stand(p)).hoek, 0);
   await veeg.links(p); const b = await stand(p); assert.ok(Math.abs(b.hoek) > 20, JSON.stringify(b)); assert.equal(b.titel, a.titel);
-  await p.touchscreen.tap(195, 400); await p.touchscreen.tap(195, 400); await wacht(p, 200); assert.ok(Math.abs((await stand(p)).hoek) < 2);
-  await terug(p); await wacht(p); const c = await stand(p); assert.equal((await beeld(p)).scherm, 'ezel'); assert.equal(c.draait, false); assert.ok(Math.abs(c.los.o - a.los.o) < 1);
-  await terug(p); await wacht(p); assert.equal((await beeld(p)).scherm, 'galerij'); await p.klaar();
+  await dubbeltik(p, 195, 400); assert.ok(Math.abs((await stand(p)).hoek) < 2);
+  await terug(p); await p.waitForSelector('#viewer.open:not(.vol)'); await wacht(p); const c = await stand(p); assert.equal((await beeld(p)).scherm, 'ezel'); assert.equal(c.draait, false); assert.ok(Math.abs(c.los.o - a.los.o) < 1);
+  await terug(p); await p.waitForSelector('#viewer:not(.open)', { state: 'attached' }); await p.klaar();
 });
 test('S-944 het model staat niet in de back-up en info zegt dat', async () => {
   const p = await telefoon(s.url), voor = s.verzoeken.length; await kies(p, 0); assert.match(await p.textContent('#info'), /alleen op dit toestel en niet in de back-up/); await terug(p); await terug(p); await wacht(p);
