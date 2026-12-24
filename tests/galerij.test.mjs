@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { groepen, groepeer } from '../app/js/groepen.js';
+import { jaren } from '../app/js/tijdlijn.js';
 import { maakLink, leesLink } from '../app/js/bezoeklink.js';
 import { geldigeDatum, datumTekst } from '../app/js/bezoeken.js';
 
@@ -40,4 +41,8 @@ test('S-954 op museum: gezien in telt, elk werk één keer, laatste bezoek eerst
 test('S-955 op eeuw: oudste eerst, de eeuwgrens klopt', () => {
   assert.deepEqual(namen('eeuw'), [['1e eeuw v.Chr.', '3'], ['16e eeuw', '4'], ['17e eeuw', '2'], ['19e eeuw', '16'], ['Jaar onbekend', '5']]);
   assert.deepEqual(groepeer(G, {}, 'eeuw').map((g) => g.sub), ['100–1 v.Chr.', '1501–1600', '1601–1700', '1801–1900', '']);
+});
+test('S-962 S-966 de jaren op de tijdlijn', () => {
+  const w = (tekst, jaar) => ({ datering: { tekst, jaar } }), kort = (l) => jaren(l).map((j) => [j.naam, j.werken.length, j.gat]);
+  assert.deepEqual(kort([w('40 v.Chr.', -40), w('2e eeuw', 101), w('1888-1890', 1888), w('mei 1888', 1888), w('1897', 1897), w('1907', 1907), {}, { datering: {} }]), [['40 v.Chr.', 1, undefined], ['2e eeuw', 1, 141], ['1888', 2, 1787], ['1897', 1, undefined], ['1907', 1, 10], ['', 2, undefined]]);
 });

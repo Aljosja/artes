@@ -1,9 +1,13 @@
 # Voortgang: Tijdlijn
 
 ## Stand
-Afstemmen, nog niets gebouwd. Wacht op B-097 en B-098; daarna volgt de delta-SRS.
+Gebouwd, wacht op akkoord van de PO. Geen open vragen. Na de merge: overdragen naar `docs/domein/srs.md`.
 
-- Prototype met beide varianten: https://claude.ai/artifact/SeA27GHYQ6UhsMrSDZr6E2. De prototypecode wordt niet gebruikt voor de app.
-- Bouwen na akkoord op Groeperen ([PR 22](https://github.com/Aljosja/artes/pull/22)), want de tijdlijn raakt dezelfde bestanden.
+## PR's
+- Branch: `claude/tijdlijn`. Review: `review-01.md`.
+- Eisen: E-961 t/m E-965. Scenario's: S-961 t/m S-968, allemaal met test.
+- Prototype: https://claude.ai/artifact/SeA27GHYQ6UhsMrSDZr6E2. De prototypecode is niet gebruikt voor de app.
+- Los te releasen: ja.
+- De tijdslimiet per e2e-testbestand is nu 120 in plaats van 60 seconden. Het bestand van het 3D-model duurde op GitHub al 52 seconden en ging er een keer overheen.
 
-Miste: niets.
+Miste: een echte telefoon om de schuif met de duim op te testen.
