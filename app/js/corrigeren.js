@@ -7,7 +7,7 @@ import { lees, wijzig } from './opslag.js';
 const MISLUKT = 'Opslaan is niet gelukt op dit toestel';
 
 /** true, false, of null als de PO het venster sluit zonder te kiezen. */
-function vraag(kop, tekst, ja, nee) {
+export function vraag(kop, tekst, ja, nee) {
   const d = $('dialoog');
   return new Promise((klaar) => {
     let antwoord = null;

@@ -32,18 +32,19 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Bevestigd | Zeker is welk werk het is: titel, kunstenaar en beeld kloppen met een betrouwbare bron, of een correctie van de PO nam de twijfel weg. Een klein verschil in bijvoorbeeld de datering mag. | Alle gegevens zijn gecontroleerd |
 | Nakijken | Er is twijfel over het werk of een van de gegevens; de PO moet kijken. | Fout |
 | Rapport | Het overzicht na een levering: wat is bevestigd, wat is nakijken, en waarom. | Collectiedata |
-| Persoonlijke gegevens | Favorieten, notities en bezoekdatums. Staan alleen op het toestel van de PO. | Collectiedata |
+| Persoonlijke gegevens | Favorieten, notities, bezoekdatums en 3D-modellen. Staan alleen op het toestel van de PO. | Collectiedata |
 | Favoriet | Een werk dat de PO een hartje gaf. | |
 | Notitie | Vrije tekst van de PO bij een werk. | Vraag aan Claude |
 | Correctie | Een gegeven dat de PO in de chat verbetert. Claude legt het vast in de collectiedata, en latere leveringen veranderen het niet. Zelf corrigeren in de app kan niet. | Notitie |
-| Back-up | Een JSON-bestand met de persoonlijke gegevens. | Collectiedata |
+| Back-up | Een JSON-bestand met de persoonlijke gegevens, zonder de 3D-modellen. | Collectiedata |
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
 | Viewer | Het scherm waarin de PO één werk bekijkt: op de ezel of op volledig scherm. | Info |
 | Beeld | Een ruimtelijk werk, zoals een standbeeld, buste of reliëf. | Afbeelding |
 | Buste | Een beeld van alleen hoofd en borst. | Beeld van een heel figuur |
+| 3D-model | Een GLB-bestand van een beeld dat de PO zelf bij info kiest. Staat alleen op het toestel van de PO, niet in de back-up. | Uitsnede; vrije afbeelding |
 | Uitsnede | De afbeelding van een beeld zonder achtergrond. | Eigen opname (die is bijgesneden, met achtergrond) |
-| Sokkel | De eerste weergave in de viewer voor een beeld met uitsnede. | Ezel; wand |
-| Wand | De eerste weergave in de viewer voor een beeld zonder uitsnede: de afbeelding hangt ingelijst in de zaal. | Ezel; sokkel |
+| Sokkel | De eerste weergave in de viewer voor een beeld met uitsnede of 3D-model. | Ezel; wand |
+| Wand | De eerste weergave in de viewer voor een beeld zonder uitsnede en zonder 3D-model: de afbeelding hangt ingelijst in de zaal. | Ezel; sokkel |
 | Ezel | De eerste weergave in de viewer voor een schilderij of ander plat werk: het werk op een geschilderde schildersezel in een zaal, met knoppen. | Volledig scherm |
 | Volledig scherm | De weergave in de viewer met alleen het werk, zonder ezel, zaal en knoppen. | Viewer |
 | Info | De gegevens over een werk, te openen vanuit de viewer. | Bordje |

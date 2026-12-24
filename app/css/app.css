@@ -107,6 +107,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .acties{display:flex;gap:8px;margin-top:10px}
 .knop{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--lijn);background:var(--kaart);white-space:nowrap}
 .vol-knop{background:var(--knop);color:var(--op-knop);border-color:var(--knop);flex:1}
+.foto.model{background:none;box-shadow:none}
+/* 3D-model op volledig scherm; vangt daar de gebaren op */
+#driedee{position:absolute;inset:0;z-index:1;background:var(--grond);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#driedee.klaar{opacity:1;visibility:visible}
+#driedee canvas{display:block;width:100%;height:100%;touch-action:none}
 /* info */
 #dek{position:fixed;inset:0;z-index:20;background:#0008;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
 #dek.open{opacity:1;visibility:visible}
@@ -123,6 +128,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 dl{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:4px 12px;margin:18px 0 0;font-size:15px}
 dt{color:var(--zacht);padding:3px 0}dd{margin:0;padding:3px 0;overflow-wrap:anywhere}
 dd a{color:var(--knop);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;margin:-11px 18px -11px 0}
+.model-deel{margin-top:22px;font-size:15px}.model-deel h3{font-size:17px;font-weight:600;margin:0}.model-deel p{color:var(--zacht);margin:2px 0 0}
 .bron{font-size:14px;color:var(--zacht);margin:20px 0 0}
 .bron a{color:var(--knop);text-underline-offset:3px;padding:13px 0}
 /* corrigeren */
