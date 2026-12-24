@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groepen } from '../app/js/groepen.js';
+import { groepen, groepeer } from '../app/js/groepen.js';
 import { maakLink, leesLink } from '../app/js/bezoeklink.js';
 import { geldigeDatum, datumTekst } from '../app/js/bezoeken.js';
 
@@ -23,4 +23,21 @@ test('datums', () => {
   for (const d of ['2001', '2001-02', '2000-02-29']) assert.ok(geldigeDatum(d), d);
   for (const d of ['2001-02-29', '2001-13', '01-02-2001', '', undefined]) assert.ok(!geldigeDatum(d), String(d));
   assert.equal(datumTekst('2001-02-03'), '3 februari 2001'); assert.equal(datumTekst('2001-05'), 'mei 2001');
+});
+
+const G = { bezoeken: { a: { geziensIn: 'M' }, b: { geziensIn: 'M' }, c: { geziensIn: 'N' }, d: {} }, werken: [
+  { id: '1', bezoeken: ['a', 'b'], eigenaar: 'E', kunstenaar: { naam: 'Piet', geboren: 1850, overleden: 1900 }, datering: { jaar: 1888 } },
+  { id: '2', bezoeken: ['c', 'a'], kunstenaar: { naam: 'Piet' }, medekunstenaars: [{ naam: 'Anna', geboren: 1840 }], datering: { jaar: 1601 } },
+  { id: '3', bezoeken: ['d'], datering: { jaar: -40 } }, { id: '4', bezoeken: ['c'], kunstenaar: { naam: 'Zed' }, datering: { jaar: 1600 } }, { id: '5', bezoeken: ['b'], kunstenaar: { naam: 'Zed' } }, { id: '6', bezoeken: ['b'], kunstenaar: { naam: 'Zed' }, datering: { jaar: 1900 } }] };
+const namen = (op, datums = {}) => groepeer(G, datums, op).map((g) => [g.naam, g.werken.map((w) => w.id).join('')]);
+test('S-952 S-953 op kunstenaar: meeste werken eerst, oudste werk eerst, elke maker, onbekend onderaan', () => {
+  assert.deepEqual(namen('kunstenaar'), [['Zed', '465'], ['Piet', '21'], ['Anna', '2'], ['Kunstenaar onbekend', '3']]);
+  assert.deepEqual(groepeer(G, {}, 'kunstenaar').map((g) => g.sub), ['', '1850–1900', 'geboren in 1840', '']);
+});
+test('S-954 op museum: gezien in telt, elk werk één keer, laatste bezoek eerst', () => {
+  assert.deepEqual(namen('museum', { a: '2001', b: '2003', c: '2002' }), [['M', '1562'], ['N', '24'], ['Museum onbekend', '3']]);
+});
+test('S-955 op eeuw: oudste eerst, de eeuwgrens klopt', () => {
+  assert.deepEqual(namen('eeuw'), [['1e eeuw v.Chr.', '3'], ['16e eeuw', '4'], ['17e eeuw', '2'], ['19e eeuw', '16'], ['Jaar onbekend', '5']]);
+  assert.deepEqual(groepeer(G, {}, 'eeuw').map((g) => g.sub), ['100–1 v.Chr.', '1501–1600', '1601–1700', '1801–1900', '']);
 });

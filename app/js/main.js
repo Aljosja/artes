@@ -1,5 +1,5 @@
 import { $, el, meld } from './dom.js';
-import { teken, herschik, bijKolommen, wissel, wisselAlles, maakZichtbaar } from './galerij.js';
+import { teken, herschik, bijKolommen, maakIndelingen, wissel, wisselAlles, maakZichtbaar } from './galerij.js';
 import { lees, wijzig, bijWijziging } from './opslag.js';
 import { leesLink } from './bezoeklink.js';
 import { maakViewer } from './viewer.js';
@@ -32,7 +32,8 @@ try {
   const filter = $('filter'), veld = $('zoek');
   veld.value = sessionStorage.getItem('mijn-museum-zoek') ?? '';
   let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
-  const ververs = () => { collectie = eigen(); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
+  const indeling = maakIndelingen(() => ververs());
+  const ververs = () => { collectie = eigen(); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value, indeling: indeling() }); $('wis').hidden = !veld.value; };
   // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
   const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
   const zetZoek = (tekst) => { if (veld.value !== tekst) veld.value = tekst; sessionStorage.setItem('mijn-museum-zoek', tekst); ververs(); };

@@ -1,14 +1,25 @@
 import { $, el } from './dom.js';
-import { groepen } from './groepen.js';
+import { groepeer, INDELINGEN } from './groepen.js';
 import { aantalKolommen, leesStand } from './raster.js';
 import { korteDatering, makersTekst } from './tekst.js';
 import { zoek } from './zoeken.js';
-import { datumTekst, bezoekenVan } from './bezoeken.js';
+import { bezoekenVan } from './bezoeken.js';
 import { isIngeklapt, onthoud, klap } from './inklappen.js';
 
 const verhouding = (w) => (w.afbeelding ? w.afbeelding.breedte / w.afbeelding.hoogte : 1);
 const kolomTal = () => aantalKolommen(innerWidth, leesStand());
-const dagnaam = (d) => (d.length === 10 ? new Date(d + 'T12:00').toLocaleDateString('nl', { weekday: 'long' }) + ' ' : '');
+
+const SLEUTEL = 'mijn-museum-indeling';
+/** De gekozen indeling staat alleen op dit toestel. */
+const leesIndeling = () => { try { const i = localStorage.getItem(SLEUTEL); return INDELINGEN.some(([n]) => n === i) ? i : 'bezoek'; } catch { return 'bezoek'; } };
+const bewaarIndeling = (i) => { try { localStorage.setItem(SLEUTEL, i); } catch { /* dan alleen nu */ } };
+export function maakIndelingen(bijKiezen) {
+  let nu = leesIndeling();
+  const knoppen = INDELINGEN.map(([id, naam]) => { const k = el('button', { type: 'button' }, naam); k.onclick = () => { if (nu === id) return; nu = id; bewaarIndeling(id); toon(); bijKiezen(); }; return [id, k]; });
+  const toon = () => knoppen.forEach(([id, k]) => k.setAttribute('aria-pressed', id === nu));
+  $('groeperen').append(...knoppen.map(([, k]) => k)); toon();
+  return () => nu;
+}
 
 export function geenBeeld(werk) {
   return el('span', { className: 'geen-beeld' }, werk.titel ?? 'Onbekend werk', werk.kunstenaar && el('i', {}, makersTekst(werk)));
@@ -57,7 +68,7 @@ function nummer() {
   knop.hidden = secties().length < 2; knop.classList.toggle('uit', !open); knop.setAttribute('aria-label', open ? 'Alles inklappen' : 'Alles uitklappen');
   return lijst;
 }
-/** Klapt één bezoek in of uit en geeft de nieuwe lijst. */
+/** Klapt één groep in of uit en geeft de nieuwe lijst. */
 export function wissel(sectie, dicht = !sectie.classList.contains('dicht')) { onthoud([sectie.groep], dicht); klap(sectie, dicht); return nummer(); }
 export function wisselAlles() {
   const alle = secties(), dicht = alle.some((s) => !s.classList.contains('dicht'));
@@ -65,7 +76,7 @@ export function wisselAlles() {
   for (const s of alle) if (s.classList.contains('dicht') !== dicht) klap(s, dicht, s.getBoundingClientRect().top < innerHeight);
   return nummer();
 }
-/** Klapt het bezoek uit waarin een werk verborgen zit. */
+/** Klapt de groep uit waarin een werk verborgen zit. */
 export function maakZichtbaar(id) {
   const s = secties().find((x) => x.groep.werken.some((w) => w.id === id));
   if (s?.classList.contains('dicht')) { onthoud([s.groep], false); klap(s, false, false); }
@@ -73,10 +84,10 @@ export function maakZichtbaar(id) {
 }
 
 function sectie(b, van, favorieten, inTeKlappen) {
-  const naam = b.datum ? b.geziensIn ?? 'Museum onbekend' : 'Datum onbekend', pijl = () => { const v = $('alles').querySelector('svg').cloneNode(true); v.lastElementChild.remove(); v.firstElementChild.setAttribute('d', 'M6 9.5l6 6 6-6'); return v; };
+  const pijl = () => { const v = $('alles').querySelector('svg').cloneNode(true); v.lastElementChild.remove(); v.firstElementChild.setAttribute('d', 'M6 9.5l6 6 6-6'); return v; };
   const s = el('section', { className: 'bezoek' },
-    el('div', { className: 'bezoek-kop' }, el('div', {}, el('h2', {}, inTeKlappen ? el('button', { type: 'button' }, naam) : naam),
-      el('p', {}, b.datum ? dagnaam(b.datum) + datumTekst(b.datum) : 'Van deze werken is niet bekend wanneer je ze zag')),
+    el('div', { className: 'bezoek-kop' }, el('div', {}, el('h2', {}, inTeKlappen ? el('button', { type: 'button' }, b.naam) : b.naam),
+      el('p', {}, b.sub)),
     el('span', { className: 'aantal' }, `${b.werken.length} ${b.werken.length === 1 ? 'werk' : 'werken'}`), inTeKlappen && pijl()),
     el('div', { className: 'inhoud' }, hang(b.werken, van, favorieten)));
   if (inTeKlappen) { s.groep = b; klap(s, isIngeklapt(b), false); }
@@ -84,9 +95,10 @@ function sectie(b, van, favorieten, inTeKlappen) {
 }
 
 /** Tekent de galerij en geeft de werken terug in de volgorde waarin ze hangen. */
-export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdracht = '' } = {}) {
+export function teken(collectie, persoonlijk, { alleenFavorieten = false, opdracht = '', indeling = 'bezoek' } = {}) {
   const { favorieten, datums } = persoonlijk;
-  const g = groepen(alleenFavorieten ? { ...collectie, werken: collectie.werken.filter((w) => favorieten.includes(w.id)) } : collectie, datums);
+  const g = groepeer(alleenFavorieten ? { ...collectie, werken: collectie.werken.filter((w) => favorieten.includes(w.id)) } : collectie, datums, indeling);
+  $('groeperen').hidden = !!opdracht.trim() || !g.length;
   if (opdracht.trim()) {
     // Eén keer per werk, het beste resultaat eerst; anders in de volgorde van de galerij.
     const werken = zoek([...new Set(g.flatMap((b) => b.werken))], opdracht, { notities: persoonlijk.notities, geziensIn: (w) => bezoekenVan(w, collectie, datums).map((b) => b.geziensIn) });

@@ -25,6 +25,10 @@ h1{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0
 #alles path+path,#alles.uit path{display:none}#alles.uit path+path{display:inline}
 .kop :is(.hart,#alles){flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--lijn)}
 .kop .hart[aria-pressed=true]{border-color:currentColor}
+#groeperen{display:flex;gap:2px;margin:8px 0 0 -10px;max-width:620px}
+#groeperen button{position:relative;padding:0 10px;color:var(--zacht);font-size:16px}
+#groeperen [aria-pressed=true]{color:var(--inkt);font-weight:600}
+#groeperen [aria-pressed=true]::after{content:"";position:absolute;inset:auto 10px 6px;height:2px;border-radius:1px;background:var(--knop)}
 #installeren{display:flex;align-items:center;gap:8px;margin:16px 16px 0;padding:8px 4px 8px 14px;border:1px solid var(--lijn);border-radius:12px;font-size:15px;line-height:1.35}
 #installeren p{flex:1;margin:0}#installeren .knop{flex:none}
 footer{margin:20px 16px 0;padding-top:20px;border-top:1px solid var(--lijn);max-width:620px;font-size:15px}
@@ -42,7 +46,7 @@ footer h2{font-size:17px;font-weight:600;margin:0}footer p{color:var(--zacht);ma
 .dicht+.bezoek .bezoek-kop{border-top:1px solid var(--lijn)}
 .bezoek h2{font-size:19px;font-weight:600;line-height:1.25;margin:0}
 .gevonden{color:var(--zacht);margin-bottom:14px!important}
-.bezoek-kop p{color:var(--zacht);margin:2px 0 0;font-size:15px}.gevonden{padding-top:18px}
+.bezoek-kop p:empty{display:none}.bezoek-kop p{color:var(--zacht);margin:2px 0 0;font-size:15px}.gevonden{padding-top:18px}
 .kolommen{display:flex;gap:18px;align-items:flex-start}
 .kolommen>div{flex:1;display:grid;gap:24px}
 .tegel{scroll-margin-top:84px;display:block;position:relative;width:100%;text-align:left;transform-origin:0 0}

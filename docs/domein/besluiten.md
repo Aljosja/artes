@@ -67,9 +67,8 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-089 | Het 3D-model staat op de sokkel; draaien en zoomen kan op volledig scherm. | Draaien op de sokkel botst met swipen. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-090 | De PO kiest het 3D-model bij info van het beeld. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-091 | Het 3D-model gaat niet mee in de back-up; de PO bewaart het bestand zelf. | De back-up zou anders tientallen MB worden. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
+| B-092 | De galerij toont bij een beeld met 3D-model een plaatje van het model. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
-
-Nog open: B-092, wat de galerij toont bij een beeld met 3D-model; zie [3D-model](../features/2026-12-3d-model/besluiten.md). Nu gebouwd: een plaatje van het model.
 
 Let op: B-043 is twee keer gebruikt. In de [MVP](../features/2026-12-mvp/besluiten.md) betekent B-043 dat Claude een levering met alleen bevestigde werken zelf online mag zetten. Dat geldt nog steeds.

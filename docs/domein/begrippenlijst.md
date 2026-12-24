@@ -38,6 +38,7 @@ Leidend voor alle woorden in SRS, code en UI. Per begrip: naam, betekenis, en wa
 | Correctie | Een gegeven dat de PO verbetert, aanvult of leegmaakt. In de chat legt Claude het vast in de collectiedata; in de app blijft het op het toestel. Latere leveringen veranderen het niet. | Notitie |
 | Back-up | Een JSON-bestand met de persoonlijke gegevens, zonder de 3D-modellen. | Collectiedata |
 | Galerij | Het raster met thumbnails van alle werken. | Viewer |
+| Groep | Werken die in de galerij bij elkaar staan onder één kop: een bezoek, kunstenaar, museum (gezien in) of eeuw. | Fotogroep |
 | Viewer | Het scherm waarin de PO één werk bekijkt: op de ezel of op volledig scherm. | Info |
 | Beeld | Een ruimtelijk werk, zoals een standbeeld, buste of reliëf. | Afbeelding |
 | Buste | Een beeld van alleen hoofd en borst. | Beeld van een heel figuur |

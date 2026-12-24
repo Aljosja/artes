@@ -5,6 +5,8 @@ export const zelfde = (a, b) => woorden(a).join(' ') === woorden(b).join(' ');
 
 /** Een jaar als tekst; negatief is vóór onze jaartelling. */
 export const jaarTekst = (j) => (j < 0 ? `${-j} v.Chr.` : j < 1000 ? `${j} n.Chr.` : String(j));
+/** De levensjaren die bekend zijn, zoals “1853–1890”. */
+export const levensjaren = ({ geboren: g, overleden: o }) => (g && o ? `${jaarTekst(g)}–${jaarTekst(o)}` : g ? `geboren in ${jaarTekst(g)}` : o ? `overleden in ${jaarTekst(o)}` : '');
 /** De korte datering: het jaartal, of bij heel oud werk de tekst, want daar is een los jaartal schijnprecisie. */
 export const korteDatering = (d) => (d?.jaar >= 1000 ? String(d.jaar) : d?.jaar ? d.tekst || jaarTekst(d.jaar) : null);
 
