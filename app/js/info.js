@@ -4,6 +4,7 @@ import { bezoekenVan, datumTekst } from './bezoeken.js';
 import { lees as persoonlijk, wijzig } from './opslag.js';
 import { jaarTekst, makers } from './tekst.js';
 import { vraagOver, claudeLink } from './vraag.js';
+import { vraag as vraagZeker } from './corrigeren.js';
 
 const link = (href, tekst) => el('a', { href, target: '_blank', rel: 'noopener' }, tekst);
 const licentieNaam = (l) => (/^(public domain|pdm?)/i.test(l) ? 'publiek domein' : l);
@@ -11,12 +12,13 @@ const licentieNaam = (l) => (/^(public domain|pdm?)/i.test(l) ? 'publiek domein'
 function bron(w) {
   const a = w.afbeelding;
   if (!a) return el('p', { className: 'bron' }, 'Van dit werk is er geen vrije afbeelding.');
+  if (a.soort === 'model') return el('p', { className: 'bron' }, 'Afbeelding: gemaakt van je eigen 3D-model.');
   const los = a.uitsnede ? ' Op de sokkel is de achtergrond weggehaald.' : '';
   if (a.soort === 'eigen') return el('p', { className: 'bron' }, `Afbeelding: eigen opname.${los}`);
   return el('p', { className: 'bron' }, `Afbeelding: ${a.maker}, `, a.licentieUrl ? link(a.licentieUrl, licentieNaam(a.licentie)) : licentieNaam(a.licentie), ', via ', link(a.link, a.bron), `.${los}`);
 }
 
-export function maakInfo({ huidig, bijCorrigeren }) {
+export function maakInfo({ huidig, bijCorrigeren, model }) {
   const paneel = $('info'), inhoud = $('info-inhoud'), greep = $('greep');
 
   function vul(w) {
@@ -33,7 +35,25 @@ export function maakInfo({ huidig, bijCorrigeren }) {
       el('label', { className: 'notitie' }, 'Notitie', el('textarea', { id: 'notitie', value: persoonlijk().notities[w.id] ?? '', oninput: (e) => bewaarNotitie(w.id, e.target.value) })),
       el('dl', {}, rijen.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, ...[v].flat())])),
       el('div', { className: 'acties' }, el('button', { className: 'knop', id: 'corrigeer', type: 'button', onclick: bijCorrigeren }, 'Corrigeren')),
+      w.soort === 'beeld' && modelDeel(w),
       bron(w)].filter(Boolean));
+  }
+
+  /** 3D-model kiezen, vervangen of verwijderen; alleen bij een beeld. */
+  function modelDeel(w) {
+    const bestand = el('input', { type: 'file', id: 'model-bestand', accept: '.glb,model/gltf-binary,application/octet-stream', 'aria-label': '3D-model kiezen', hidden: true });
+    const kies = el('button', { className: 'knop', id: 'model-kies', type: 'button', onclick: () => bestand.click() }, w.model ? 'Vervangen' : '3D-model kiezen');
+    bestand.onchange = async () => {
+      const [f] = bestand.files; if (!f) return;
+      kies.disabled = true; kies.textContent = 'Bezig…';
+      const fout = await model.bewaar(w, f);
+      meld(fout ?? '3D-model opgeslagen op dit toestel');
+      if (fout && kies.isConnected) { bestand.value = ''; kies.disabled = false; kies.textContent = w.model ? 'Vervangen' : '3D-model kiezen'; }
+    };
+    const weg = async () => { if (await vraagZeker('3D-model verwijderen?', 'Het verdwijnt van dit toestel. Terugzetten kan alleen met het bestand.', 'Verwijderen', 'Annuleren')) meld((await model.verwijder(w)) ?? '3D-model verwijderd'); };
+    return el('section', { className: 'model-deel' }, el('h3', {}, '3D-model'),
+      el('p', {}, w.model ? 'Tik op het beeld om het te draaien. Het model staat alleen op dit toestel en niet in de back-up. Bewaar het bestand dus zelf.' : 'Heb je een 3D-model (GLB)? Dan zie je dit beeld draaibaar. Het blijft alleen op dit toestel en komt niet in de back-up.'),
+      el('div', { className: 'acties' }, kies, w.model && el('button', { className: 'knop', id: 'model-weg', type: 'button', onclick: weg }, 'Verwijderen')), bestand);
   }
 
   // Elke letter wordt meteen bewaard.

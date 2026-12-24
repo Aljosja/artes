@@ -8,6 +8,7 @@ import { RUST, MAX, zoomOp, binnen, rek } from './zoom.js';
 import { maakVeer } from './veer.js';
 import { vraagOver, claudeLink } from './vraag.js';
 import { makersTekst } from './tekst.js';
+import { bestandVan } from './modellen.js';
 
 const TUSSEN = 20, DUBBELTIK = 260;
 const donker = matchMedia('(prefers-color-scheme: dark)');
@@ -69,7 +70,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     d.n = n;
     if (!w) return Object.assign(d, { leeg: true });
     d.werk = w;
-    d.foto = el('div', { className: 'foto', style: { backgroundColor: w.afbeelding?.kleur ?? '' } }, w.afbeelding ? el('img', { src: w.afbeelding.thumb, alt: w.titel ?? 'Onbekend werk', draggable: false }) : geenBeeld(w));
+    d.foto = el('div', { className: w.model ? 'foto model' : 'foto', style: { backgroundColor: w.afbeelding?.kleur ?? '' } }, w.afbeelding ? el('img', { src: w.afbeelding.thumb, alt: w.titel ?? 'Onbekend werk', draggable: false }) : geenBeeld(w));
     d.doek = el('div', { className: 'doek' }, d.foto);
     d.append(d.doek); plaats(d);
     if (opstelling(w) === 'sokkel') uitgeknipt(d);
@@ -93,9 +94,10 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     Object.assign(d.doek.style, { left: d.kader.x + 'px', top: d.kader.y + 'px', width: d.kader.b + 'px', height: d.kader.h + 'px', transform: '' });
   }
   const metEzel = (d) => { if (!d.leeg && !d.querySelector('.ezel')) d.prepend(ezel(d.werk)); };
+  const w3d = (d) => !!d.werk?.model; // heeft maar één plaatje
   function laag(d, formaat) {
     const a = d.werk?.afbeelding;
-    if (!a || d.foto.querySelector(`[data-f=${formaat}]`)) return Promise.resolve();
+    if (!a || w3d(d) || d.foto.querySelector(`[data-f=${formaat}]`)) return Promise.resolve();
     const i = el('img', { alt: '', draggable: false }); i.dataset.f = formaat; i.src = a[formaat];
     return i.decode().then(() => { d.foto.append(i); requestAnimationFrame(() => i.classList.add('zichtbaar')); });
   }
@@ -127,7 +129,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   function bouw() {
     zaal(); toonPlek(); weg = [];
     dias = [nu - 1, nu, nu + 1].map(maakDia); metEzel(dias[1]);
-    baan.replaceChildren(...dias); baanVeer.zet({ x: 0 }); zetWerk(RUST); bijschrift(); laadHuidige();
+    baan.replaceChildren(...dias); baanVeer.zet({ x: 0 }); zetWerk(RUST); bijschrift(); laadHuidige(); volg3d();
   }
   function bijschrift() {
     const w = werk(), vraag = vraagOver(w);
@@ -151,7 +153,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     const i = weg.findIndex((d) => d.n === n + r), nieuw = i < 0 ? maakDia(n + r) : weg.splice(i, 1)[0];
     if (r > 0) { weg.push(dias.shift()); dias.push(nieuw); } else { weg.push(dias.pop()); dias.unshift(nieuw); }
     baan.append(weg.at(-1)); baan.insertBefore(nieuw, r > 0 ? dias[1].nextSibling : dias[1]);
-    metEzel(dias[1]); baanVeer.zet({ x: bx + r * stapB() }); naarBaan(o); bijschrift(); laadHuidige();
+    metEzel(dias[1]); baanVeer.zet({ x: bx + r * stapB() }); naarBaan(o); bijschrift(); laadHuidige(); volg3d();
     history.replaceState(stand(), '', adres());
   }
 
@@ -167,9 +169,27 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     viewer.classList.toggle('vol', aan); dias.forEach(plaats);
     // Het werk blijft eerst staan waar het stond en beweegt dan naar zijn nieuwe plek.
     vanaf(oud, d.kader);
-    naarWerk(aan && viaZoom ? binnen(z, d.kader, scherm()) : RUST, { snelheid: snel }); snel = null;
+    naarWerk(aan && viaZoom ? binnen(z, d.kader, scherm()) : RUST, { snelheid: snel }); snel = null; volg3d();
   }
-  function naarVol(zoom = false) { if (!vol() && werk().afbeelding) { viaZoom = zoom; wisselVol(true); history.pushState(stand(), '', adres()); } }
+  /* het draaibare model, alleen op volledig scherm */
+  let stop3d = null;
+  function volg3d() {
+    stop3d?.(); stop3d = null;
+    const w = werk(), d = dias[1], houder = $('driedee');
+    if (!open || !vol() || !w.model) return;
+    let weg3d = false, toneel;
+    stop3d = () => { weg3d = true; houder.classList.remove('klaar'); toneel?.stop(); };
+    totRust().then(async () => {
+      if (weg3d) return;
+      const { toon3d } = await import('./driedee.js');
+      const t = weg3d ? null : await toon3d(houder, await bestandVan(w.id), w.afbeelding.uitsnijding, d.kader, () => weg3d);
+      if (weg3d) return t?.stop();
+      toneel = t; houder.classList.add('klaar');
+    }).catch(() => { if (!weg3d) meld('Het 3D-model tonen lukt niet op dit toestel'); });
+  }
+  for (const s of ['pointerdown', 'wheel']) $('driedee').addEventListener(s, (e) => e.stopPropagation());
+
+  function naarVol(zoom = false) { if (werk().model) zoom = false; if (!vol() && werk().afbeelding) { viaZoom = zoom; wisselVol(true); history.pushState(stand(), '', adres()); } }
 
   /** Wie door te zoomen op volledig scherm kwam, gaat na helemaal uitzoomen terug naar de ezel. */
   function uitgezoomd() {
@@ -263,12 +283,13 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   function dubbeltik(p) {
     if (doel.s > 1.02) { if (!uitgezoomd()) naarWerk(RUST); return; }
     const k = dias[1].kader, u = (p.x - k.x) / k.b, v = (p.y - k.y) / k.h; // zelfde plek op het werk
-    naarVol(true); const n = dias[1].kader, q = { x: n.x + u * n.b, y: n.y + v * n.h };
+    naarVol(true); if (werk().model) return;
+    const n = dias[1].kader, q = { x: n.x + u * n.b, y: n.y + v * n.h };
     naarWerk(binnen(zoomOp(RUST, n, q, 2.6), n, scherm()));
   }
   viewer.addEventListener('wheel', (e) => {
     e.preventDefault(); if (!werk().afbeelding) return;
-    if (e.deltaY < 0) naarVol(true); if (!vol()) return;
+    if (e.deltaY < 0) naarVol(true); if (!vol() || werk().model) return;
     zetWerk(binnen(zoomOp(z, dias[1].kader, punt(e), Math.min(MAX, Math.max(1, z.s * Math.exp(-e.deltaY / 400)))), dias[1].kader, scherm()));
     if (e.deltaY > 0 && z.s <= 1.02) uitgezoomd();
   }, { passive: false });
@@ -303,7 +324,7 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
   }
   function verberg() {
     if (!open) return;
-    open = false; clearTimeout(tikKlok); clearTimeout(uitgesteld); if (corrigeren.isOpen()) corrigeren.dicht(); info.dicht(); vingers.clear(); g = tik = null;
+    open = false; volg3d(); clearTimeout(tikKlok); clearTimeout(uitgesteld); if (corrigeren.isOpen()) corrigeren.dicht(); info.dicht(); vingers.clear(); g = tik = null;
     viewer.classList.remove('open', 'sleept'); viewer.classList.add('sluit'); viewer.inert = true; document.documentElement.classList.remove('vast'); $('galerij').inert = false;
     const { doek, kader } = dias[1], k = bijSluiten(werk(), nu), snelheid = snel; snel = null; plek = null;
     let klok;
@@ -325,7 +346,8 @@ export function maakViewer({ info, corrigeren, zoekPlek, bijSluiten }) {
     ververs(werken) {
       lijst = lijst.map((w) => werken.find((x) => x.id === w.id) ?? w);
       if (!open) return;
-      bijschrift(); info.vul(werk()); zaalSleutel = ''; // de rest tekent opnieuw als info sluit
+      bijschrift(); info.vul(werk()); zaalSleutel = '';
+      if (!info.isOpen()) bouw(); // anders tekent de rest opnieuw als info sluit
     },
     /** Schildert alvast de zaal en de eerste ezels, telkens als het toestel niets te doen heeft. */
     voorbereiden(werken) {

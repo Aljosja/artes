@@ -5,7 +5,7 @@
 <title>Mijn Museum</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="De kunstwerken die ik in musea heb gezien">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
@@ -26,6 +26,7 @@
 <div id="wand"></div>
 <div id="zaal" aria-hidden="true"></div>
 <div id="baan"></div>
+<div id="driedee"></div>
 <div class="boven"><button id="dicht" type="button" aria-label="Terug naar de galerij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hart" class="hart" type="button" aria-pressed="false" aria-label="Favoriet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.5 3.5 13 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2c0 4-3.5 7.5-8.5 11z"/></svg></button></div>
 <div class="onder"><button id="bordje" type="button"></button><div class="acties"><a class="knop vol-knop" id="vraag" target="_blank" rel="noopener">Vraag aan Claude</a><button class="knop" id="naar-info" type="button">Info</button></div></div>
 </div>

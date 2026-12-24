@@ -10,6 +10,7 @@ import { maakCorrigeren } from './corrigeren.js';
 import { startInstalleren } from './installeren.js';
 import { startRaster } from './raster.js';
 import { startBijwerken } from './bijwerken.js';
+import { laadModellen, metModellen, bewaarModel, verwijderModel } from './modellen.js';
 
 function verwerkBezoeklink() {
   const datums = leesLink(location.hash);
@@ -25,11 +26,13 @@ verwerkBezoeklink();
 let viewer;
 try {
   const ruw = await (await fetch('data/collectie.json')).json(); // zoals Claude haar maakte
-  let collectie = pasToe(ruw, lees()), lijst = []; // met de correcties van de PO
+  await laadModellen();
+  const eigen = () => metModellen(pasToe(ruw, lees())); // met de correcties en 3D-modellen van de PO
+  let collectie = eigen(), lijst = [];
   const filter = $('filter'), veld = $('zoek');
   veld.value = sessionStorage.getItem('mijn-museum-zoek') ?? '';
   let alleenFavorieten = sessionStorage.getItem('mijn-museum-filter') === 'ja';
-  const ververs = () => { collectie = pasToe(ruw, lees()); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
+  const ververs = () => { collectie = eigen(); filter.setAttribute('aria-pressed', alleenFavorieten); lijst = teken(collectie, lees(), { alleenFavorieten, opdracht: veld.value }); $('wis').hidden = !veld.value; };
   // Alleen voor deze keer: blijft staan als Android de app even afsluit, niet bij opnieuw openen.
   const zetFilter = (aan) => { alleenFavorieten = aan; sessionStorage.setItem('mijn-museum-filter', aan ? 'ja' : ''); ververs(); };
   const zetZoek = (tekst) => { if (veld.value !== tekst) veld.value = tekst; sessionStorage.setItem('mijn-museum-zoek', tekst); ververs(); };
@@ -38,7 +41,9 @@ try {
   $('wis').onclick = () => { zetZoek(''); veld.focus(); };
   filter.onclick = () => zetFilter(!alleenFavorieten);
   const tegel = (n) => document.querySelector(`.tegel[data-n="${n}"]`);
-  const corrigeren = maakCorrigeren({ ruw: () => ruw, huidig: () => collectie, bijOpslaan() { collectie = pasToe(ruw, lees()); viewer.ververs(collectie.werken); } });
+  const corrigeren = maakCorrigeren({ ruw: () => ruw, huidig: () => collectie, bijOpslaan: () => naAanpassen() });
+  const naAanpassen = () => { collectie = eigen(); if (viewer.isOpen()) viewer.ververs(collectie.werken); else ververs(); };
+  const model = Object.fromEntries(Object.entries({ bewaar: bewaarModel, verwijder: verwijderModel }).map(([k, f]) => [k, async (w, bestand) => { const fout = await f(w.id, bestand); if (!fout) naAanpassen(); return fout; }]));
   /** Brengt een werk in de galerij in beeld en geeft de plek van het schilderij. */
   const zoekPlek = (werk, n) => {
     const t = tegel(lijst[n]?.id === werk.id ? n : lijst.findIndex((w) => w.id === werk.id));
@@ -46,7 +51,7 @@ try {
     return t?.querySelector('.kader');
   };
   viewer = maakViewer({
-    info: maakInfo({ huidig: () => collectie, bijCorrigeren: () => viewer.naarCorrigeren() }),
+    info: maakInfo({ huidig: () => collectie, bijCorrigeren: () => viewer.naarCorrigeren(), model }),
     corrigeren,
     zoekPlek,
     bijSluiten(werk, n) {
