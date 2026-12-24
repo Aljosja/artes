@@ -2884,6 +2884,37 @@
       "correctieTelling": {
         "titel": 1
       }
+    },
+    {
+      "id": "de-grote-man-van-de-nacht",
+      "titel": "De grote man van de nacht",
+      "alternatieveTitels": [
+        "Le grand homme de la nuit"
+      ],
+      "kunstenaar": {
+        "naam": "Germaine Richier",
+        "q": "Q435149",
+        "geboren": 1902,
+        "overleden": 1959
+      },
+      "datering": {
+        "tekst": "1954-1955",
+        "jaar": 1954
+      },
+      "techniek": "brons",
+      "eigenaar": "Kröller-Müller Museum",
+      "inventarisnummer": "KM 117.038",
+      "q": "Q99203783",
+      "museumUrl": "https://www.krollermuller.nl/en/collection/germaine-richier-the-large-man-of-the-night-km-117-038",
+      "soort": "beeld",
+      "bron": "Wikidata",
+      "status": {
+        "waarde": "bevestigd",
+        "reden": "Bordje en bron komen overeen op titel en kunstenaar"
+      },
+      "bezoeken": [
+        "kroller-muller-museum-2"
+      ]
     }
   ],
   "verwijderd": []
