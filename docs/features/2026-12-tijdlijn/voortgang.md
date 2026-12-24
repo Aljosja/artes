@@ -1,10 +1,10 @@
 # Voortgang: Tijdlijn
 
 ## Stand
-Gebouwd, wacht op akkoord van de PO. Geen open vragen. Na de merge: overdragen naar `docs/domein/srs.md`.
+Klaar: op `main`, akkoord van de PO, overgedragen naar `docs/domein/srs.md`. Geen open vragen.
 
 ## PR's
-- Branch: `claude/tijdlijn`. Review: `review-01.md`.
+- [PR 23](https://github.com/Aljosja/artes/pull/23), gemerged. Review: `review-01.md`.
 - Eisen: E-961 t/m E-965. Scenario's: S-961 t/m S-968, allemaal met test.
 - Prototype: https://claude.ai/artifact/SeA27GHYQ6UhsMrSDZr6E2. De prototypecode is niet gebruikt voor de app.
 - Los te releasen: ja.

@@ -108,19 +108,24 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-208 | Een werk zonder afbeelding krijgt een vlak met titel en kunstenaar, in de galerij en in de viewer. | Must |
 | E-209 | De app heeft een eenvoudig eigen logo (SVG) en de iconen die Android voor een app nodig heeft: 192, 512 en maskable. | Must |
 | E-210 | Na een levering geeft Claude in de chat een link met de bezoekdatum. Tikt de PO erop, dan bewaart de app de datum bij die werken, alleen op het toestel. De datum wordt nooit naar een server gestuurd en verdwijnt na het opslaan uit de adresbalk. | Must |
-| E-704 | Knijpen in de galerij verandert het aantal kolommen, op een telefoon van één tot vier. Het werk onder de vingers blijft daar. Bij smalle kolommen vallen titel en jaartal weg. | Must |
+| E-704 | Knijpen in de galerij verandert het aantal kolommen, op een telefoon van één tot vier. Het werk onder de vingers blijft daar. Bij smalle kolommen vallen titel en jaartal weg. In de tijdlijn verandert knijpen niets, want daar zijn geen kolommen. | Must |
 | E-705 | De app onthoudt het gekozen aantal kolommen, alleen op het toestel. | Should |
 | E-901 | Tikken op de kop van een bezoek klapt het in of uit, met een vloeiende beweging. Ingeklapt blijft één regel over: museum, datum en aantal werken. Ook “Datum onbekend” is in te klappen. E-901 t/m E-905 gelden ook voor de groepen in andere indelingen. | Must |
 | E-902 | De kop van een bezoek blijft tijdens het scrollen bovenaan staan. Halverwege inklappen brengt de PO bij die kop, met het volgende bezoek eronder. | Must |
 | E-903 | Eén knop bovenaan klapt alle bezoeken in of uit. | Must |
 | E-904 | De app onthoudt welke bezoeken zijn ingeklapt, alleen op het toestel. Een nieuw bezoek begint uitgeklapt. Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Must |
 | E-905 | Zoeken en het filter alleen favorieten tonen alle resultaten, ook uit ingeklapte bezoeken. Een link naar een werk in een ingeklapt bezoek klapt dat bezoek uit. | Must |
-| E-951 | De PO kiest boven de galerij met één tik hoe de werken gegroepeerd zijn: bezoek, kunstenaar, museum of eeuw. De app onthoudt de keuze, alleen op het toestel. De eerste keer is dat bezoek. | Must |
+| E-951 | De PO kiest boven de galerij met één tik hoe de werken gegroepeerd zijn: bezoek, kunstenaar, museum, eeuw of tijdlijn (E-961). De app onthoudt de keuze, alleen op het toestel. De eerste keer is dat bezoek. | Must |
 | E-952 | Bij kunstenaar staat een werk met meer makers onder elke maker. De kop toont de levensjaren die bekend zijn. De kunstenaar met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Binnen een kunstenaar staat het oudste werk eerst. | Must |
 | E-953 | Bij museum telt gezien in, niet de eigenaar. Het museum met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Een werk staat één keer onder een museum, ook na meer bezoeken, en onder elk museum waar de PO het zag. Binnen een museum staat het laatste bezoek eerst. | Must |
 | E-954 | Bij eeuw telt het jaartal van de datering. De oudste eeuw en het oudste werk staan eerst. Een eeuw loopt van bijvoorbeeld 1801 tot en met 1900, en dat staat in de kop. | Must |
 | E-955 | Werken zonder kunstenaar, museum of jaartal staan onderaan in een eigen groep, met “onbekend” in de naam. | Must |
 | E-956 | Groepen volgen de correcties van de PO. Inklappen, swipen en alleen favorieten werken in elke indeling. De app onthoudt per indeling wat is ingeklapt. Bij zoeken is er geen indeling te kiezen. | Must |
+| E-961 | De PO kiest Tijdlijn naast Eeuw. De werken staan dan langs een verticale lijn op ontstaansjaar, het oudste bovenaan. Alleen jaren met een werk staan op de lijn. Werken uit hetzelfde jaar staan bij elkaar. | Must |
+| E-962 | De eeuwen zijn de ankers: hun kop blijft tijdens het scrollen bovenaan staan en is in te klappen. Zit er in een eeuw tien jaar of meer tussen twee werken, dan staat er hoeveel jaar later het volgende is. | Must |
+| E-963 | Met een schuif aan de rechterkant gaat de PO snel naar een ander jaar. Bij de schuif staan de eeuwen; tijdens het slepen toont hij het jaar. Past de tijdlijn ongeveer op één scherm, dan is er geen schuif. | Must |
+| E-964 | Werken zonder jaartal staan onderaan onder “Jaar onbekend”. Bij werk van vóór het jaar 1000 staat de tekst van de datering op de lijn, zoals “40 v.Chr.” of “2e eeuw”. | Must |
+| E-965 | De werken staan er als kleine afbeelding, zonder titel. Een werk openen, swipen, sluiten, alleen favorieten en de markeringen voor favoriet en nakijken werken zoals in de rest van de galerij. | Must |
 
 ### Scenario’s
 
@@ -159,6 +164,14 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-957 (E-956) | De galerij per kunstenaar | De PO een werk opent, swipet en sluit | Komt het volgende werk uit die volgorde, en is de galerij terug op die plek |
 | S-958 (E-956) | De galerij per eeuw, met een favoriet | De PO alleen favorieten toont, en daarna zoekt | Staat de favoriet onder zijn eeuw, en is bij zoeken de keuze van de indeling weg |
 | S-959 (E-956) | De galerij per kunstenaar | De PO de kunstenaar van een werk corrigeert | Staat het werk onder de nieuwe naam |
+| S-961 (E-961) | De zes werken, uit 1888, 1889 en 1890, en een werk uit 2004 | De PO op Tijdlijn tikt en de app later opnieuw opent | Staan beide keren de jaren 1888, 1889, 1890 en 2004 op de lijn, met bij elk jaar de werken |
+| S-962 (E-962) | Werken uit 1853 en 1888 | De PO de tijdlijn bekijkt | Staat er “35 jaar later” tussen |
+| S-963 (E-962) | De tijdlijn, halverwege de 19e eeuw | De PO op de kop bovenaan tikt | Klapt die eeuw in, en staat de volgende eeuw eronder |
+| S-964 (E-963) | Een lange tijdlijn | De PO de schuif naar beneden sleept | Ziet de PO het jaar bij de schuif, en staan de laatste werken in beeld |
+| S-965 (E-963) | Een tijdlijn die op één scherm past | De PO hem opent | Is er geen schuif |
+| S-966 (E-964) | Werken uit 40 v.Chr. en de 2e eeuw, en een werk zonder jaartal | De PO de tijdlijn bekijkt | Staan ze als “40 v.Chr.” en “2e eeuw” op de lijn, en het laatste onder “Jaar onbekend” |
+| S-967 (E-965) | De tijdlijn | De PO een werk opent, swipet en sluit | Is het volgende werk het volgende op de lijn, en gaat het terug naar zijn plek |
+| S-968 (E-965, E-704) | De tijdlijn met een favoriet en een werk op nakijken | De PO knijpt en daarna alleen favorieten toont | Verandert knijpen niets, zijn beide markeringen te zien, en staat daarna alleen de favoriet op de lijn |
 
 ## Werk bekijken
 
@@ -391,7 +404,6 @@ Bewust niet gebouwd:
 | Onderdeel | Waarom later |
 | --- | --- |
 | Kunstenaarspagina’s met portret | Bij de MVP was er één kunstenaar; die reden is vervallen |
-| Tijdlijn | Heeft pas zin met meer spreiding in jaren en bezoeken |
 | Deep zoom (IIIF) | Een afbeelding van 2400 pixels is een goed begin |
 | AVIF | Alleen kleinere bestanden, geen zichtbaar verschil |
 | iOS | De app hoeft voor nu alleen op Android te werken |

@@ -1,5 +1,7 @@
 # Delta-SRS: Tijdlijn
 
+Overgedragen op: december 2026. Actueel is [docs/domein/srs.md](../../domein/srs.md); dit bestand is geschiedenis.
+
 Gebouwd naar variant A uit het prototype, gekozen door de PO. Verandert alleen wat hieronder staat; de rest van [de SRS](../../domein/srs.md) blijft gelden. Keuzes: [besluiten.md](besluiten.md). Nummers beginnen bij 961.
 
 ## Huidige situatie

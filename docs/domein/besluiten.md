@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-096 (B-087 is niet gebruikt).
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-099 (B-087 is niet gebruikt).
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -71,6 +71,9 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-093 | De galerij kan groeperen op bezoek, kunstenaar, museum of eeuw. | Er is nu genoeg spreiding in de collectie. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 | B-094 | Kunstenaars en musea met de meeste werken staan bovenaan. | Keuze PO. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 | B-095 | Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Van Gogh zou anders na bijna elke levering weer uitklappen. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
+| B-096 | De tijdlijn toont werken op ontstaansjaar, niet de museumbezoeken. | De galerij per bezoek toont die al. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
+| B-097 | De tijdlijn is een verticale lijn met alleen de jaren waarin een werk is gemaakt, met een schuif. | De meeste werken komen uit de 19e eeuw; op een tijdbalk op schaal zitten die achter elkaar. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
+| B-098 | De tijdlijn is een indeling naast Eeuw, geen eigen scherm. | Keuze PO. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
 
