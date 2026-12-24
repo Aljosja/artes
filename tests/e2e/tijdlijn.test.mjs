@@ -21,7 +21,10 @@ test('S-961 S-965 de werken op ontstaansjaar, ook na opnieuw openen', async () =
   const goed = async () => { assert.deepEqual(await lijn(p), [['1888', 2], ['1889', 2], ['1890', 2], ['2004', 1], ['', 2]]); assert.deepEqual(await koppen(p), ['19e eeuw', '21e eeuw', 'Jaar onbekend']); };
   await goed(); await p.reload(); await p.waitForSelector('.jaar'); await goed(); assert.ok(await p.isHidden('#schuif'));
   for (const k of await p.locator('#groeperen button').all()) { const r = await k.boundingBox(); assert.ok(r.height >= 44 && r.width >= 44 && r.x >= 0 && r.x + r.width <= 360, JSON.stringify(r)); }
-  await p.locator('#groeperen button', { hasText: 'Eeuw' }).tap(); assert.equal(await p.locator('.jaar').count(), 0); assert.equal(await p.locator('.kolommen').count(), 3); await p.klaar();
+  assert.deepEqual(await p.$$eval('#groeperen button', (k) => k.map((x) => x.textContent)), ['Bezoek', 'Kunstenaar', 'Museum', 'Tijdlijn']);
+  await p.locator('#groeperen button', { hasText: 'Museum' }).tap(); assert.equal(await p.locator('.jaar').count(), 0); assert.equal(await p.locator('.kolommen').count(), 3);
+  // Wie eerder Eeuw had gekozen, krijgt de tijdlijn.
+  await p.evaluate(() => localStorage.setItem('mijn-museum-indeling', 'eeuw')); await p.reload(); await p.waitForSelector('.bezoek'); assert.equal(await p.locator('#groeperen [aria-pressed=true]').textContent(), 'Tijdlijn'); await goed(); await p.klaar();
 });
 test('S-962 S-966 lege periodes en heel oud werk', async () => {
   const p = await telefoon(lang.url); await kies(p); const l = await lijn(p), gaten = await p.$$eval('.gat', (g) => g.map((x) => x.textContent));

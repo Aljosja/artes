@@ -1,6 +1,6 @@
 # Blijvende besluiten
 
-Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-099 (B-087 is niet gebruikt).
+Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze vandaan komen. Nummers lopen door over features heen; het eerste vrije nummer is B-100 (B-087 is niet gebruikt).
 
 | B-nummer | Besluit | Waarom | Feature |
 | --- | --- | --- | --- |
@@ -68,12 +68,13 @@ Besluiten die na een feature blijven gelden. Verwijs naar de feature waar ze van
 | B-090 | De PO kiest het 3D-model bij info van het beeld. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-091 | Het 3D-model gaat niet mee in de back-up; de PO bewaart het bestand zelf. | De back-up zou anders tientallen MB worden. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
 | B-092 | De galerij toont bij een beeld met 3D-model een plaatje van het model. | Keuze PO. | [3D-model](../features/2026-12-3d-model/besluiten.md) |
-| B-093 | De galerij kan groeperen op bezoek, kunstenaar, museum of eeuw. | Er is nu genoeg spreiding in de collectie. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
+| B-093 | De galerij kan groeperen op bezoek, kunstenaar of museum, of als tijdlijn (B-099). | Er is nu genoeg spreiding in de collectie. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 | B-094 | Kunstenaars en musea met de meeste werken staan bovenaan. | Keuze PO. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 | B-095 | Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Van Gogh zou anders na bijna elke levering weer uitklappen. | [Groeperen](../features/2026-12-groeperen/besluiten.md) |
 | B-096 | De tijdlijn toont werken op ontstaansjaar, niet de museumbezoeken. | De galerij per bezoek toont die al. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
 | B-097 | De tijdlijn is een verticale lijn met alleen de jaren waarin een werk is gemaakt, met een schuif. | De meeste werken komen uit de 19e eeuw; op een tijdbalk op schaal zitten die achter elkaar. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
-| B-098 | De tijdlijn is een indeling naast Eeuw, geen eigen scherm. | Keuze PO. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
+| B-098 | De tijdlijn is een indeling van de galerij, geen eigen scherm. | Keuze PO. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
+| B-099 | Er is geen aparte indeling op eeuw. Vult B-093 aan. | De tijdlijn toont dezelfde werken in dezelfde volgorde, ook per eeuw. | [Tijdlijn](../features/2026-12-tijdlijn/besluiten.md) |
 
 Niet overgenomen, want alleen voor de MVP van belang: B-005, B-019, B-034 en B-040.
 

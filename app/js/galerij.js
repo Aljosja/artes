@@ -12,7 +12,7 @@ const kolomTal = () => aantalKolommen(innerWidth, leesStand());
 
 const SLEUTEL = 'mijn-museum-indeling';
 /** De gekozen indeling staat alleen op dit toestel. */
-const leesIndeling = () => { try { const i = localStorage.getItem(SLEUTEL); return INDELINGEN.some(([n]) => n === i) ? i : 'bezoek'; } catch { return 'bezoek'; } };
+const leesIndeling = () => { try { const i = localStorage.getItem(SLEUTEL)?.replace('eeuw', 'tijdlijn'); return INDELINGEN.some(([n]) => n === i) ? i : 'bezoek'; } catch { return 'bezoek'; } };
 const bewaarIndeling = (i) => { try { localStorage.setItem(SLEUTEL, i); } catch { /* dan alleen nu */ } };
 export function maakIndelingen(bijKiezen) {
   let nu = leesIndeling();
