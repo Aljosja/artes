@@ -115,13 +115,13 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | E-903 | Eén knop bovenaan klapt alle bezoeken in of uit. | Must |
 | E-904 | De app onthoudt welke bezoeken zijn ingeklapt, alleen op het toestel. Een nieuw bezoek begint uitgeklapt. Een ingeklapte kunstenaar, museum of eeuw blijft ingeklapt als er een werk bij komt. | Must |
 | E-905 | Zoeken en het filter alleen favorieten tonen alle resultaten, ook uit ingeklapte bezoeken. Een link naar een werk in een ingeklapt bezoek klapt dat bezoek uit. | Must |
-| E-951 | De PO kiest boven de galerij met één tik hoe de werken gegroepeerd zijn: bezoek, kunstenaar, museum, eeuw of tijdlijn (E-961). De app onthoudt de keuze, alleen op het toestel. De eerste keer is dat bezoek. | Must |
+| E-951 | De PO kiest boven de galerij met één tik hoe de werken gegroepeerd zijn: bezoek, kunstenaar, museum of tijdlijn (E-961). De app onthoudt de keuze, alleen op het toestel. De eerste keer is dat bezoek. | Must |
 | E-952 | Bij kunstenaar staat een werk met meer makers onder elke maker. De kop toont de levensjaren die bekend zijn. De kunstenaar met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Binnen een kunstenaar staat het oudste werk eerst. | Must |
 | E-953 | Bij museum telt gezien in, niet de eigenaar. Het museum met de meeste werken staat bovenaan, bij gelijk aantal op alfabet. Een werk staat één keer onder een museum, ook na meer bezoeken, en onder elk museum waar de PO het zag. Binnen een museum staat het laatste bezoek eerst. | Must |
-| E-954 | Bij eeuw telt het jaartal van de datering. De oudste eeuw en het oudste werk staan eerst. Een eeuw loopt van bijvoorbeeld 1801 tot en met 1900, en dat staat in de kop. | Must |
+| E-954 | Op de tijdlijn staan de werken per eeuw. Daarvoor telt het jaartal van de datering. De oudste eeuw en het oudste werk staan eerst. Een eeuw loopt van bijvoorbeeld 1801 tot en met 1900, en dat staat in de kop. | Must |
 | E-955 | Werken zonder kunstenaar, museum of jaartal staan onderaan in een eigen groep, met “onbekend” in de naam. | Must |
 | E-956 | Groepen volgen de correcties van de PO. Inklappen, swipen en alleen favorieten werken in elke indeling. De app onthoudt per indeling wat is ingeklapt. Bij zoeken is er geen indeling te kiezen. | Must |
-| E-961 | De PO kiest Tijdlijn naast Eeuw. De werken staan dan langs een verticale lijn op ontstaansjaar, het oudste bovenaan. Alleen jaren met een werk staan op de lijn. Werken uit hetzelfde jaar staan bij elkaar. | Must |
+| E-961 | Op de tijdlijn staan de werken langs een verticale lijn op ontstaansjaar, het oudste bovenaan. Alleen jaren met een werk staan op de lijn. Werken uit hetzelfde jaar staan bij elkaar. | Must |
 | E-962 | De eeuwen zijn de ankers: hun kop blijft tijdens het scrollen bovenaan staan en is in te klappen. Zit er in een eeuw tien jaar of meer tussen twee werken, dan staat er hoeveel jaar later het volgende is. | Must |
 | E-963 | Met een schuif aan de rechterkant gaat de PO snel naar een ander jaar. Bij de schuif staan de eeuwen; tijdens het slepen toont hij het jaar. Past de tijdlijn ongeveer op één scherm, dan is er geen schuif. | Must |
 | E-964 | Werken zonder jaartal staan onderaan onder “Jaar onbekend”. Bij werk van vóór het jaar 1000 staat de tekst van de datering op de lijn, zoals “40 v.Chr.” of “2e eeuw”. | Must |
@@ -159,10 +159,10 @@ Notatie: E = eis, S = scenario, B = besluit. PO = de eigenaar van de app. Must =
 | S-952 (E-952, E-955) | Zes werken van Van Gogh, één van een ander, en twee zonder kunstenaar | De PO op kunstenaar groepeert | Staat Van Gogh met zijn levensjaren bovenaan, het oudste werk eerst, en “Kunstenaar onbekend” onderaan |
 | S-953 (E-952) | Een werk met twee makers | De PO op kunstenaar groepeert | Staat het onder allebei |
 | S-954 (E-953) | Een werk dat de PO twee keer in hetzelfde museum zag, met een andere eigenaar | De PO op museum groepeert | Staat het één keer onder dat museum, en niet onder de eigenaar |
-| S-955 (E-954) | Werken uit 40 v.Chr., 1600, 1601 en 1888, en een zonder jaartal | De PO op eeuw groepeert | Staan ze onder de 1e eeuw v.Chr., de 16e, de 17e en de 19e eeuw, en onderaan “Jaar onbekend” |
+| S-955 (E-954) | Werken uit 40 v.Chr., 1600, 1601 en 1888, en een zonder jaartal | De PO de tijdlijn bekijkt | Staan ze onder de 1e eeuw v.Chr., de 16e, de 17e en de 19e eeuw, en onderaan “Jaar onbekend” |
 | S-956 (E-956) | Van Gogh ingeklapt bij kunstenaar | De PO naar museum en weer terug gaat | Is bij museum alles uitgeklapt en Van Gogh daarna nog ingeklapt |
 | S-957 (E-956) | De galerij per kunstenaar | De PO een werk opent, swipet en sluit | Komt het volgende werk uit die volgorde, en is de galerij terug op die plek |
-| S-958 (E-956) | De galerij per eeuw, met een favoriet | De PO alleen favorieten toont, en daarna zoekt | Staat de favoriet onder zijn eeuw, en is bij zoeken de keuze van de indeling weg |
+| S-958 (E-956) | De tijdlijn, met een favoriet | De PO alleen favorieten toont, en daarna zoekt | Staat de favoriet onder zijn eeuw, en is bij zoeken de keuze van de indeling weg |
 | S-959 (E-956) | De galerij per kunstenaar | De PO de kunstenaar van een werk corrigeert | Staat het werk onder de nieuwe naam |
 | S-961 (E-961) | De zes werken, uit 1888, 1889 en 1890, en een werk uit 2004 | De PO op Tijdlijn tikt en de app later opnieuw opent | Staan beide keren de jaren 1888, 1889, 1890 en 2004 op de lijn, met bij elk jaar de werken |
 | S-962 (E-962) | Werken uit 1853 en 1888 | De PO de tijdlijn bekijkt | Staat er “35 jaar later” tussen |

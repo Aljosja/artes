@@ -38,9 +38,9 @@ test('S-952 S-953 op kunstenaar: meeste werken eerst, oudste werk eerst, elke ma
 test('S-954 op museum: gezien in telt, elk werk één keer, laatste bezoek eerst', () => {
   assert.deepEqual(namen('museum', { a: '2001', b: '2003', c: '2002' }), [['M', '1562'], ['N', '24'], ['Museum onbekend', '3']]);
 });
-test('S-955 op eeuw: oudste eerst, de eeuwgrens klopt', () => {
-  assert.deepEqual(namen('eeuw'), [['1e eeuw v.Chr.', '3'], ['16e eeuw', '4'], ['17e eeuw', '2'], ['19e eeuw', '16'], ['Jaar onbekend', '5']]);
-  assert.deepEqual(groepeer(G, {}, 'eeuw').map((g) => g.sub), ['100–1 v.Chr.', '1501–1600', '1601–1700', '1801–1900', '']);
+test('S-955 op tijdlijn: oudste eerst, de eeuwgrens klopt', () => {
+  assert.deepEqual(namen('tijdlijn'), [['1e eeuw v.Chr.', '3'], ['16e eeuw', '4'], ['17e eeuw', '2'], ['19e eeuw', '16'], ['Jaar onbekend', '5']]);
+  assert.deepEqual(groepeer(G, {}, 'tijdlijn').map((g) => g.sub), ['100–1 v.Chr.', '1501–1600', '1601–1700', '1801–1900', '']);
 });
 test('S-962 S-966 de jaren op de tijdlijn', () => {
   const w = (tekst, jaar) => ({ datering: { tekst, jaar } }), kort = (l) => jaren(l).map((j) => [j.naam, j.werken.length, j.gat]);
