@@ -9,5 +9,6 @@ Klaar: op `main`, akkoord van de PO, overgedragen naar `docs/domein/srs.md`. Gee
 - Prototype: https://claude.ai/artifact/SeA27GHYQ6UhsMrSDZr6E2. De prototypecode is niet gebruikt voor de app.
 - Los te releasen: ja.
 - De tijdslimiet per e2e-testbestand is nu 120 in plaats van 60 seconden. Het bestand van het 3D-model duurde op GitHub al 52 seconden en ging er een keer overheen.
+- Eeuw als indeling vervallen (B-099): [PR 24](https://github.com/Aljosja/artes/pull/24), gemerged.
 
 Miste: een echte telefoon om de schuif met de duim op te testen.
